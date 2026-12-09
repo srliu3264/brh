@@ -1,0 +1,10 @@
+all primes in (L,X]: mean L_L(1,chi_p*) = 1.63738
+HL pairs (p,p+ 2) n= 14852: E[L1 L2] emp=3.7611 pred=3.8141 | E[L1] 1.7477/1.7511  E[L2] 1.7365/1.7511 | corr. ratio emp=1.2392 pred=1.2439
+HL pairs (p,p+ 6) n= 29385: E[L1 L2] emp=2.0655 pred=2.0698 | E[L1] 1.5477/1.5514  E[L2] 1.5436/1.5514 | corr. ratio emp=0.8646 pred=0.8600
+HL pairs (p,p+30) n= 39346: E[L1 L2] emp=2.4498 pred=2.4708 | E[L1] 1.6173/1.6249  E[L2] 1.6171/1.6249 | corr. ratio emp=0.9367 pred=0.9358
+Goldbach N=1999998 n=43672: E[L(p)L(N-p)] emp=2.5984 pred=2.6005; E[L(p)] emp=1.7361 pred=1.7419
+Goldbach N=1999996 n=15048: E[L(p)L(N-p)] emp=1.5724 pred=1.5698; E[L(p)] emp=1.5437 pred=1.5437
+Goldbach N=1999990 n=19502: E[L(p)L(N-p)] emp=3.5021 pred=3.5219; E[L(p)] emp=1.6366 pred=1.6373
+Goldbach N=1999994 n=14486: E[L(p)L(N-p)] emp=3.0620 pred=3.0845; E[L(p)] emp=1.5438 pred=1.5457
+Goldbach N=1999992 n=29326: E[L(p)L(N-p)] emp=4.2208 pred=4.2682; E[L(p)] emp=1.7647 pred=1.7727
+# total 0.5s

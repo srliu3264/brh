@@ -1,0 +1,216 @@
+Experiment 7: Frobenius classes along prime patterns, x <= 1e+11
+# exp7_frobenius X=100000000000 W=10000000 threads=12 seconds=2790.0 bad_sign=0 bad_order=0
+
+== twin (p, p+2): 224376047 tuples with p >= 5
+  F0 x^3-x^2+x+1 (11a1 mod 2: root <=> a_p even); N = 224376046
+    full joint law: chi2 vs BRH = 4.6 (df 8, p = 0.797); forced zeros respected: True; chi2 vs naive = 8.31e+06 (df 8)
+    Haar given the shadows: chi2 = 2.2 (df 5, p = 0.817)
+    all members have a root                        BRH    35/81 = 0.432099  obs 0.432128  (z = +0.89);  naive 0.444444 (z = -372.4)
+    all members split completely                   BRH     2/81 = 0.024691  obs 0.024689  (z = -0.23);  naive 0.027778 (z = -298.2)
+    invisible character (roots-1)^(x2): sum = 7362, sum/sqrt(var) = +0.52
+  F1 x^3-x-1 (tau mod 23: e <=> tau=2 (p=x^2+23y^2), tr <=> 0, c3 <=> -1); N = 224376047
+    full joint law: chi2 vs BRH = 4.3 (df 8, p = 0.833); forced zeros respected: True; chi2 vs naive = 1.53e+06 (df 8)
+    Haar given the shadows: chi2 = 3.0 (df 5, p = 0.699)
+    all members have a root                        BRH   83/189 = 0.439153  obs 0.439179  (z = +0.76);  naive 0.444444 (z = -158.9)
+    all members split completely                   BRH    5/189 = 0.026455  obs 0.026455  (z = -0.02);  naive 0.027778 (z = -123.5)
+    invisible character (roots-1)^(x2): sum = -2211, sum/sqrt(var) = -0.15
+  F2 x^3-2 (root <=> 2 is a cube; e <=> p=x^2+27y^2); N = 224376047
+    full joint law: chi2 vs BRH = 0.1 (df 1, p = 0.756); forced zeros respected: True; chi2 vs naive = 6.73e+08 (df 8)
+    Haar given the shadows: chi2 = 0.1 (df 1, p = 0.756)
+    all members have a root                        BRH      1/3 = 0.333333  obs 0.333324  (z = -0.31);  naive 0.444444 (z = -3530.9)
+    all members split completely                   BRH        0 = 0.000000  obs 0.000000  (z = +nan);  naive 0.027778 (z = +nan)
+    invisible character (roots-1)^(x2): sum = 0, sum/sqrt(var) = n/a (identically 0)
+  F3 x^3+x+1 (e <=> p=x^2+31y^2); N = 224376046
+    full joint law: chi2 vs BRH = 4.3 (df 8, p = 0.832); forced zeros respected: True; chi2 vs naive = 8e+05 (df 8)
+    Haar given the shadows: chi2 = 3.0 (df 5, p = 0.696)
+    all members have a root                        BRH  115/261 = 0.440613  obs 0.440595  (z = -0.55);  naive 0.444444 (z = -116.2)
+    all members split completely                   BRH    7/261 = 0.026820  obs 0.026813  (z = -0.65);  naive 0.027778 (z = -89.5)
+    invisible character (roots-1)^(x2): sum = -17303, sum/sqrt(var) = -1.18
+  F4 x^4-x-1 (S4 field, disc -283); N = 224376046
+    full joint law: chi2 vs BRH = 12.7 (df 24, p = 0.970); forced zeros respected: True; chi2 vs naive = 8.55e+03 (df 24)
+    Haar given the shadows: chi2 = 11.3 (df 21, p = 0.956)
+    all members have a root                        BRH 439/1124 = 0.390569  obs 0.390590  (z = +0.64);  naive 0.390625 (z = -1.1)
+    all members split completely                   BRH 35/20232 = 0.001730  obs 0.001733  (z = +1.11);  naive 0.001736 (z = -1.1)
+    invisible character (roots-1)^(x2): sum = 6109, sum/sqrt(var) = +0.41
+
+== cousin (p, p+4): 224373160 tuples with p >= 5
+  F0 x^3-x^2+x+1 (11a1 mod 2: root <=> a_p even); N = 224373159
+    full joint law: chi2 vs BRH = 4.1 (df 8, p = 0.849); forced zeros respected: True; chi2 vs naive = 8.31e+06 (df 8)
+    Haar given the shadows: chi2 = 3.4 (df 5, p = 0.632)
+    all members have a root                        BRH    35/81 = 0.432099  obs 0.432078  (z = -0.61);  naive 0.444444 (z = -373.9)
+    all members split completely                   BRH     2/81 = 0.024691  obs 0.024676  (z = -1.52);  naive 0.027778 (z = -299.4)
+    invisible character (roots-1)^(x2): sum = -23660, sum/sqrt(var) = -1.68
+  F1 x^3-x-1 (tau mod 23: e <=> tau=2 (p=x^2+23y^2), tr <=> 0, c3 <=> -1); N = 224373159
+    full joint law: chi2 vs BRH = 4.2 (df 8, p = 0.835); forced zeros respected: True; chi2 vs naive = 1.52e+06 (df 8)
+    Haar given the shadows: chi2 = 0.4 (df 5, p = 0.995)
+    all members have a root                        BRH   83/189 = 0.439153  obs 0.439201  (z = +1.42);  naive 0.444444 (z = -158.3)
+    all members split completely                   BRH    5/189 = 0.026455  obs 0.026453  (z = -0.19);  naive 0.027778 (z = -123.6)
+    invisible character (roots-1)^(x2): sum = 3956, sum/sqrt(var) = +0.27
+  F2 x^3-2 (root <=> 2 is a cube; e <=> p=x^2+27y^2); N = 224373160
+    full joint law: chi2 vs BRH = 1.0 (df 1, p = 0.314); forced zeros respected: True; chi2 vs naive = 6.73e+08 (df 8)
+    Haar given the shadows: chi2 = 1.0 (df 1, p = 0.314)
+    all members have a root                        BRH      1/3 = 0.333333  obs 0.333302  (z = -1.01);  naive 0.444444 (z = -3531.6)
+    all members split completely                   BRH        0 = 0.000000  obs 0.000000  (z = +nan);  naive 0.027778 (z = +nan)
+    invisible character (roots-1)^(x2): sum = 0, sum/sqrt(var) = n/a (identically 0)
+  F3 x^3+x+1 (e <=> p=x^2+31y^2); N = 224373160
+    full joint law: chi2 vs BRH = 3.0 (df 8, p = 0.933); forced zeros respected: True; chi2 vs naive = 8e+05 (df 8)
+    Haar given the shadows: chi2 = 2.5 (df 5, p = 0.783)
+    all members have a root                        BRH  115/261 = 0.440613  obs 0.440612  (z = -0.02);  naive 0.444444 (z = -115.6)
+    all members split completely                   BRH    7/261 = 0.026820  obs 0.026818  (z = -0.16);  naive 0.027778 (z = -89.0)
+    invisible character (roots-1)^(x2): sum = -7469, sum/sqrt(var) = -0.51
+  F4 x^4-x-1 (S4 field, disc -283); N = 224373160
+    full joint law: chi2 vs BRH = 19.6 (df 24, p = 0.717); forced zeros respected: True; chi2 vs naive = 8.66e+03 (df 24)
+    Haar given the shadows: chi2 = 19.2 (df 21, p = 0.573)
+    all members have a root                        BRH 439/1124 = 0.390569  obs 0.390566  (z = -0.12);  naive 0.390625 (z = -1.8)
+    all members split completely                   BRH 35/20232 = 0.001730  obs 0.001735  (z = +1.93);  naive 0.001736 (z = -0.3)
+    invisible character (roots-1)^(x2): sum = 6182, sum/sqrt(var) = +0.41
+
+== sexy (p, p+6): 448725003 tuples with p >= 5
+  F0 x^3-x^2+x+1 (11a1 mod 2: root <=> a_p even); N = 448725001
+    full joint law: chi2 vs BRH = 2.7 (df 8, p = 0.953); forced zeros respected: True; chi2 vs naive = 1.66e+07 (df 8)
+    Haar given the shadows: chi2 = 1.5 (df 5, p = 0.912)
+    all members have a root                        BRH    35/81 = 0.432099  obs 0.432068  (z = -1.33);  naive 0.444444 (z = -529.3)
+    all members split completely                   BRH     2/81 = 0.024691  obs 0.024684  (z = -0.96);  naive 0.027778 (z = -422.3)
+    invisible character (roots-1)^(x2): sum = -12190, sum/sqrt(var) = -0.61
+  F1 x^3-x-1 (tau mod 23: e <=> tau=2 (p=x^2+23y^2), tr <=> 0, c3 <=> -1); N = 448725001
+    full joint law: chi2 vs BRH = 9.8 (df 8, p = 0.283); forced zeros respected: True; chi2 vs naive = 3.06e+06 (df 8)
+    Haar given the shadows: chi2 = 7.4 (df 5, p = 0.193)
+    all members have a root                        BRH   83/189 = 0.439153  obs 0.439151  (z = -0.10);  naive 0.444444 (z = -225.9)
+    all members split completely                   BRH    5/189 = 0.026455  obs 0.026438  (z = -2.25);  naive 0.027778 (z = -176.8)
+    invisible character (roots-1)^(x2): sum = -47594, sum/sqrt(var) = -2.30
+  F2 x^3-2 (root <=> 2 is a cube; e <=> p=x^2+27y^2); N = 448725003
+    full joint law: chi2 vs BRH = 2.8 (df 4, p = 0.590); forced zeros respected: True; chi2 vs naive = 4.49e+08 (df 8)
+    Haar given the shadows: chi2 = 2.0 (df 3, p = 0.575)
+    all members have a root                        BRH      5/9 = 0.555556  obs 0.555588  (z = +1.38);  naive 0.444444 (z = +4738.1)
+    all members split completely                   BRH     1/18 = 0.055556  obs 0.055567  (z = +1.02);  naive 0.027778 (z = +2569.9)
+    invisible character (roots-1)^(x2): sum = 14704, sum/sqrt(var) = +0.49
+  F3 x^3+x+1 (e <=> p=x^2+31y^2); N = 448725002
+    full joint law: chi2 vs BRH = 4.9 (df 8, p = 0.763); forced zeros respected: True; chi2 vs naive = 1.6e+06 (df 8)
+    Haar given the shadows: chi2 = 3.9 (df 5, p = 0.562)
+    all members have a root                        BRH  115/261 = 0.440613  obs 0.440607  (z = -0.27);  naive 0.444444 (z = -163.8)
+    all members split completely                   BRH    7/261 = 0.026820  obs 0.026818  (z = -0.30);  naive 0.027778 (z = -125.9)
+    invisible character (roots-1)^(x2): sum = 6167, sum/sqrt(var) = +0.30
+  F4 x^4-x-1 (S4 field, disc -283); N = 448725002
+    full joint law: chi2 vs BRH = 27.1 (df 24, p = 0.301); forced zeros respected: True; chi2 vs naive = 1.68e+04 (df 24)
+    Haar given the shadows: chi2 = 24.5 (df 21, p = 0.269)
+    all members have a root                        BRH 439/1124 = 0.390569  obs 0.390604  (z = +1.48);  naive 0.390625 (z = -0.9)
+    all members split completely                   BRH 35/20232 = 0.001730  obs 0.001730  (z = +0.10);  naive 0.001736 (z = -3.0)
+    invisible character (roots-1)^(x2): sum = 20645, sum/sqrt(var) = +0.97
+
+== Sophie Germain (p, 2p+1): 218116522 tuples with p >= 5
+  F0 x^3-x^2+x+1 (11a1 mod 2: root <=> a_p even); N = 218116520
+    full joint law: chi2 vs BRH = 6.1 (df 8, p = 0.634); forced zeros respected: True; chi2 vs naive = 8.08e+06 (df 8)
+    Haar given the shadows: chi2 = 5.4 (df 5, p = 0.367)
+    all members have a root                        BRH    41/81 = 0.506173  obs 0.506221  (z = +1.41);  naive 0.444444 (z = +1824.9)
+    all members split completely                   BRH     2/81 = 0.024691  obs 0.024693  (z = +0.14);  naive 0.027778 (z = -293.6)
+    invisible character (roots-1)^(x2): sum = 4944, sum/sqrt(var) = +0.36
+  F1 x^3-x-1 (tau mod 23: e <=> tau=2 (p=x^2+23y^2), tr <=> 0, c3 <=> -1); N = 218116520
+    full joint law: chi2 vs BRH = 4.9 (df 8, p = 0.764); forced zeros respected: True; chi2 vs naive = 1.49e+06 (df 8)
+    Haar given the shadows: chi2 = 3.1 (df 5, p = 0.678)
+    all members have a root                        BRH   83/189 = 0.439153  obs 0.439181  (z = +0.83);  naive 0.444444 (z = -156.6)
+    all members split completely                   BRH    5/189 = 0.026455  obs 0.026447  (z = -0.78);  naive 0.027778 (z = -122.5)
+    invisible character (roots-1)^(x2): sum = -7277, sum/sqrt(var) = -0.50
+  F2 x^3-2 (root <=> 2 is a cube; e <=> p=x^2+27y^2); N = 218116522
+    full joint law: chi2 vs BRH = 0.0 (df 0, p = nan); forced zeros respected: True; chi2 vs naive = 6.54e+08 (df 8)
+    Haar given the shadows: chi2 = 0.0 (df 0, p = nan)
+    all members have a root                        BRH        1 = 1.000000  obs 1.000000  (z = +nan);  naive 0.444444 (z = +nan)
+    all members split completely                   BRH        0 = 0.000000  obs 0.000000  (z = +nan);  naive 0.027778 (z = +nan)
+    invisible character (roots-1)^(x2): sum = 0, sum/sqrt(var) = n/a (identically 0)
+  F3 x^3+x+1 (e <=> p=x^2+31y^2); N = 218116522
+    full joint law: chi2 vs BRH = 5.4 (df 8, p = 0.710); forced zeros respected: True; chi2 vs naive = 7.78e+05 (df 8)
+    Haar given the shadows: chi2 = 4.9 (df 5, p = 0.426)
+    all members have a root                        BRH  115/261 = 0.440613  obs 0.440657  (z = +1.30);  naive 0.444444 (z = -112.7)
+    all members split completely                   BRH    7/261 = 0.026820  obs 0.026811  (z = -0.84);  naive 0.027778 (z = -88.4)
+    invisible character (roots-1)^(x2): sum = -4212, sum/sqrt(var) = -0.29
+  F4 x^4-x-1 (S4 field, disc -283); N = 218116522
+    full joint law: chi2 vs BRH = 14.3 (df 24, p = 0.939); forced zeros respected: True; chi2 vs naive = 8.3e+03 (df 24)
+    Haar given the shadows: chi2 = 14.2 (df 21, p = 0.859)
+    all members have a root                        BRH 877/2248 = 0.390125  obs 0.390152  (z = +0.82);  naive 0.390625 (z = -14.3)
+    all members split completely                   BRH 35/20232 = 0.001730  obs 0.001730  (z = +0.03);  naive 0.001736 (z = -2.2)
+    invisible character (roots-1)^(x2): sum = 13486, sum/sqrt(var) = +0.91
+
+== triplet (p, p+2, p+6): 20093124 tuples with p >= 5
+  F0 x^3-x^2+x+1 (11a1 mod 2: root <=> a_p even); N = 20093122
+    full joint law: chi2 vs BRH = 21.3 (df 21, p = 0.444); forced zeros respected: True; chi2 vs naive = 1e+07 (df 26)
+    Haar given the shadows: chi2 = 16.7 (df 16, p = 0.404)
+    all members have a root                        BRH    13/54 = 0.240741  obs 0.240702  (z = -0.41);  naive 0.296296 (z = -582.9)
+    all members split completely                   BRH    1/216 = 0.004630  obs 0.004620  (z = -0.62);  naive 0.004630 (z = -0.6)
+    invisible character (roots-1)^(x3): sum = -376, sum/sqrt(var) = -0.08
+  F1 x^3-x-1 (tau mod 23: e <=> tau=2 (p=x^2+23y^2), tr <=> 0, c3 <=> -1); N = 20093123
+    full joint law: chi2 vs BRH = 12.4 (df 26, p = 0.989); forced zeros respected: True; chi2 vs naive = 8.04e+05 (df 26)
+    Haar given the shadows: chi2 = 10.1 (df 19, p = 0.951)
+    all members have a root                        BRH   38/135 = 0.281481  obs 0.281527  (z = +0.45);  naive 0.296296 (z = -147.2)
+    all members split completely                   BRH    1/270 = 0.003704  obs 0.003697  (z = -0.47);  naive 0.004630 (z = -68.8)
+    invisible character (roots-1)^(x3): sum = 1241, sum/sqrt(var) = +0.31
+  F2 x^3-2 (root <=> 2 is a cube; e <=> p=x^2+27y^2); N = 20093124
+    full joint law: chi2 vs BRH = 0.1 (df 1, p = 0.765); forced zeros respected: True; chi2 vs naive = 1.41e+08 (df 26)
+    Haar given the shadows: chi2 = 0.1 (df 1, p = 0.765)
+    all members have a root                        BRH      1/3 = 0.333333  obs 0.333365  (z = +0.30);  naive 0.296296 (z = +352.5)
+    all members split completely                   BRH        0 = 0.000000  obs 0.000000  (z = +nan);  naive 0.004630 (z = +nan)
+    invisible character (roots-1)^(x3): sum = 0, sum/sqrt(var) = n/a (identically 0)
+  F3 x^3+x+1 (e <=> p=x^2+31y^2); N = 20093124
+    full joint law: chi2 vs BRH = 32.1 (df 26, p = 0.189); forced zeros respected: True; chi2 vs naive = 4.09e+05 (df 26)
+    Haar given the shadows: chi2 = 23.9 (df 19, p = 0.198)
+    all members have a root                        BRH    19/63 = 0.301587  obs 0.301348  (z = -2.34);  naive 0.296296 (z = +49.3)
+    all members split completely                   BRH    1/252 = 0.003968  obs 0.003969  (z = +0.04);  naive 0.004630 (z = -47.1)
+    invisible character (roots-1)^(x3): sum = -4716, sum/sqrt(var) = -1.14
+  F4 x^4-x-1 (S4 field, disc -283); N = 20093124
+    full joint law: chi2 vs BRH = 139.2 (df 124, p = 0.166); forced zeros respected: True; chi2 vs naive = 2.05e+05 (df 124)
+    Haar given the shadows: chi2 = 135.4 (df 117, p = 0.118)
+    all members have a root                        BRH 547/2240 = 0.244196  obs 0.244159  (z = -0.39);  naive 0.244141 (z = +0.2)
+    all members split completely                   BRH 19/241920 = 0.000079  obs 0.000080  (z = +0.70);  naive 0.000072 (z = +3.8)
+    invisible character (roots-1)^(x3): sum = 130, sum/sqrt(var) = +0.03
+
+== Convergence (twin primes): proportion with roots at p and p+2 for 11a1 (BRH 35/81 = 0.432099)
+  x = 1e+07: N =      58978  obs = 0.429974  dev = -0.002125  (SE 0.002040);  sum chi2(p)chi2(p+2) = -340, /sqrt(N) = -1.40
+  x = 2e+07: N =     107405  obs = 0.431935  dev = -0.000164  (SE 0.001512);  sum chi2(p)chi2(p+2) = -597, /sqrt(N) = -1.82
+  x = 5e+07: N =     239099  obs = 0.431202  dev = -0.000897  (SE 0.001013);  sum chi2(p)chi2(p+2) = -421, /sqrt(N) = -0.86
+  x = 1e+08: N =     440310  obs = 0.432552  dev = +0.000453  (SE 0.000747);  sum chi2(p)chi2(p+2) = -122, /sqrt(N) = -0.18
+  x = 2e+08: N =     813369  obs = 0.432706  dev = +0.000608  (SE 0.000549);  sum chi2(p)chi2(p+2) = -460, /sqrt(N) = -0.51
+  x = 5e+08: N =    1840168  obs = 0.432217  dev = +0.000118  (SE 0.000365);  sum chi2(p)chi2(p+2) = -659, /sqrt(N) = -0.49
+  x = 1e+09: N =    3424504  obs = 0.431889  dev = -0.000210  (SE 0.000268);  sum chi2(p)chi2(p+2) = -1518, /sqrt(N) = -0.82
+  x = 2e+09: N =    6388039  obs = 0.432045  dev = -0.000053  (SE 0.000196);  sum chi2(p)chi2(p+2) = -4060, /sqrt(N) = -1.61
+  x = 5e+09: N =   14618164  obs = 0.432120  dev = +0.000021  (SE 0.000130);  sum chi2(p)chi2(p+2) = -4066, /sqrt(N) = -1.06
+  x = 1e+10: N =   27412677  obs = 0.432102  dev = +0.000004  (SE 0.000095);  sum chi2(p)chi2(p+2) = +3115, /sqrt(N) = +0.59
+  x = 2e+10: N =   51509097  obs = 0.432107  dev = +0.000008  (SE 0.000069);  sum chi2(p)chi2(p+2) = +2320, /sqrt(N) = +0.32
+  x = 5e+10: N =  118903680  obs = 0.432115  dev = +0.000017  (SE 0.000045);  sum chi2(p)chi2(p+2) = +5909, /sqrt(N) = +0.54
+  x = 1e+11: N =  224376046  obs = 0.432128  dev = +0.000029  (SE 0.000033);  sum chi2(p)chi2(p+2) = +7362, /sqrt(N) = +0.49
+
+== Goldbach pairs N = p + q (p, q >= 5), Frobenius classes of (p, q)
+   z: deviation from BRH in null-model standard errors (shared primes included); zfib: the same for the fibres given the signs; infl: null-model SE / binomial SE
+  N in [1.00e+08, +64] a_p, a_q(11a1) even  11 | N         (  3 N): BRH    1/3 = 0.333333  no twist 0.555556  obs 0.333692  z = +0.74  zfib = +0.74  infl = 1.08
+  N in [1.00e+08, +64] a_p, a_q(11a1) even  (N/11) = +1    ( 15 N): BRH  41/81 = 0.506173  no twist 0.432099  obs 0.506186  z = +0.06  zfib = -0.54  infl = 0.95
+  N in [1.00e+08, +64] a_p, a_q(11a1) even  (N/11) = -1    ( 15 N): BRH  11/27 = 0.407407  no twist 0.432099  obs 0.407392  z = -0.07  zfib = -0.84  infl = 1.07
+  N in [1.00e+08, +64] p, q = x^2 + 23y^2   23 | N         (  1 N): BRH      0 observed 0.000000 (exact)
+  N in [1.00e+08, +64] p, q = x^2 + 23y^2   (N/23) = +1    ( 18 N): BRH  5/189 = 0.026455  no twist 0.026455  obs 0.026390  z = -0.86  zfib = -0.76  infl = 1.12
+  N in [1.00e+08, +64] p, q = x^2 + 23y^2   (N/23) = -1    ( 14 N): BRH   2/63 = 0.031746  no twist 0.026455  obs 0.031593  z = -1.70  zfib = -1.48  infl = 1.12
+  N in [1.00e+09, +64] a_p, a_q(11a1) even  11 | N         (  3 N): BRH    1/3 = 0.333333  no twist 0.555556  obs 0.333153  z = -1.00  zfib = -1.00  infl = 1.06
+  N in [1.00e+09, +64] a_p, a_q(11a1) even  (N/11) = +1    ( 15 N): BRH  41/81 = 0.506173  no twist 0.432099  obs 0.506154  z = -0.25  zfib = -0.87  infl = 0.92
+  N in [1.00e+09, +64] a_p, a_q(11a1) even  (N/11) = -1    ( 15 N): BRH  11/27 = 0.407407  no twist 0.432099  obs 0.407352  z = -0.68  zfib = -0.67  infl = 1.04
+  N in [1.00e+09, +64] p, q = x^2 + 23y^2   23 | N         (  1 N): BRH      0 observed 0.000000 (exact)
+  N in [1.00e+09, +64] p, q = x^2 + 23y^2   (N/23) = +1    ( 15 N): BRH  5/189 = 0.026455  no twist 0.026455  obs 0.026464  z = +0.32  zfib = +0.33  infl = 1.08
+  N in [1.00e+09, +64] p, q = x^2 + 23y^2   (N/23) = -1    ( 17 N): BRH   2/63 = 0.031746  no twist 0.026455  obs 0.031741  z = -0.18  zfib = -0.28  infl = 1.14
+  N in [2.00e+09, +198] a_p, a_q(11a1) even  11 | N         (  9 N): BRH    1/3 = 0.333333  no twist 0.555556  obs 0.333277  z = -0.62  zfib = -0.62  infl = 1.31
+  N in [2.00e+09, +198] a_p, a_q(11a1) even  (N/11) = +1    ( 46 N): BRH  41/81 = 0.506173  no twist 0.432099  obs 0.506190  z = +0.39  zfib = -0.35  infl = 1.33
+  N in [2.00e+09, +198] a_p, a_q(11a1) even  (N/11) = -1    ( 45 N): BRH  11/27 = 0.407407  no twist 0.432099  obs 0.407427  z = +0.39  zfib = +0.45  infl = 1.49
+  N in [2.00e+09, +198] p, q = x^2 + 23y^2   23 | N         (  5 N): BRH      0 observed 0.000000 (exact)
+  N in [2.00e+09, +198] p, q = x^2 + 23y^2   (N/23) = +1    ( 48 N): BRH  5/189 = 0.026455  no twist 0.026455  obs 0.026441  z = -0.98  zfib = -0.78  infl = 1.35
+  N in [2.00e+09, +198] p, q = x^2 + 23y^2   (N/23) = -1    ( 47 N): BRH   2/63 = 0.031746  no twist 0.026455  obs 0.031760  z = +0.81  zfib = +0.73  infl = 1.43
+  N in [4.00e+09, +198] a_p, a_q(11a1) even  11 | N         (  9 N): BRH    1/3 = 0.333333  no twist 0.555556  obs 0.333273  z = -0.93  zfib = -0.93  infl = 1.32
+  N in [4.00e+09, +198] a_p, a_q(11a1) even  (N/11) = +1    ( 45 N): BRH  41/81 = 0.506173  no twist 0.432099  obs 0.506152  z = -0.64  zfib = -0.79  infl = 1.30
+  N in [4.00e+09, +198] a_p, a_q(11a1) even  (N/11) = -1    ( 46 N): BRH  11/27 = 0.407407  no twist 0.432099  obs 0.407376  z = -0.88  zfib = -0.93  infl = 1.48
+  N in [4.00e+09, +198] p, q = x^2 + 23y^2   23 | N         (  5 N): BRH      0 observed 0.000000 (exact)
+  N in [4.00e+09, +198] p, q = x^2 + 23y^2   (N/23) = +1    ( 46 N): BRH  5/189 = 0.026455  no twist 0.026455  obs 0.026450  z = -0.51  zfib = -0.41  infl = 1.34
+  N in [4.00e+09, +198] p, q = x^2 + 23y^2   (N/23) = -1    ( 49 N): BRH   2/63 = 0.031746  no twist 0.026455  obs 0.031741  z = -0.42  zfib = -0.36  infl = 1.43
+  N in [6.00e+09, +198] a_p, a_q(11a1) even  11 | N         (  9 N): BRH    1/3 = 0.333333  no twist 0.555556  obs 0.333346  z = +0.23  zfib = +0.23  infl = 1.32
+  N in [6.00e+09, +198] a_p, a_q(11a1) even  (N/11) = +1    ( 46 N): BRH  41/81 = 0.506173  no twist 0.432099  obs 0.506189  z = +0.60  zfib = +0.25  infl = 1.31
+  N in [6.00e+09, +198] a_p, a_q(11a1) even  (N/11) = -1    ( 45 N): BRH  11/27 = 0.407407  no twist 0.432099  obs 0.407417  z = +0.31  zfib = +0.03  infl = 1.45
+  N in [6.00e+09, +198] p, q = x^2 + 23y^2   23 | N         (  4 N): BRH      0 observed 0.000000 (exact)
+  N in [6.00e+09, +198] p, q = x^2 + 23y^2   (N/23) = +1    ( 46 N): BRH  5/189 = 0.026455  no twist 0.026455  obs 0.026443  z = -1.39  zfib = -0.90  infl = 1.33
+  N in [6.00e+09, +198] p, q = x^2 + 23y^2   (N/23) = -1    ( 50 N): BRH   2/63 = 0.031746  no twist 0.026455  obs 0.031747  z = +0.13  zfib = +0.26  infl = 1.43
+  N in [8.00e+09, +198] a_p, a_q(11a1) even  11 | N         (  9 N): BRH    1/3 = 0.333333  no twist 0.555556  obs 0.333372  z = +0.81  zfib = +0.81  infl = 1.31
+  N in [8.00e+09, +198] a_p, a_q(11a1) even  (N/11) = +1    ( 46 N): BRH  41/81 = 0.506173  no twist 0.432099  obs 0.506185  z = +0.53  zfib = +0.65  infl = 1.29
+  N in [8.00e+09, +198] a_p, a_q(11a1) even  (N/11) = -1    ( 45 N): BRH  11/27 = 0.407407  no twist 0.432099  obs 0.407376  z = -1.21  zfib = -1.47  infl = 1.46
+  N in [8.00e+09, +198] p, q = x^2 + 23y^2   23 | N         (  4 N): BRH      0 observed 0.000000 (exact)
+  N in [8.00e+09, +198] p, q = x^2 + 23y^2   (N/23) = +1    ( 48 N): BRH  5/189 = 0.026455  no twist 0.026455  obs 0.026458  z = +0.40  zfib = +0.49  infl = 1.33
+  N in [8.00e+09, +198] p, q = x^2 + 23y^2   (N/23) = -1    ( 48 N): BRH   2/63 = 0.031746  no twist 0.026455  obs 0.031744  z = -0.19  zfib = +0.12  infl = 1.42

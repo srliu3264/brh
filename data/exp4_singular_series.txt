@@ -1,0 +1,6 @@
+c0 = (1-gamma-log 2pi)/2 = -0.70755
+H=     100: [sum (H-h)S(h) - H^2/2 + (H/2)log H]/H = -0.68916;  sum_(h<=H) S(h) - H + (1/2)log H = -0.4717
+H=    1000: [sum (H-h)S(h) - H^2/2 + (H/2)log H]/H = -0.70492;  sum_(h<=H) S(h) - H + (1/2)log H = -0.4644
+H=   10000: [sum (H-h)S(h) - H^2/2 + (H/2)log H]/H = -0.70662;  sum_(h<=H) S(h) - H + (1/2)log H = -0.2730
+H=  100000: [sum (H-h)S(h) - H^2/2 + (H/2)log H]/H = -0.70752;  sum_(h<=H) S(h) - H + (1/2)log H = -0.4765
+H= 1000000: [sum (H-h)S(h) - H^2/2 + (H/2)log H]/H = -0.70753;  sum_(h<=H) S(h) - H + (1/2)log H = -0.5304

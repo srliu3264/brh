@@ -1,0 +1,58 @@
+\section{Formalization in Lean}\label{app:lean}
+
+The definitions of Section~\ref{sec:conj} and the statement of the BRH Conjecture are formalized in Lean~4 with the Mathlib library, in the directory \url{https://github.com/srliu3264/brh/tree/master/lean}. All the theorems below are implications: they say nothing about whether the conjecture is true, for which the evidence is Section~\ref{sec:evidence}.
+
+\subsection{The formal statement}
+The module \texttt{BRH/Statement.lean} defines linear patterns, their local densities, singular series and Hardy--Littlewood laws modulo $m$ (Definitions~\ref{def:pattern}--\ref{def:HLmeasure}); Frobenius data with conditions \ref{FD1}--\ref{FD2} (Definition~\ref{def:datum}); the entangled Haar measure (Definition~\ref{def:entangled}); AHH for linear patterns and its square-root form (Conjecture~\ref{conj:AHH}); polynomial patterns, forcing data and the Bateman--Horn conjecture (Conjecture~\ref{conj:AHHpoly}); the zero side (Conjectures~\ref{conj:harmonic}--\ref{conj:patternmoments}); and the trivial and cyclotomic data. The formal conjecture \texttt{BRHConjecture X} is a statement about a \emph{context} \texttt{X}: a set of Frobenius data that contains the trivial datum and the cyclotomic datum $(\Z/m)^\times$ of every level $m$, together with the forcing data, harmonic families and primitive $L$-functions attached to them. It asserts parts (I)--(III) of the conjecture for every datum of the context.
+
+The formal statement differs from Section~\ref{sec:conj} as follows.
+\begin{itemize}[leftmargin=*]
+\item An abstract context replaces the informal quantification over data of motivic or automorphic origin.
+\item AHH is stated for all non-degenerate linear patterns; for a non-admissible pattern both sides are $o(x^d)$, so nothing is gained or lost. Functoriality is stated for admissible patterns, where the entangled measure is a probability measure.
+\item Singular series and Bateman--Horn constants are limits of partial products over the primes in increasing order.
+\item The zero side is stated at leading order; the pattern families are stated for $(n,n+h)$, $(n,N-n)$ and the quadratic characters $\chi_{p^*}$.
+\end{itemize}
+Only the last choice restricts the conjecture: it makes the formal hypothesis weaker than the conjecture of Section~\ref{sec:conj}, so it does not affect the theorems below. The others are reformulations; in particular the limits of partial products are the usual singular series and Bateman--Horn constants. For the minimal context, which contains only the trivial and cyclotomic data and the zeros of $\zeta$, some conjuncts are vacuous (those about polynomial patterns with forcing, harmonic families and independence); the others are theorems, widely believed conjectures (Hardy--Littlewood in progressions with square-root errors, Bateman--Horn, Montgomery's pair correlation conjecture), or the new pattern-family conjectures of this paper. In particular the formal hypothesis is not trivially false, which would make every deduction from it vacuous.
+
+\subsection{Machine-checked consequences}
+Table~\ref{tab:lean} lists the consequences proved in Lean from \texttt{BRHConjecture}, or unconditionally. Every proof is checked by Lean's kernel, contains no \texttt{sorry}, and uses only the three standard axioms of Lean's foundations (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}). The first eight theorems, together with the five classical reductions at the end of the table, are also checked against a separately stated challenge file by the \texttt{lake comparator} tool, with three independent kernels. In the table, $\theta(x)=\sum_{p\le x}\log p$ and $\theta(x,\chi)=\sum_{p\le x}\chi(p)\log p$.
+
+\begin{table}[ht]
+\centering\footnotesize
+\caption{Theorems proved in Lean. ``Uses'' names the part of the conjecture that the proof uses; the other parts are not needed.}\label{tab:lean}
+\begin{tabular}{>{\raggedright}p{6.2cm}>{\raggedright}p{3.6cm}>{\raggedright\arraybackslash}p{4.6cm}}
+\toprule
+statement & uses & Lean theorem\\
+\midrule
+\multicolumn{3}{l}{\emph{Famous conjectures}}\\
+Riemann Hypothesis (Mathlib's statement) & (I), square-root form, trivial datum & \texttt{BRH\_\allowbreak{}implies\_\allowbreak{}RiemannHypothesis}\\
+GRH for all Dirichlet $L$-functions & (I), square-root form, cyclotomic data & \texttt{BRH\_\allowbreak{}implies\_\allowbreak{}GRH}\\
+Hardy--Littlewood in arithmetic progressions & (I), cyclotomic data & \texttt{BRH\_\allowbreak{}implies\_\allowbreak{}HardyLittlewoodAP}\\
+Dickson's conjecture; prime $k$-tuples for every $k$ & (I), trivial datum & \texttt{BRH\_\allowbreak{}implies\_\allowbreak{}Dickson}, \texttt{\dots PrimeTuples}\\
+twin primes; de Polignac (consecutive primes) & (I), trivial datum & \texttt{BRH\_\allowbreak{}implies\_\allowbreak{}TwinPrime}, \texttt{\dots Polignac}\\
+Goldbach for all sufficiently large even $N$ & (I), trivial datum & \texttt{BRH\_\allowbreak{}implies\_\allowbreak{}GoldbachForLargeEven}\\
+\midrule
+\multicolumn{3}{l}{\emph{New predictions (Section~\ref{sec:hl} and Appendix~\ref{app:S3S4})}}\\
+twin primes: $35/81$ for the parities of $a_p,a_{p+2}$ of $11a1$, as root counts of $x^3-x^2+x+1$ & (I), the $S_3$-datum of the $2$-division field & \texttt{BRH\_\allowbreak{}implies\_\allowbreak{}twin\_\allowbreak{}root\_\allowbreak{}law\_\allowbreak{}11a1}\\
+twin primes: $5/189$ for $p,p+2$ both split in the Hilbert class field of $\Q(\sqrt{-23})$ & (I), its $S_3$-datum & \texttt{BRH\_\allowbreak{}implies\_\allowbreak{}twin\_\allowbreak{}split\_\allowbreak{}law\_\allowbreak{}23}\\
+Goldbach: $\frac13,\frac{41}{81},\frac{11}{27}$ by $(N/11)$, and $0,\frac5{189},\frac2{63}$ by $(N/23)$ & (I), the same data & \texttt{BRH\_\allowbreak{}implies\_\allowbreak{}goldbach\_\allowbreak{}root\_\allowbreak{}law\_\allowbreak{}11a1}, \texttt{\dots split\_\allowbreak{}law\_\allowbreak{}23}\\
+twin primes: $\sum(r(p)-1)(r(p+2)-1)\log p\log(p+2)=o(x)$ for any cubic $S_3$-field & (I), its $S_3$-datum & \texttt{BRH\_\allowbreak{}implies\_\allowbreak{}twin\_\allowbreak{}invisible\_\allowbreak{}cubic}\\
+\midrule
+\multicolumn{3}{l}{\emph{Structural results (Section~\ref{subsec:structure})}}\\
+Lemma~\ref{lem:structure}, integral formula, for every finite datum & definitions & \texttt{integral\_\allowbreak{}entangled\_\allowbreak{}finite}\\
+Proposition~\ref{thm:invisible}\,(i), the AHH step & (I), any compact datum & \texttt{AHH\_\allowbreak{}invisible}\\
+Theorem~\ref{thm:reciprocity}\,(i) & unconditional & \texttt{singularSeries\_\allowbreak{}goldbach\_\allowbreak{}eq}, \texttt{hlProb\_\allowbreak{}goldbach\_\allowbreak{}eq}\\
+Proposition~\ref{prop:goldind} & (I), cyclotomic data & \texttt{BRH\_\allowbreak{}implies\_\allowbreak{}goldbach\_\allowbreak{}character\_\allowbreak{}law}, \texttt{\dots hl\_\allowbreak{}character\_\allowbreak{}law}\\
+Conjecture~\ref{conj:cohAHH} implies AHH for $(f,f+h)$ over $\F_q[T]$ when $q>C^{2/c}$: the bookkeeping from the trace formula & Conjecture~\ref{conj:cohAHH}, with the Lefschetz formula and Deligne's bound as hypotheses & \texttt{cohomological\_\allowbreak{}AHH\_\allowbreak{}implies\_\allowbreak{}AHH}\\
+\midrule
+\multicolumn{3}{l}{\emph{Classical reductions (standard hypotheses, no BRH)}}\\
+$\theta(x)=x+O(x^{1/2+\varepsilon})\Rightarrow$ RH; with $\theta(x,\chi)=O(x^{1/2+\varepsilon})$ for $\chi\ne1$, GRH & --- & \texttt{riemannHypothesis\_\allowbreak{}of\_\allowbreak{}theta\_\allowbreak{}isBigO}, \texttt{grh\_\allowbreak{}of\_\allowbreak{}theta\_\allowbreak{}isBigO}\\
+Hardy--Littlewood $\Rightarrow$ Dickson, de Polignac, Goldbach for large $N$ & --- & \texttt{dickson\_\allowbreak{}of\_\allowbreak{}hardyLittlewood} and two others\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The proofs of the famous conjectures follow the classical routes of Sections~\ref{sec:rh}--\ref{sec:hl}. RH comes from $\theta(x)=x+O(x^{1/2+\varepsilon})$ through the Mellin transform of $-\zeta'/\zeta-\zeta$, the identity theorem and the functional equation. GRH for Dirichlet $L$-functions is the same argument for the cyclotomic data, tested on one-dimensional characters, followed by reduction to primitive characters. Dickson, twin primes and Goldbach come from the positivity of singular series, and de Polignac from comparing pair sums with triple sums. The new predictions use the cubic data of Appendix~\ref{app:S3S4}; for each of them its group is $S_3$ with the discrete topology, its shadow is the sign, and $\Phi(p)$ is read off from the number of roots modulo $p$. The proof evaluates the entangled measure exactly as an average over residues modulo the conductor, and the kernel then computes the constants. In each case the hypothesis that the datum belongs to the context is explicit.
+
+\subsection{What is not formalized}
+The arithmetic inputs that identify the cubic data with Frobenius data are not formalized: Dedekind's theorem (the class from the factorization modulo $p$), Stickelberger's theorem~\ref{FD1}, Chebotarev's density theorem~\ref{FD2}, and the classical facts behind the labels ($a_p(11a1)\bmod2$, $x^2+23y^2$, $\tau(p)\bmod23$). The formal conjecture asserts \ref{FD1} and \ref{FD2} for the data in its context, and for these data they hold by those theorems. Mathlib has no Chebotarev density theorem, no global class field theory and no Artin or automorphic $L$-functions, so the forcing theorem (Theorem~\ref{thm:forcing}), Propositions~\ref{prop:notfrob} and~\ref{prop:archforcing}, and GRH for Artin and automorphic $L$-functions are not formalized. Nor are the representation-theoretic step of Proposition~\ref{thm:invisible}\,(i) (characters of irreducible representations not factoring through $\alpha$ have mean zero on the cosets of $\ker\alpha$), Theorem~\ref{thm:reciprocity}\,(ii), or the analytic results of Section~\ref{sec:pair}. Schinzel's Hypothesis~H is proved only conditionally on the positivity of the Bateman--Horn constants, which needs the prime ideal theorem. Over $\F_q[T]$, Mathlib has no \'etale cohomology and no theory of weights, so the objects of Conjecture~\ref{conj:cohAHH} (pattern spaces, the local systems $\mathcal L_n(\Phi)$, their cohomology) cannot yet be stated. The Lean theorem takes the conclusions of the Lefschetz trace formula and of Deligne's theorem as hypotheses (the decorated sum is $\sum_i m_i\alpha_i$ over Frobenius eigenvalues $\alpha_i$ with complex multiplicities $m_i$, and the low-weight eigenvalues satisfy $|\alpha_i|\le q^{(2-c)n/2}$) and checks the estimate and the threshold. Because the multiplicities appear explicitly, the omission corrected in Conjecture~\ref{conj:cohAHH}\,(ii), a Betti bound without them, would have made the hypotheses insufficient to prove the conclusion.

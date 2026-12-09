@@ -1,0 +1,29 @@
+X=1000000000, sqrt(X)=31622  (computed by exp6_variance.c from cache/ap<label>_1e09.npy)
+11a1: diag/X - log X = -1.0002
+   h=      10  V/(hX) - log X = -1.0020
+   h=      30  V/(hX) - log X = -1.0013
+   h=     100  V/(hX) - log X = -0.9982
+   h=     300  V/(hX) - log X = -0.9964
+   h=    1000  V/(hX) - log X = -0.9871
+   h=    3000  V/(hX) - log X = -0.9970
+   h=   10000  V/(hX) - log X = -1.0378
+   h=   30000  V/(hX) - log X = -1.9586
+   h=  100000  V/(hX) - log X = -4.6200
+   h=  300000  V/(hX) - log X = -6.6091
+   h= 1000000  V/(hX) - log X = -9.0080
+   h= 3000000  V/(hX) - log X = -10.9449
+   h=10000000  V/(hX) - log X = -13.5653
+37a1: diag/X - log X = -1.0006
+   h=      10  V/(hX) - log X = -0.9987
+   h=      30  V/(hX) - log X = -1.0000
+   h=     100  V/(hX) - log X = -1.0035
+   h=     300  V/(hX) - log X = -1.0013
+   h=    1000  V/(hX) - log X = -1.0035
+   h=    3000  V/(hX) - log X = -1.0184
+   h=   10000  V/(hX) - log X = -1.1631
+   h=   30000  V/(hX) - log X = -1.8814
+   h=  100000  V/(hX) - log X = -3.6372
+   h=  300000  V/(hX) - log X = -5.8578
+   h= 1000000  V/(hX) - log X = -8.0845
+   h= 3000000  V/(hX) - log X = -10.1038
+   h=10000000  V/(hX) - log X = -13.5374

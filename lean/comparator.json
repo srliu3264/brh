@@ -1,0 +1,25 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "BRH.BRH_implies_RiemannHypothesis",
+    "BRH.BRH_implies_GRH",
+    "BRH.BRH_implies_HardyLittlewoodAP",
+    "BRH.BRH_implies_Dickson",
+    "BRH.BRH_implies_PrimeTuples",
+    "BRH.BRH_implies_TwinPrime",
+    "BRH.BRH_implies_Polignac",
+    "BRH.BRH_implies_GoldbachForLargeEven",
+    "BRH.riemannHypothesis_of_theta_isBigO",
+    "BRH.grh_of_theta_isBigO",
+    "BRH.dickson_of_hardyLittlewood",
+    "BRH.polignac_of_hardyLittlewood",
+    "BRH.goldbachForLargeEven_of_hardyLittlewood"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

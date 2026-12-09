@@ -1,0 +1,160 @@
+\subsection{Montgomery's pair correlation conjecture and the GUE}\label{sec:pair}
+
+\subsubsection{The orbit--spectrum dictionary}\label{subsec:dictionary}
+The two sides of the conjecture are linked by the explicit formula of Riemann and von Mangoldt, in the form due to Weil \cite{Wei52} (often called the Guinand--Weil explicit formula), which expresses sums over prime powers, weighted by the Frobenius data of a representation $r$, as sums over the zeros of $L(s,r)$. It is a Fourier duality between primes and zeros, though not an equivalence of categories (\S\ref{subsec:categorical}). In the language of quantum chaos (\S\ref{subsec:physics}) the primes are periodic orbits and the zeros are energy levels; hence the name \emph{orbit--spectrum dictionary} for Table~\ref{tab:dictionary}. Except for the rows marked ``this paper'', its entries are classical, and we claim no novelty for the dictionary itself.
+
+\begin{table}[ht]
+\centering\footnotesize
+\caption{The orbit--spectrum dictionary, through the explicit formula.}\label{tab:dictionary}
+\begin{tabular}{r>{\raggedright}p{5.0cm}>{\raggedright}p{5.0cm}>{\raggedright\arraybackslash}p{3.5cm}}
+\toprule
+ & orbit side: prime side (I) & spectral side: zero side (II) & source\\
+\midrule
+1 & $\sum_{p\le x}\chi_r(\Phi(p))\log p=\delta_rx+O(x^{1/2+\varepsilon})$ & GRH for $L(s,r)$ & von Koch \cite{vK01}; Prop.~\ref{prop:GRH}\\
+2 & two-point sums $\sum_n\Lambda(n)\Lambda(n+h)$, averaged over $h$ & pair correlation of zeros & \cite{Mon73,GM87}; Prop.~\ref{prop:IimpliesII}\\
+3 & the term $-\frac12H\log H$ in $\sum_{h\le H}(H-h)\Sing(h)$ & the term $-\bigl(\frac{\sin\pi u}{\pi u}\bigr)^2$ & \cite{BK96a,MS02}\\
+4 & higher singular-series averages & $n$-level correlations & \cite{BK96a,BK96b,MS02}\\
+5 & decorated singular series for $\chi\bmod q$: the term $\frac12\log q$ & zero density $\frac1{2\pi}\log\frac{qt}{2\pi}$ of $L(s,\chi)$ & Thm.~\ref{thm:decMS} (this paper)\\
+6 & decorations $\eta_1\otimes\eta_2$ averaged over $h$: the term $-\frac12H\log H$ appears iff $\eta_2=\bar\eta_1$, and otherwise the average is $O(H)$ & zeros of distinct primitive $L$-functions are uncorrelated & orthogonality \cite{Sel92}; \cite{RS96,MP99,LY02}\\
+7 & non-abelian decorations: no two-point main term for any $h$ (Prop.~\ref{thm:invisible}) & the diagonal regime of the variance of prime sums & Prop.~\ref{prop:BKS}, Ex.~\ref{ex:wt1} (this paper); \cite{BKS16}\\
+8 & Goldbach sums $\sum_{p+q=N}$, averaged over $N$ & sums over single zeros; pairs of zeros only at lower order, through $\Gamma(\rho)\Gamma(\rho')/\Gamma(\rho+\rho'+k)$, dominated by $\gamma,\gamma'$ of the same sign & \cite{Fuj91,Gra07,LZ15,BhR18,GS23}; with characters \cite{BHMS19}\\
+9 & self-dual decorations, $\pi\cong\pi^\vee$ & non-unitary symmetry types & \cite{KS99,SST16}; Principle~\ref{princ:conj}\\
+10 & over $\F_q[T]$: Frobenius classes at points, governed by the monodromy of the sheaf & Frobenius eigenvalues on cohomology; the statistics of a family are governed by the monodromy of the family & Grothendieck--Lefschetz, Deligne, \cite{KS99}; for patterns Conj.~\ref{conj:goursat} (this paper)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The correspondence is not an equivalence: the zero side sees two-point prime statistics only after averaging over the shift, so we expect twin primes and the individual-shift laws of \S\ref{sec:goldbach} (tested in Appendix~\ref{app:numerics}) to be invisible to it (heuristic argument in \S\ref{subsec:average}); conversely, fine zero statistics require all the higher prime correlations. Goldbach sums have no simple pair-correlation reading (row~8), and the conjugation twist of Theorem~\ref{thm:reciprocity} appears on the zero side only through Gauss sums (\S\ref{sec:hl}).
+
+The correspondence itself is classical, not only its rows: Weil's explicit formula \cite{Wei52} is the arithmetic analogue of Selberg's trace formula, and of Gutzwiller's trace formula in quantum chaos \cite{Gut71,Ber86,BeK99,Con99}. The principle that the same local data govern the statistics on both sides is classical too: Bogomolny and Keating derived the correlations of zeros from the Hardy--Littlewood singular series \cite{BK96a,BK96b}; over finite fields the Frobenius classes and the zeros are governed by the monodromy groups of the sheaf and of the family, respectively \cite{KS99}; for families, the distribution of the local parameters determines the symmetry type and the low-lying zeros \cite{ILS00,ShT16,SST16}; and the ratios conjecture produces both kinds of statistics from one recipe \cite{CFZ08}. What the conjecture adds is the extension of this principle to prime patterns decorated by Frobenius data, where the local data are the entangled measure and its abelian shadow. On the prime side the abelian shadow decides which two-point sums have main terms (Proposition~\ref{thm:invisible}); on the zero side the same measure supplies the arithmetic factors of the pattern families (Conjectures~\ref{conj:patternfamily} and~\ref{conj:patternmoments}). Theorem~\ref{thm:decMS}, Proposition~\ref{prop:BKS} and Example~\ref{ex:wt1} test the agreement with the classical zero side at second order, in degree two and in weight one. Two consequences concern the interface directly: along twin primes, the central values $L(\frac12,\chi_{p^*})$ and $L(\frac12,\chi_{(p+2)^*})$ are coupled through the arithmetic factor of Conjecture~\ref{conj:patternmoments}(b), with coupling constant $\kappa_{(n,n+2)}(\frac12)=1.773$ computed from the Hardy--Littlewood measure (Section~\ref{sec:zeros}); and the diagonal regime of Proposition~\ref{prop:BKS} is predicted for Artin data as well, where invisibility follows from the finite datum alone (Example~\ref{ex:wt1}).
+
+\subsubsection{The physical reading: periodic orbits, holonomies and symmetry classes}\label{subsec:physics}
+In quantum chaos the dictionary of \S\ref{subsec:dictionary} relates periodic orbits to energy levels. The correspondence below is between formulas: the dynamical system behind the arithmetic side is hypothetical \cite{BeK99}, and expressions such as ``the case of $\zeta$'' or ``arithmetic partners'' refer to the formulas, not to a flow.
+
+\emph{Trace formulas.} Let $r$ be an irreducible unitary representation of $G$ with character $\chi_r$, assume GRH for $L(s,r)$, and write its zeros as $\frac12+iE_j$. The oscillating part of the counting function of the $E_j$ is, formally,
+\[
+N_{\mathrm{osc}}(E)=\frac1\pi\,\Im\log L(\tfrac12+iE,r)=-\frac1\pi\,\Im\sum_{p\notin S}\sum_{k\ge1}\chi_r\bigl(\Phi(p)^{-k}\bigr)\,\frac{e^{ikE\log p}}{k\,p^{k/2}},
+\]
+and Gutzwiller's trace formula \cite{Gut71} for the energy levels of a quantized chaotic system is
+\[
+N_{\mathrm{osc}}(E)\sim\frac1\pi\,\Im\sum_\gamma\sum_{k\ge1}\chi_r(g_\gamma^k)\,\frac{e^{ik(S_\gamma(E)/\hbar-\sigma_\gamma\pi/2)}}{k\,|\det(M_\gamma^k-1)|^{1/2}},
+\]
+the sum being over the primitive periodic orbits $\gamma$, with action $S_\gamma$, period $T_\gamma=dS_\gamma/dE$, monodromy matrix $M_\gamma$ and Maslov index $\sigma_\gamma$; for a compact hyperbolic surface it is exact, and is Selberg's trace formula. The factor $\chi_r(g_\gamma^k)$ is present when the wave functions carry an internal degree of freedom, transported around $\gamma$ by a holonomy $g_\gamma\in G$: for spin $\frac12$, with $G=SU(2)$, see \cite{BoK99}; for a flat unitary bundle on a hyperbolic surface it is the character in Selberg's trace formula \cite{Hej76}. For $r=\mathbf 1$ the two formulas match \cite{Ber86,BeK99}: the primes are the primitive periodic orbits, with periods $T_p=\log p$, phases $S_p/\hbar=E\log p$ and stability factors $p^{-k/2}=e^{-kT_p/2}$, the long-orbit form of $|\det(M_\gamma^k-1)|^{-1/2}$ for Lyapunov exponent $1$. The sign does not match: it would need a Maslov phase $\pi$ for every $k$, whereas the phase $k\sigma_\gamma\pi/2$ is linear in $k$. For general $r$ the holonomy of the orbit $p$ is $g_p=\Phi(p)^{-1}$, and a decorated prime sum is a periodic-orbit sum weighted by holonomies.
+
+\emph{Heisenberg time.} The \emph{Heisenberg time} $T_H$ is $2\pi\hbar$ times the mean density of levels; for the $E_j$ at height $E$ it is $T_H=\log\bigl(q_r(E/2\pi)^{\dim r}\bigr)$, with $q_r$ the conductor. The \emph{form factor} $K(\tau)$ is the Fourier transform of the pair correlation of the levels at time $\tau T_H$, so the orbit $n$ enters at $\tau=\log n/T_H$. For $\zeta$ it is Montgomery's function \cite{Mon73}, with $\tau=\alpha$:
+\[
+F(\alpha)=\Bigl(\frac E{2\pi}\log E\Bigr)^{-1}\sum_{0<E_j,E_k\le E}E^{i\alpha(E_j-E_k)}\,\frac4{4+(E_j-E_k)^2}.
+\]
+$K$ is a sum over pairs of orbits $(\gamma,\gamma')$ with phases $e^{i(S_\gamma-S_{\gamma'})/\hbar}$. Berry's diagonal approximation $\gamma'=\gamma$ gives $K(\tau)=\tau$, the GUE value for $\tau<1$ ($2\tau$ with time-reversal symmetry) \cite{Ber85}; for $\zeta$ this is Montgomery's theorem $F(\alpha)=\alpha+o(1)$ for fixed $0<\alpha<1$, under RH. For the orbits $n$ and $n+h$ the phase is $E\log(1+h/n)\approx Eh/n$, bounded only for $n\gg Eh$, so these pairs interfere from $\tau=\log E/T_H\to1/\dim r$ on. If $\dim r=1$ that is the Heisenberg time, beyond which the GUE value is $K=1$ and the Hardy--Littlewood correlations of the pairs supply the difference $1-\tau$ \cite{Kea93,BK96a,BK96b}; these are rows~2, 3 and~5 of Table~\ref{tab:dictionary}, and the term $\frac12\log q$ of Theorem~\ref{thm:decMS} is the conductor in $T_H=\log(qE/2\pi)$. If $\dim r=d\ge2$ the pairs interfere already on $1/d\le\tau<1$. There the conjectured GUE value is still $\tau$ (the pair correlation is known only for $\tau<1/d$, in general under further hypotheses \cite{RS96,MP99}), so their contributions must cancel at leading order (row~7). In the variance of $\sum_{y<n\le y+H}\Lambda_r(n)$ over $y\le X$, where $\Lambda_r(n)$ are the coefficients of $-L'/L(s,r)$ and $E=X/H$, this range is $1\le H<X^{1-1/d}$, the lower regime of \cite{BKS16} (\S\ref{subsec:deg2}).
+
+\emph{Partner orbits.} In a chaotic system the pairs of orbits with action difference of order $\hbar$ differ by reconnections at self-encounters. With time-reversal symmetry they add $-2\tau^2+\cdots$ to the diagonal term $2\tau$, a series which sums to the GOE form factor $2\tau-\tau\log(1+2\tau)$ of the range $\tau\le1$ \cite{SR01,MHBHA04}; without it, the case of $\zeta$, their contributions cancel for $\tau<1$ \cite{MHBHA04}. With time-reversal symmetry, in the simplest (Sieber--Richter) pair $\gamma$ consists of two loops and $\gamma'$ traverses the second one backwards, so $g_\gamma=g_1g_2$ and $g_{\gamma'}=g_1g_2^{-1}$. For $g_1,g_2$ independent and Haar-distributed in $G$, as in the model of \cite{BoH03}, and $\chi$ an irreducible character of $G$, Schur orthogonality gives
+\[
+\mathbb E\bigl[\chi(g_1g_2)\,\overline{\chi(g_1g_2^{-1})}\bigr]=\frac{\mathbb E[\chi(g_2^2)]}{\chi(1)}=\frac{\iota(\chi)}{\chi(1)},
+\]
+with $\iota(\chi)\in\{1,0,-1\}$ the Frobenius--Schur indicator: the holonomies of partner orbits are correlated whenever $\chi$ is self-dual. For spin $\frac12$ the value is $-\frac12$, and this is why the second-order terms of the GOE form factor and of the GSE form factor $\frac\tau2+\frac{\tau^2}4+\cdots$ have opposite signs \cite{BoH03}. Here the analogy shows a difference. The arithmetic partners $n$ and $n+h$ share no loop, and by Proposition~\ref{thm:invisible} the corresponding average $\int\chi\otimes\bar\chi\,d\mu_{T_{(0,h)},\Dat}$ is $0$ unless $\chi$ factors through the abelian shadow, where it is $\rho_q(h)$ for a non-trivial Dirichlet character modulo a prime $q\ge3$ (\S\ref{subsec:decorated}): abelian holonomies are correlated through congruences, and non-abelian ones are not. Thus under AHH no off-diagonal main term exists for non-abelian decorations. With the square-root error term of part~(I), uniform in $h$, this gives the required cancellation for $H\le X^{1/2-2\varepsilon}$, that is on $1/d\le\tau<2/d$: the whole range for $d=2$ (Proposition~\ref{prop:BKS}, Example~\ref{ex:wt1}), but not for $d\ge3$ (\S\ref{subsec:deg2}).
+
+\emph{Symmetry classes.} The symmetry class of a quantum system is decided by its antiunitary symmetries: time reversal $\mathcal T$ with $\mathcal T^2=\pm1$ in Dyson's threefold way \cite{Dys62}, and in addition particle--hole conjugation $\mathcal C$ with $\mathcal C^2=\pm1$ in the tenfold classification that goes back to Altland and Zirnbauer \cite{AZ97}. A particle--hole symmetry makes the spectrum symmetric about $0$, as the zeros of a self-dual family are symmetric about the central point. The groups of Katz and Sarnak are the compact symmetric spaces of classes A, C and D, and in classes C and D the mean density of levels at distance $x$ from $0$, in units of the mean spacing, is the $1$-level density of \S\ref{subsec:families} \cite{AZ97}:
+\begin{center}\small
+\begin{tabular}{lccccc}
+\toprule
+members of the family & $\iota$ & symmetry type & class & $\mathcal C^2$ & density at distance $x$ from the centre\\
+\midrule
+not self-dual & $0$ & $U(N)$ & A & --- & $1$\\
+orthogonal & $+1$ & $USp(2N)$ & C & $-1$ & $1-\frac{\sin2\pi x}{2\pi x}$\\
+symplectic, root number $+1$ & $-1$ & $SO(2N)$ & D & $+1$ & $1+\frac{\sin2\pi x}{2\pi x}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For symplectic members with root number $-1$ the group is $SO(2N+1)$ and the density is $1-\frac{\sin2\pi x}{2\pi x}+\delta_0$. In this reading the antiunitary symmetry is complex conjugation, the archimedean Frobenius, and $\mathcal C^2=-\iota$ for the Frobenius--Schur indicator $\iota$ of the members: the cup product on $H^1$ reverses parity, so orthogonal members give symplectic families and symplectic members give orthogonal families (Principle~\ref{princ:conj}(a)). The correspondence between Katz--Sarnak types and symmetry classes is an analogy, not a theorem.
+
+\emph{Closed geodesics.} On the modular surface the primitive oriented closed geodesics correspond to the classes of primitive indefinite binary quadratic forms \cite{Sar82}. For a prime $p\equiv1\pmod4$ the $h_p$ geodesics of discriminant $p$ share the length $4\log\varepsilon_p$, where $h_p$ is the class number and $\varepsilon_p$ the fundamental unit of $\Q(\sqrt p)$, so by the class number formula their total length is $\ell(p)=4h_p\log\varepsilon_p=2\sqrt p\,L(1,\chi_p)$. Such degeneracies, of mean multiplicity $\sim2e^{t/2}/t$ among the geodesics of length $t$, make the spectrum of an arithmetic surface close to Poisson, not to the GOE predicted for generic chaotic systems \cite{BGS84,BGGS97}. Conjecture~\ref{conj:patternmoments}(a), stated for the linear pattern $\Psi=(4m+1,4m+1+h)$ in the variable $m$, with $4\mid h$, in place of $(n,n+h)$, predicts how the normalized total lengths $\tilde\ell(p)=\ell(p)/\sqrt p=2L(1,\chi_p)$ are correlated along prime patterns of discriminants:
+\[
+\frac{\mathbb E\bigl[\tilde\ell(p)\,\tilde\ell(p+h)\bigr]}{\mathbb E\bigl[\tilde\ell(p)\bigr]\,\mathbb E\bigl[\tilde\ell(p+h)\bigr]}\longrightarrow\kappa_\Psi(1),
+\]
+the averages being over the primes $p\le x$ with $p\equiv1\pmod4$ and $p+h$ prime. The coupling is $0.7308$ for $h=4$ and $1.2239$ for $h=8$, against $1$ for independence (Table~\ref{tab:geodesics}). For $\ell(p)$ itself the same coupling holds in windows $x<p\le x+y$ with $y/x\to0$ slowly, where $\sqrt p$ is essentially constant; over all $p\le x$ the factors $\sqrt p$ do not cancel in the ratio.
+
+\emph{Literal settings.} The reading of $\Phi(p)$ as a holonomy is literal for the closed orbits of a mixing pseudo-Anosov flow on a $3$-manifold, which obey the Chebotarev law in every finite quotient of the fundamental group \cite{McM13}, and in arithmetic topology, where primes behave like knots, the Legendre symbol is a linking number \cite{Mor12}, and Kim has built an arithmetic Chern--Simons theory with finite gauge group \cite{Kim15}. There the abelian shadow is the homological part of the holonomy, and AHH says that along a prime pattern the holonomies are independent and Haar-distributed given their homology classes, which the congruences of the pattern correlate. A question from statistical mechanics is item~\ref{open:statmech} of Section~\ref{sec:open}.
+
+\subsubsection{Singular series and the GUE}\label{subsec:BK}
+Goldston and Montgomery \cite{GM87} showed, assuming RH, that Montgomery's pair correlation conjecture is equivalent to an asymptotic for the variance of primes in short intervals; Bogomolny and Keating \cite{BK96a,BK96b} derived the GUE correlations of the zeros, with lower-order terms, from averages of Hardy--Littlewood singular series; and Montgomery and Soundararajan \cite{MS02,MS04} proved the relevant singular series averages and derived Gaussian moments for primes in short intervals from the Hardy--Littlewood conjecture. Concretely, with $\Sing(h)=\Sing(T_{(0,h)})$,
+\begin{equation}\label{eq:MS}
+\sum_{1\le h\le H}(H-h)\Sing(h)=\tfrac12H^2-\tfrac12H\log H+c_0H+O(H^{1/2+\varepsilon}),\qquad c_0=\tfrac12(1-\gamma-\log2\pi),
+\end{equation}
+see \cite{MS02} and \cite{FG95}. Through the explicit formula, the term $-\frac12H\log H$ is the Fourier shadow of the term $-\bigl(\frac{\sin\pi u}{\pi u}\bigr)^2$ in Montgomery's pair correlation function $1-\bigl(\frac{\sin\pi u}{\pi u}\bigr)^2$, and $c_0$ is the first arithmetic lower-order term.
+
+\subsubsection{The zero side sees twin primes only on average}\label{subsec:average}
+Through the explicit formula, statistics of the zeros of $\zeta$ control the sums $\sum_hw(h)\sum_n\Lambda(n)\Lambda(n+h)$ with smooth weights $w$; Goldston and Montgomery \cite{GM87} made this precise for the variance of primes in short intervals. An individual shift $h=2$ is a single unsmoothed Fourier coefficient in the shift variable, and recovering it would need the zeros of all Dirichlet $L$-functions (for the major arcs) and also minor-arc information that statistics of zeros do not contain. We therefore see no route from (II.a) to TPC, and we do not expect one. The converse direction holds in a range, by the following classical result. Montgomery stated it; Bolanz proved it in a 1987 Diplomarbeit, which covers $\alpha<3/2$ and was later extended by him to the range stated, and Goldston and Gonek gave a simpler proof by smoothing \cite{GG98}; see \cite[\S6]{Gol05}.
+
+\begin{proposition}[Montgomery, Bolanz, Goldston--Gonek]\label{prop:IimpliesII}
+Assume RH and
+\[
+\sum_{x<n\le2x}\Lambda(n)\Lambda(n+h)=\Sing(h)\,x+O_\varepsilon(x^{1/2+\varepsilon})\qquad\text{uniformly for }1\le h\le x^{1/2}.
+\]
+Then Montgomery's pair correlation conjecture $F(\alpha)\sim1$ holds uniformly for $1\le\alpha\le2-\delta$, for every $\delta>0$.
+\end{proposition}
+
+\begin{proof}[Sketch]
+For $1\le H\le x^{1/2-2\varepsilon}$, expanding the square gives
+\[
+\int_x^{2x}\bigl(\psi(y+H)-\psi(y)-H\bigr)^2dy=\sum_{|h|<H}(H-|h|)\sum_{x<n\le2x}(\Lambda(n)-1)(\Lambda(n+h)-1)+O(H^3\log^2x).
+\]
+By RH and the hypothesis, the inner sum is $x\log x+O(x)$ for $h=0$ and $(\Sing(h)-1)x+O(x^{1/2+\varepsilon})$ for $h\ne0$. Inserting \eqref{eq:MS} gives $Hx\log\frac xH+O(Hx)+O(H^2x^{1/2+\varepsilon})\sim Hx\log\frac xH$. A dyadic decomposition converts this into the Goldston--Montgomery form for intervals $[y,y+\delta y]$, $y\le X$, with $X^{-1}\le\delta\le X^{-1/2-2\varepsilon}$, and the theorem of Goldston and Montgomery \cite{GM87} (under RH) gives $F(\alpha)\sim1$ for $1\le\alpha\le(\frac12+2\varepsilon)^{-1}$.
+\end{proof}
+
+In the language of BRH, the strong form of~(I) for the trivial datum, applied to the one-point pattern (which gives RH by Proposition~\ref{prop:GRH}) and to the patterns $T_{(0,h)}$ uniformly for $1\le h\le x^{1/2}$, implies the GUE pair correlation of the zeros of $\zeta$ for $\alpha<2$.
+
+\subsubsection{Dirichlet $L$-functions: decorated singular series and the conductor}\label{subsec:decorated}
+For $\chi$ a non-trivial character modulo a prime $q\ge3$, the relevant correlations are $\sum_n\Lambda(n)\chi(n)\Lambda(n+h)\bar\chi(n+h)$. The decoration $\chi\otimes\bar\chi$ factors through the abelian shadow, and Proposition~\ref{thm:invisible}(ii) gives the main term $C_q(h)x$ with
+\[
+C_q(h)=\Sing(h)\,\rho_q(h),\qquad\rho_q(h)=\begin{cases}1&q\mid h,\\-\frac1{q-2}&q\nmid h,\end{cases}
+\]
+the value $-\frac1{q-2}$ being the Jacobi sum $\sum_{u\ne0,-h}\chi(u)\bar\chi(u+h)=-1$ averaged over the $q-2$ allowed residues; thus $C_q$ does not depend on $\chi$. The following theorem is the decorated analogue of \eqref{eq:MS}.
+
+\begin{theorem}\label{thm:decMS}
+For every prime $q\ge3$ and every $\varepsilon>0$,
+\[
+\sum_{1\le h\le H}(H-h)\,C_q(h)=-\tfrac12H\log H+\bigl(c_0+\tfrac12\log q\bigr)H+O_{q,\varepsilon}(H^{1/2+\varepsilon}),
+\]
+with $c_0=\frac12(1-\gamma-\log2\pi)$ as in \eqref{eq:MS}. In particular there is no $H^2$ term.
+\end{theorem}
+
+\begin{proof}
+Write $\Sing(h)=\Sing^{(q)}(h)\,\Sing_q(h)$, where $\Sing_q(h)$ is the local factor at $q$ and $\Sing^{(q)}(h)$, the product of the other local factors, equals $\sum_{(r,q)=1}\mu^2(r)c_r(h)/\varphi(r)^2$. A direct check gives $\Sing_q(h)\rho_q(h)=q\,c_q(h)/(q-1)^2$, and since $c_qc_r=c_{qr}$ for $(r,q)=1$ we obtain $C_q(h)=q\sum_{q\mid r}\mu^2(r)c_r(h)/\varphi(r)^2$. Using $\sum_hc_r(h)h^{-s}=\zeta(s)\prod_{\ell\mid r}(\ell^{1-s}-1)$ for squarefree $r$, we get for $\Re s>1$
+\begin{align*}
+D(s)&:=\sum_h\Sing(h)h^{-s}=\zeta(s)\prod_\ell\Bigl(1+\frac{\ell^{1-s}-1}{(\ell-1)^2}\Bigr),\\
+D_q(s)&:=\sum_hC_q(h)h^{-s}=\frac{q(q^{1-s}-1)}{(q-1)^2}\,\zeta(s)\prod_{\ell\ne q}\Bigl(1+\frac{\ell^{1-s}-1}{(\ell-1)^2}\Bigr).
+\end{align*}
+Thus $D_q(s)=R_q(s)D(s)$ with $R_q(s)=q(q^{1-s}-1)/\bigl((q-1)^2+q^{1-s}-1\bigr)$, and $D_q$ has the same analytic continuation and growth as $D$, since only the $q$-factor of $D$ has been replaced. Montgomery and Soundararajan \cite{MS02} write $D(s)=\zeta(s)\zeta(1+s)Q(s)$ with $Q$ holomorphic in $\Re s>-\frac12$, and evaluate $\sum_{h\le H}(H-h)\Sing(h)=\frac1{2\pi i}\int D(s)\frac{H^{s+1}}{s(s+1)}ds$ by moving the contour to $\Re s=-\frac12+\varepsilon$. The pole at $s=1$ gives $\frac12H^2$, the double pole at $s=0$ gives $-\frac12H\log H+c_0H$, and the shifted integral gives $O(H^{1/2+\varepsilon})$. The same argument applies to $D_q$, which has no pole at $s=1$ since $R_q(1)=0$. At $s=0$, $R_q(s)=1-s\log q+O(s^2)$ while $D(s)=-\frac1{2s}+O(1)$, so the Laurent expansion of $D_q$ differs from that of $D$ only by the additional constant $\frac12\log q$, which adds $\frac12H\log q$ to the residue.
+\end{proof}
+
+Table~\ref{tab:decMS} illustrates the theorem numerically. The theorem has a direct zero-side meaning: insert it into the variance computation of \S\ref{subsec:average}, with integration over $[0,X]$ as in \cite{MS04} and the diagonal $\sum_{n\le X}|\Lambda(n)\chi(n)|^2=X\log X-X+o(X)$. Assuming the decorated strong form of~(I) uniformly for $h\le H\le X^{1/2-\varepsilon}$, this gives, as $H\to\infty$,
+\[
+\int_0^X\bigl|\psi(y+H,\chi)-\psi(y,\chi)\bigr|^2dy=HX\Bigl(\log\frac{qX}H-\gamma-\log2\pi\Bigr)+o(HX).
+\]
+This is exactly the variance formula that Bui, Keating and Smith derive from the zero side for $L$-functions of degree one and conductor $q$, assuming GRH and the pair correlation conjecture \cite[Thms.~A1, C1]{BKS16}. The analytic conductor of $L(s,\chi)$ thus emerges, on the prime side, from the Jacobi sums of the Hardy--Littlewood measure at $q$, through $R_q'(0)=-\log q$.
+
+\subsubsection{Degree two: non-abelian invisibility and the diagonal regime}\label{subsec:deg2}
+Bui, Keating and Smith \cite{BKS16} showed, under GRH, that the pair correlation conjecture for an $L$-function of degree $d$ in the Selberg class is equivalent to an asymptotic for the variance of the corresponding prime sums in short intervals. For $d\ge2$ this variance has two regimes: below $H=X^{1-1/d}$ it is asymptotic to $HX\log X$, as if only the diagonal $h=0$ contributed, and above it the off-diagonal terms contribute. For $d=1$ there is a single regime, and the off-diagonal terms (the singular series) contribute at every scale.
+
+\begin{proposition}\label{prop:BKS}
+Let $f$ be a non-CM holomorphic newform of weight $k\ge2$ with trivial character, $\Lambda_f$ the coefficients of $-L'/L(s,f)$, and $\Dat$ its Sato--Tate datum ($G=SU(2)$, trivial abelian shadow). Assume the strong form of part~(I) for the patterns $T_{(0,h)}$ with datum $\Dat$ and decoration $(\mathrm{std},\overline{\mathrm{std}})$, uniformly for $1\le h\le x^{1/2}$. Then
+\[
+\int_x^{2x}\Bigl|\sum_{y<n\le y+H}\Lambda_f(n)\Bigr|^2dy=(1+o(1))\,Hx\log x\qquad\text{uniformly for }1\le H\le x^{1/2-2\varepsilon}.
+\]
+\end{proposition}
+
+\begin{proof}
+Expanding the square, the left side equals $\sum_{|h|<H}(H-|h|)\sum_{x<n\le2x}\Lambda_f(n)\overline{\Lambda_f(n+h)}$ up to boundary terms of size $O(H^3\log^2x)$. For $h=0$ the inner sum is $\sum_{x<p\le2x}|\lambda_f(p)|^2\log^2p+O(x^{1/2+\varepsilon})=(1+o(1))x\log x$, by the prime number theorem for $L(s,f\times\bar f)$. For $h\ne0$, the standard representation does not factor through the trivial abelian shadow ($SU(2)$ is perfect), so by Proposition~\ref{thm:invisible}(i) the main term vanishes and the strong form gives $O(x^{1/2+\varepsilon})$. Prime powers contribute $O(x^{1/2+\varepsilon})$ by Deligne's bound. The off-diagonal total is $O(H^2x^{1/2+\varepsilon})=o(Hx)$ for $H\le x^{1/2-2\varepsilon}$, and so is $O(H^3\log^2x)$.
+\end{proof}
+
+Thus, in degree two, the prime side yields the lower (diagonal) regime of Bui--Keating--Smith up to $x^{1/2-2\varepsilon}$, without GRH or any information on zeros. The reason is non-abelian invisibility: in degree one the decorations are Dirichlet characters, which factor through the abelian shadow and produce singular-series main terms from $H=1$ on, whereas in degree $d\ge2$ the decorations are invisible to additive patterns, there are no main terms, and a purely diagonal regime must exist. Two things are \emph{not} explained. The range $x^{1/2}$ comes from the square-root error terms and is the same for every $d$, so its agreement with the threshold $x^{1-1/d}$ at $d=2$ is a coincidence of exponents as far as we can tell. And the upper regime, as well as the regime $x^{1/2}\le H\le x^{1-1/d}$ for $d\ge3$, requires cancellation among the error terms of different shifts that part~(I) neither implies nor contradicts.
+
+Numerically, for the newforms $f$ of the curves $11a1$ and $37a1$ at $X=10^9$, with
+\[
+V(h)=\sum_{0\le y\le X-h}\Bigl|\sum_{y<n\le y+h}\Lambda_f(n)\Bigr|^2,
+\]
+the ratio $V(h)/(hX)$ has the diagonal value $\log X-1$ for $h$ well below $X^{1/2}$, leaves it near $X^{1/2}$, and beyond it decreases with slope close to $-2=-d$ in $\log h$, the behaviour of the upper regime in degree two (Appendix~\ref{app:series}, Table~\ref{tab:deg2}). At second order, in the normalization of \cite{BKS16} (integration over $[1,X]$, which differs from our sum over $0\le y\le X-h$ by a relative $O(h/X)$), part~(I) predicts the purely diagonal value $\tilde V(X,h)=hX(\log X-1)+o(hX)$ for $h\le X^{1/2-2\varepsilon}$, and the data agree with it. In the lower regime, Theorem~A2 of \cite{BKS16} derives from the hypothesis $\mathcal F_F(X,T)=\frac T\pi\log X+O(T^{1-c})$ for $T<X<T^{d}$ the mean square $\frac16\delta X^2(3\log X-4\log2)$ for intervals of length $\delta x$, and Theorem~C2 converts it to intervals of fixed length $h$, with the constant $-\frac12-\frac43\log2\approx-1.42$ in place of $-1$. This mean square equals $\sum_{k\ge1}\frac32\delta(2^{-k}X)^2\log(2^{-k}X)$ exactly, that is, $\int_0^X\delta x\log x\,dx$ evaluated with $\log x$ replaced by its value at the left end of each dyadic block. That is what their method gives: each dyadic block is obtained from a lemma that assumes the smoothed mean square to be constant on the block, up to a factor $1+O(e^{-cY})$ \cite[Lemma~2.3 and \S5.1]{BKS16}, and the proof of Theorem~A2 is stated to be essentially that of Theorem~A1, where the mean square divided by the length $\delta x$ of the intervals does not depend on $x$; in the regime of A2 this ratio grows like $\log x$. The exact integral, $\frac12\delta X^2(\log X-\frac12)$, corresponds to the constant $-1$. As far as we can see, the hypothesis of \cite{BKS16} is therefore consistent with the diagonal value $-1$ of part~(I), which the data confirm, and the constant $-1.42$ comes from this evaluation.
+
+\begin{example}[An Artin form of weight one]\label{ex:wt1}
+Let $L$ be the splitting field of $x^3-x-1$, with group $S_3$, and let $r$ be the $2$-dimensional irreducible representation. Then $L(s,r)=L(s,f)$ for the newform $f=\eta(z)\eta(23z)$ of weight $1$, level $23$ and nebentypus $\chi_{-23}$, and $a_p(f)=\chi_r(\Frob_p)=\nu(p)-1$ for $p\ne23$, where $\nu(p)=\#\{a\in\F_p:\ a^3-a-1=0\}$. The abelian shadow is the sign character, which is non-trivial, but $\chi_r$ has mean zero on both cosets of $A_3=\ker(\mathrm{sign})$, so by Proposition~\ref{thm:invisible} every two-point decorated sum $\sum_n\Lambda_f(n)\Lambda_f(n+h)$ with $h\ne0$ has main term $0$; for $h=2$ this is checked in Lean (Appendix~\ref{app:lean}). The proof of Proposition~\ref{prop:BKS} applies to this Artin datum: it uses only invisibility, the square-root form of part~(I) uniformly in $1\le h\le x^{1/2}$, the prime number theorem for $L(s,f\times\bar f)$ and the bound $|\Lambda_f(p^k)|\le2\log p$ for prime powers (here immediate, since the eigenvalues of $\Frob_p$ are roots of unity), none of which is affected by the weight, the nebentypus or the non-trivial shadow. So the variance of $\Lambda_f$ in short intervals is predicted to be purely diagonal for $H\le x^{1/2-2\varepsilon}$, although $f$ has weight one and finite image. Table~\ref{tab:deg2artin} tests this.
+\end{example}

@@ -1,0 +1,35 @@
+\subsection{Overview}\label{sec:overview}
+
+Table~\ref{tab:special} lists what BRH contains. The following subsections take the classical conjectures one family at a time, and Section~\ref{sec:langlands} treats the function field case and geometric Langlands. We distinguish three cases: the classical statement is an \emph{instance} of BRH (a special case of one of its axioms); it follows from BRH by a proof, given here or standard (\emph{rigorous}); or the passage is the usual Bogomolny--Keating or recipe-type \emph{heuristic}. A dagger marks the implications whose proofs are checked in Lean (Appendix~\ref{app:lean}).
+
+\begin{table}[p]
+\centering\footnotesize
+\caption{Specializations of the BRH Conjecture. $^\dagger$: checked in Lean (Appendix~\ref{app:lean}).}\label{tab:special}
+\begin{tabular}{>{\raggedright}p{4.4cm}>{\raggedright}p{3.4cm}>{\raggedright}p{2.5cm}>{\raggedright\arraybackslash}p{4.3cm}}
+\toprule
+statement & pattern / datum & part & implication\\
+\midrule
+RH$^\dagger$, GRH (Dirichlet$^\dagger$, Artin, automorphic) & $(n)$; $\Dat$ arbitrary & I, strong & rigorous, given meromorphic continuation (Prop.~\ref{prop:GRH})\\
+Chebotarev, Sato--Tate, Dirichlet & $(n)$ & I & built into Def.~\ref{def:datum}, \ref{FD2}\\
+twin primes$^\dagger$, Polignac$^\dagger$, HL $k$-tuples (Dickson$^\dagger$) & $T_{\mathbf h}$; trivial & I & instance of (I); not a specialization of the one-point part (Prop.~\ref{prop:notfrob}); seen by (II.a) only on average (heuristic, \S\ref{sec:twins})\\
+Goldbach for large even $N$$^\dagger$ & $G_N$; trivial & I & instance of (I)\\
+HL in progressions$^\dagger$ & $T_{\mathbf h}$; cyclotomic & I & instance of (I)\\
+Green--Tao--Ziegler (a theorem) & finite complexity & I & consistency\\
+Bateman--Horn, Schinzel's H, $n^2+1$ & polynomial; trivial & I (trivial datum) & instance of (I)\\
+Montgomery pair correlation, GUE & $T_{(0,h)}$ averaged & I $\Rightarrow$ II & under RH, rigorous for $\alpha<2$ (Prop.~\ref{prop:IimpliesII}, classical); heuristic (BK) beyond\\
+degree-one variance with conductor & $T_{(0,h)}$; Dirichlet & I $\Rightarrow$ II & rigorous (Thm.~\ref{thm:decMS}), matches \cite[Thms.~A1, C1]{BKS16}\\
+degree-two diagonal regime & $T_{(0,h)}$; $SU(2)$ & I $\Rightarrow$ prime-side variance & rigorous for $H\le x^{1/2-2\varepsilon}$ (Prop.~\ref{prop:BKS}); agrees with \cite{BKS16} at leading order; second-order constant: \S\ref{subsec:deg2}\\
+Katz--Sarnak, SST symmetry types & harmonic families & II & axiom of (II)\\
+CFKRS moments, CFZ ratios & harmonic families & II & axiom of (II)\\
+non-abelian invisibility (AHH step$^\dagger$) & linear; any $\Dat$ & I & rigorous (Prop.~\ref{thm:invisible}); theorem for finite complexity, Galois $\Dat$ \cite{Kan10,FT24}\\
+Goldbach reciprocity ((i)$^\dagger$), decorated Goldbach$^\dagger$ & $G_N$; any $\Dat$ & I & rigorous (Thm.~\ref{thm:reciprocity}, Prop.~\ref{prop:goldind})\\
+Frobenius laws along prime patterns ($35/81$$^\dagger$, $5/189$$^\dagger$, Goldbach constants$^\dagger$, $\tau\bmod23$) & $T_{\mathbf h}$, $G_N$; finite $\Dat$ & I & rigorous: exact evaluation of $\mu_{\Psi,\Dat}$ (Ex.~\ref{ex:tau23}, App.~\ref{app:S3S4})\\
+forced Frobenius, CM angles & polynomial & --- & unconditional (Thm.~\ref{thm:forcing})\\
+unforced statistics ($7/9$, $23/33$) & polynomial; finite $\Dat$ & I & rigorous\\
+class-number correlations & $T_{(0,h)}$, $G_N$; $\chi_{p^*}$ & I, II & rigorous for truncated Euler products; uniformity needed for $L(1,\cdot)$\\
+Lang--Trotter, Koblitz & $(n)$; $GL_2(\Zh)\times SU(2)$ & I (point masses) & heuristic (Rem.~\ref{rem:LT})\\
+Rudnick--Waxman (sectors) & Hecke angles of $\Q(i)$ & II & Principle~\ref{princ:conj}\\
+Bary-Soroker, Sawin--Shusterman & function-field analogue & \S\ref{sec:geometric} & consistency\\
+\bottomrule
+\end{tabular}
+\end{table}

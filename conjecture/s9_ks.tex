@@ -1,0 +1,38 @@
+\subsection{Katz--Sarnak symmetry types and moment conjectures}\label{sec:zeros}
+
+For harmonic families, part~(II.a) is the Katz--Sarnak philosophy \cite{KS99,KSBull} in the formulation of Sarnak, Shin and Templier, together with the leading-order moment and ratios recipes. In BRH the local measures $\mu_p^{\mathcal F}$ of the family, which determine the indicator $i(\mathcal F)$ and the arithmetic factors, are images of the entangled measures (Proposition~\ref{prop:patternlocal}); the new content is in pattern families.
+
+\subsubsection{Pattern families}
+What the pattern changes are the small primes, where $\nu_\Psi$ can be far from uniform. For twin primes $p>3$ one has $p\equiv2\pmod 3$, and a two-line computation gives $\chi_{p^*}(3)=\chi_{(p+2)^*}(3)=-\chi_{-4}(p)$ for \emph{every} twin pair, so the local factors at $3$ are determined by $p\bmod4$. This affects lower-order terms of the $1$-level densities and, much more visibly, the moments.
+
+\subsubsection{Moments of pattern families and class numbers}
+Part (a) of Conjecture~\ref{conj:patternmoments} says that the expectation of the Euler product along the pattern is the product of the local expectations under $\nu_\Psi$, conditionally on the $2$-adic class $r$, which couples the signs $\psi_i(n)^*/\psi_i(n)$ to every odd place through $\bigl(\frac{-1}{\ell}\bigr)$. Part (b) is the CFKRS recipe, with shifts $\alpha,\beta$, in which the family average of $\chi_1(m_1)\chi_2(m_2)$ is computed with $\nu_\Psi$; the factors $(1-\frac1\ell)^{j}$ in $A_\Psi$ ($j=2$) and $A_i$ ($j=1$) are powers of the local factor of $\zeta(1+2\alpha)^{-1}$ at $\alpha=0$, and the powers of $\log x$ come from the two swaps $\alpha\mapsto-\alpha$, $\beta\mapsto-\beta$. Since $L(1,\chi_{-p})=\pi h(-p)/\sqrt p$ for $p\equiv3\pmod4$, $p>3$, and $L(1,\chi_p)=2h(p)\log\varepsilon_p/\sqrt p$ for $p\equiv1\pmod 4$, the case $\sigma=1$ is a statement about \emph{correlations of class numbers and regulators} of the quadratic fields attached to twin primes and to Goldbach pairs. The coupling constants are as follows (Euler products over $\ell\le10^6$; the products at $\sigma=\frac12$ converge slowly, so we give only three digits there):
+
+\begin{center}
+\begin{tabular}{lcccc}
+\toprule
+$h$ & $2$ & $4$ & $6$ & $30$\\
+\midrule
+$\kappa_{(n,n+h)}(1)$ & $1.24387$ & $0.62785$ & $0.85997$ & $0.93584$\\
+$\kappa_{(n,n+h)}(\frac12)$ & $1.773$ & $0.222$ & $0.552$ & $0.845$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The sign of the coupling is decided by the smallest primes. For $(p,p+4)$ with $p>3$ one has $p\equiv1\pmod3$ and $p\equiv p+4\pmod 4$, whence $\chi_{p^*}(\ell)=-\chi_{(p+4)^*}(\ell)$ for $\ell=2,3$ and \emph{every} such pair: at $2$ and at $3$ the two Euler factors lie on opposite sides of $1$, which produces the strong anti-correlation. For twin primes, instead, $\chi_{p^*}(3)=\chi_{(p+2)^*}(3)$, and the correlation is positive. The comparison with the data is in Table~\ref{tab:classno} (Appendix~\ref{app:classno}).
+
+The Goldbach rows of Table~\ref{tab:classno} illustrate the reciprocity law in a case where it predicts \emph{no} twist. By quadratic reciprocity $\chi_{p^*}(\ell)=\bigl(\frac\ell p\bigr)$ for odd $\ell\ne p$, and $\chi_{p^*}(2)=\bigl(\frac2p\bigr)$; as functions of $p$ these are the characters of the \emph{real} fields $\Q(\sqrt\ell)$ and $\Q(\sqrt2)$, on which complex conjugation acts trivially. Theorem~\ref{thm:reciprocity} therefore predicts that the Goldbach averages at $N$ coincide with the averages for the pattern $(p,p+N)$, even though the individual local factors differ (both the signs $\psi_i(n)^*/\psi_i(n)$ and the residues change). The two Euler products agree to all digits computed. For decorations cutting out imaginary fields the twist is visible, as in Table~\ref{tab:exp7gold}, where the column ``no twist'' gives the averages for $(p,p+N)$.
+
+\subsubsection{The conjugation principle}\label{subsec:conjugation}
+Complex conjugation $\cc$, the archimedean Frobenius, acts on the parameter space of each of the three kinds of problems considered: on Dirichlet characters by $\eta\mapsto\bar\eta$, on Hecke characters of an imaginary quadratic field by $\xi\mapsto\xi\circ\cc$, and on the abelian shadow of an additive pattern by $u\mapsto-u$.
+
+\begin{principle}[Conjugation principle]\label{princ:conj}
+In each of the following situations the answer is governed by the action of $\cc$.
+\begin{enumerate}[label=(\alph*)]
+\item \emph{Families.} The symmetry type is not unitary iff the generic member satisfies $\pi\cong\pi^\vee$. Orthogonal members (Frobenius--Schur indicator $+1$, e.g.\ quadratic characters) give symplectic families, and symplectic members give orthogonal families \cite{KS99,SST16}.
+\item \emph{Additive problems.} The Goldbach measure is the Hardy--Littlewood measure with the second coordinate translated by $\cc$ (Theorem~\ref{thm:reciprocity}); for one-dimensional decorations the two answers differ exactly by the archimedean sign $\eta_2(\cc)$ (Proposition~\ref{prop:goldind}).
+\item \emph{Angular problems.} For Gaussian primes in thin sectors, the angular characters satisfy $L(s,\xi^k)=L(s,\xi^{-k})$ because $\cc$ maps $\xi$ to $\xi^{-1}$; correspondingly, in the function-field analogue the relevant family has symplectic monodromy by Katz's equidistribution theorem, and Rudnick and Waxman used it to prove an asymptotic form of the variance there \cite{RW19,Katz17}. (Their random-matrix prediction for the variance of the angles of Gaussian primes themselves is the same for unitary, symplectic and orthogonal models, so the variance alone does not detect the symmetry type.) For primes in short intervals no such fixed points exist and the model is unitary \cite{KR14}.
+\end{enumerate}
+\end{principle}
+
+Principle~\ref{princ:conj} is not a new conjecture but an organizing statement: it tells, in new situations, whether and how complex conjugation enters. Example~\ref{ex:gold11} (a visible twist, through the imaginary field $\Q(\sqrt{-11})$) and the Goldbach rows of Table~\ref{tab:classno} (an invisible twist, through real fields) are the two cases; the latter prediction was made before the corresponding computation was run.

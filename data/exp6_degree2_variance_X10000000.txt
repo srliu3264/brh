@@ -1,0 +1,21 @@
+X=10000000, sqrt(X)=3162
+11a1: diag/(X log X)=0.9374, diag/X - log X = -1.009
+   h=    10  V/(hX) - log X = -1.016
+   h=    30  V/(hX) - log X = -1.033
+   h=   100  V/(hX) - log X = -0.993
+   h=   300  V/(hX) - log X = -0.846
+   h=  1000  V/(hX) - log X = -0.943
+   h=  3000  V/(hX) - log X = -1.910
+   h= 10000  V/(hX) - log X = -4.225
+   h= 30000  V/(hX) - log X = -5.939
+   h=100000  V/(hX) - log X = -8.580
+37a1: diag/(X log X)=0.9371, diag/X - log X = -1.013
+   h=    10  V/(hX) - log X = -0.997
+   h=    30  V/(hX) - log X = -0.999
+   h=   100  V/(hX) - log X = -0.927
+   h=   300  V/(hX) - log X = -0.790
+   h=  1000  V/(hX) - log X = -0.749
+   h=  3000  V/(hX) - log X = -1.256
+   h= 10000  V/(hX) - log X = -3.698
+   h= 30000  V/(hX) - log X = -5.690
+   h=100000  V/(hX) - log X = -9.336

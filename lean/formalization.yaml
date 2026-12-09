@@ -1,0 +1,287 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+# formalization.yaml v0.4, for the Palomar registry. The Lean project is the lean/ directory of the
+# repository; the Comparator configuration is lean/comparator.json.
+version: "v0.4"
+
+project:
+  name: "The BRH Conjecture implies RH, GRH, Hardy–Littlewood in progressions, Dickson and Goldbach"
+  description: >-
+    A Lean 4 / Mathlib statement of the BRH Conjecture (whose prime side is the Adelic Haar Hypothesis), a new and
+    unproved conjecture on the joint distribution of Frobenius data of Galois and automorphic
+    objects along linear and polynomial patterns of primes, with square-root error terms, together
+    with leading-order predictions for the zeros and central values of the associated L-functions.
+    It is proved in Lean that the conjecture implies the Riemann Hypothesis, the Generalized
+    Riemann Hypothesis for all Dirichlet L-functions, the Hardy–Littlewood conjecture in arithmetic
+    progressions, Dickson's conjecture, the prime k-tuples conjecture, de Polignac's conjecture
+    (every even number is a gap between consecutive primes infinitely often), the twin prime
+    conjecture, and Goldbach's conjecture for all sufficiently large even numbers. These
+    implications pass through classical reductions that are proved here with their standard
+    hypotheses: if θ(x) = x + O(x^{1/2+ε}) for every ε > 0 then the Riemann Hypothesis holds; if
+    moreover θ(x, χ) = O(x^{1/2+ε}) for every non-trivial Dirichlet character χ, then every zero of
+    every Dirichlet L-function in the critical strip lies on the critical line; and the
+    Hardy–Littlewood conjecture for linear patterns implies Dickson's conjecture, de Polignac's
+    conjecture and Goldbach's conjecture for all sufficiently large even numbers. Nothing is
+    claimed about the truth of the
+    BRH Conjecture or of any of the classical conjectures.
+  authors:
+    - "Shurui Liu"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Shurui Liu"
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11M26", "11N05", "11N13", "11N32", "11P32", "11M50", "11R45", "03B35"]
+
+sources:
+  - title: "Prime Patterns Beyond the Riemann Hypothesis"
+    authors:
+      - "Shurui Liu"
+    type: "paper"
+    location: "https://github.com/srliu3264/brh/blob/master/BRH_conjecture.pdf (LaTeX source in conjecture/)"
+    relationship: "formalizes"
+    note: >-
+      The unrefereed paper that accompanies this repository. Its Section 2 states the BRH
+      Conjecture, which the Lean development formalizes; its Sections 3.2 and 3.3 describe the
+      implications to RH, GRH, the Hardy–Littlewood, twin prime and Goldbach conjectures, which
+      the Lean development proves. The paper was drafted by an AI agent at the direction of
+      Shurui Liu (see automation).
+    license: "Apache-2.0"
+    author_endorsement: "participated"
+  - title: "The Distribution of Prime Numbers"
+    authors:
+      - "A. E. Ingham"
+    type: "book"
+    location: "Cambridge Tracts in Mathematics and Mathematical Physics 30, Cambridge University Press, 1932"
+    relationship: "independently-proves"
+    note: >-
+      Classical account of the correspondence between error terms in the prime number theorem and
+      zero-free half-planes of the Riemann zeta function, which contains the implication proved by
+      BRH.riemannHypothesis_of_theta_isBigO. The Lean proof is independent: a Mellin continuation
+      of -ζ'/ζ - ζ, the identity theorem and analytic orders on a slit half-plane, and the
+      functional equation.
+    author_endorsement: "n/a"
+  - title: "Multiplicative Number Theory, 3rd edition (revised by H. L. Montgomery)"
+    authors:
+      - "H. Davenport"
+    type: "book"
+    location: "Graduate Texts in Mathematics 74, Springer, 2000"
+    relationship: "independently-proves"
+    note: >-
+      Classical account of Dirichlet L-functions, primitive characters, their functional equation
+      and primes in arithmetic progressions. The implication proved by BRH.grh_of_theta_isBigO is
+      classical: square-root bounds for θ(x, χ) give zero-free half-planes, and the reduction to
+      primitive characters and their functional equation give GRH in the critical strip. The Lean
+      proof is independent.
+    author_endorsement: "n/a"
+  - title: "Some problems of 'Partitio numerorum'; III: On the expression of a number as a sum of primes"
+    authors:
+      - "G. H. Hardy"
+      - "J. E. Littlewood"
+    type: "paper"
+    location: "Acta Mathematica 44 (1923), 1–70"
+    relationship: "background"
+    note: >-
+      Source of the Hardy–Littlewood prime k-tuples and Goldbach conjectures and of their singular
+      series. The deductions of Dickson, prime k-tuples, twin primes, Polignac and large Goldbach
+      from the Hardy–Littlewood conjecture rest on the positivity of the singular series of
+      admissible patterns, which is proved in Lean.
+    author_endorsement: "n/a"
+  - title: "Linear equations in primes"
+    authors:
+      - "Ben Green"
+      - "Terence Tao"
+    type: "paper"
+    location: "Annals of Mathematics 171 (2010), 1753–1850"
+    relationship: "background"
+    note: >-
+      The formulation of the Hardy–Littlewood conjecture for systems of linear forms over convex
+      bodies, uniform in the constant terms, that the formal BRH.HardyLittlewoodConjecture follows;
+      Green and Tao prove it for systems of finite complexity.
+    author_endorsement: "n/a"
+  - title: "A new extension of Dirichlet's theorem on prime numbers"
+    authors:
+      - "L. E. Dickson"
+    type: "paper"
+    location: "Messenger of Mathematics 33 (1904), 155–161"
+    relationship: "background"
+    note: "Statement of Dickson's conjecture, formalized as BRH.DicksonConjecture."
+    author_endorsement: "n/a"
+
+related_formalizations:
+  - id: "https://github.com/alexKontorovich/PrimeNumberTheoremAnd"
+    relationship: "independent"
+    note: >-
+      The Lean project formalizing the prime number theorem and related analytic number theory
+      (Kontorovich, Tao and contributors), parts of which have been upstreamed to Mathlib. It is
+      not used here, and we have not checked whether it contains the reductions proved here.
+
+status:
+  scope: >-
+    Formalized: the definitions of Section 2 of the paper (prime patterns, Hardy–Littlewood
+    measures and singular series, Frobenius data, abelian shadows and the entangled Haar measure,
+    the prime side for linear and polynomial patterns with its square-root form, the zero side,
+    and functoriality), the BRH Conjecture as one proposition over a context, the classical
+    conjectures, and thirteen advertised theorems: eight implications from the BRH Conjecture and
+    five classical reductions. Not formalized or not claimed: (1) the truth of the BRH Conjecture
+    or of any classical conjecture; (2) the notions that Mathlib cannot yet express (data of
+    motivic or automorphic origin, harmonic families, primitive L-functions attached to a datum,
+    class-field-theoretic forced classes) are abstract fields of a context; the theorems hold for
+    every context, and a context only has to contain the trivial and cyclotomic data and the
+    zeros of ζ; (3) the BRH implications use only the prime side for the trivial and cyclotomic
+    data; the zero side, the polynomial patterns and functoriality are part of the hypothesis but
+    are not used; (4) Goldbach is deduced only for all sufficiently large even numbers,
+    Hardy–Littlewood in progressions only for moduli m ≥ 1 and unit residue classes, Dickson only
+    for distinct forms with positive leading coefficients, and GRH in the form "zeros with
+    0 < Re s < 1 have Re s = 1/2"; (5) Schinzel's Hypothesis H is not deduced, because it needs the
+    positivity of Bateman–Horn constants, whose proof uses the prime ideal theorem, which is not
+    in Mathlib.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: []
+      framework: "Claude Code"
+      tool_setup: >-
+        An AI coding agent (Claude Code, by Anthropic) working in a local repository with the Lean 4
+        v4.35.0 toolchain, Mathlib, lake build, #print axioms and lake comparator, and with Python
+        and PARI/GP for the paper's numerical experiments. The agent wrote the conjecture, the
+        paper, all Lean definitions, statements and proofs, and this metadata. Separate agent
+        sessions reviewed the paper and the Lean statements.
+      cost:
+        wall_time: "about four days of agent sessions, 9–13 December 2026"
+        spend_usd: "subscription-based"
+        hardware: "local Linux workstation"
+      prompting_notes: >-
+        The author asked for a unifying conjecture behind RH, Goldbach, twin primes, Katz–Sarnak
+        and Langlands, built up step by step with examples, literature and numerical tests; then
+        for a conjecture-first paper; then for a Lean formalization with checked deductions of the
+        famous conjectures; then for the deferred deductions (GRH, Hardy–Littlewood in
+        progressions, Dickson); then for this Palomar submission, with the instruction that the
+        advertised statements be non-trivial.
+  spend_usd: "subscription-based"
+  notes: >-
+    The mathematical content (the conjecture, the paper and the formal development) was produced
+    by an AI agent at the direction of Shurui Liu, who set the goals, made the editorial decisions
+    (including which statements to advertise) and is responsible for the submission. The proofs
+    are machine-checked. The statements were reviewed by independent AI agent sessions, not by a
+    human expert.
+
+fidelity:
+  divergences: >-
+    Relative to Section 2 of the paper: (1) an abstract context replaces the informal
+    quantification over data of motivic or automorphic origin, harmonic families and primitive
+    L-functions; (2) the prime side AHH is stated for all non-degenerate linear patterns, not only
+    admissible ones (for a non-admissible pattern both sides are o(x^d), so nothing is gained or
+    lost), while functoriality is stated for admissible patterns, where the entangled measure is
+    the paper's probability measure; (3) Hardy–Littlewood measures are used through their images
+    modulo m; (4) singular series and Bateman–Horn constants are limits of partial products over
+    the primes in increasing order (Lean's limUnder; convergence is proved for the patterns used
+    in the proofs); (5) the zero-side conjectures are stated at leading order; (6) the
+    pattern-family conjectures are stated for the patterns (n, n+h), (n, N-n) and the quadratic
+    characters χ_{p*}; the Goldbach pattern family is stated at σ = 1 only, and the
+    single-component moments (the constants B_i and A_i) are omitted; (7) part (II.a) for
+    individual L-functions is stated through pair correlation and independence only, without the
+    n-level correlations or the ratios conjectures; (8) morphisms of data are required to satisfy
+    Φ' = β ∘ Φ at the primes outside both exceptional sets, as in the paper. All of (6)–(7) make the
+    formal hypothesis weaker than the paper's conjecture, so they do not affect the theorems.
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "independent AI agent sessions (Claude Code); no human reviewer"
+  notes: >-
+    Proofs are machine-checked by Lean; lake comparator (Lean's kernel, con-ron and NanoDa)
+    accepts the thirteen advertised theorems, and #print axioms shows only propext,
+    Classical.choice and Quot.sound. Before submission an independent agent session audited every
+    conjunct of the BRH hypothesis for the minimal context (by hand, with Lean, and with Python
+    replicas of the Lean definitions), and every advertised statement and definition for
+    alignment and fidelity. Defects found while preparing the submission and fixed: functoriality
+    had to be restricted to admissible patterns (as in the paper), or the hypothesis would have
+    been unsatisfiable; morphisms of data were aligned with the paper; the Polignac statement
+    asked only for prime pairs and now asks for consecutive primes; several docstrings were
+    corrected. After the fixes the audit found every conjunct, for the minimal context, to be a
+    true theorem, a standard conjecture (Hardy–Littlewood in progressions with square-root
+    errors, Bateman–Horn, Montgomery's pair correlation) or one of the paper's pattern-family
+    conjectures, whose Lean constants reproduce the paper's numerical predictions. The paper
+    received three independent agent reviews. No human expert has reviewed the work.
+
+alignment:
+  namespace: "BRH"
+  statements:
+    - source: "Paper, Section 3.2: RH is the one-point case of the prime side with square-root error"
+      lean: "BRH.BRH_implies_RiemannHypothesis"
+      module: "Solution"
+      status: "proved"
+      note: "Conclusion is Mathlib's RiemannHypothesis; uses AHHStrong for the trivial datum."
+    - source: "Paper, Section 3.2: GRH from the square-root form for Dirichlet characters"
+      lean: "BRH.BRH_implies_GRH"
+      module: "Solution"
+      status: "proved"
+      note: "Uses AHHStrong for the cyclotomic data tested on one-dimensional characters, and RH."
+    - source: "Paper, Section 2.2 and Section 3.3: Hardy–Littlewood in arithmetic progressions"
+      lean: "BRH.BRH_implies_HardyLittlewoodAP"
+      module: "Solution"
+      status: "proved"
+      note: "Moduli m ≥ 1 and unit classes; the case m = 1 is the Hardy–Littlewood conjecture."
+    - source: "Paper, Section 3.3: Hardy–Littlewood and its qualitative consequences"
+      lean: "BRH.BRH_implies_Dickson"
+      module: "Solution"
+      status: "proved"
+      note: "Distinct admissible forms a n + b with a ≥ 1."
+    - source: "Paper, Section 3.3"
+      lean: "BRH.BRH_implies_PrimeTuples"
+      module: "Solution"
+      status: "proved"
+      note: "Every k; admissible tuples of distinct shifts."
+    - source: "Paper, Section 3.3"
+      lean: "BRH.BRH_implies_TwinPrime"
+      module: "Solution"
+      status: "proved"
+      note: "Infinitely many primes p with p + 2 prime."
+    - source: "Paper, Section 3.3"
+      lean: "BRH.BRH_implies_Polignac"
+      module: "Solution"
+      status: "proved"
+      note: "De Polignac: every even h > 0 is a gap between consecutive primes infinitely often."
+    - source: "Paper, Section 3.3: Goldbach as a Hardy–Littlewood pattern"
+      lean: "BRH.BRH_implies_GoldbachForLargeEven"
+      module: "Solution"
+      status: "proved"
+      note: "All sufficiently large even numbers; the finitely many small cases are not addressed."
+    - source: "Ingham (1932); the error term in the prime number theorem and zeros of ζ"
+      lean: "BRH.riemannHypothesis_of_theta_isBigO"
+      module: "Solution"
+      status: "proved"
+      note: "θ(x) - x = O(x^{1/2+ε}) for every ε > 0 implies Mathlib's RiemannHypothesis."
+    - source: "Davenport, Multiplicative Number Theory; primes in progressions and zeros of L(s, χ)"
+      lean: "BRH.grh_of_theta_isBigO"
+      module: "Solution"
+      status: "proved"
+      note: "Hypotheses for θ(x) and for θ(x, χ), χ ≠ 1, of every modulus N ≥ 1."
+    - source: "Hardy–Littlewood (1923); Dickson (1904)"
+      lean: "BRH.dickson_of_hardyLittlewood"
+      module: "Solution"
+      status: "proved"
+      note: "Positivity of the singular series of admissible linear forms."
+    - source: "Hardy–Littlewood (1923); de Polignac's conjecture"
+      lean: "BRH.polignac_of_hardyLittlewood"
+      module: "Solution"
+      status: "proved"
+      note: >-
+        Consecutive primes: the pair sums for (n, n+h) are at least x/2, the triple sums for
+        (n, n+j, n+h), 0 < j < h, are O(x), so pairs with a prime in between cannot exhaust them.
+    - source: "Hardy–Littlewood (1923), Conjecture A"
+      lean: "BRH.goldbachForLargeEven_of_hardyLittlewood"
+      module: "Solution"
+      status: "proved"
+      note: "The singular series of (n, N - n) is at least 1, uniformly in even N."
+
+acknowledgements: >-
+  Mathlib and its contributors (the Riemann zeta function and Dirichlet L-functions with their
+  functional equations, Chebyshev functions, Mellin transforms, Haar measures). The Lean FRO's
+  lake comparator. The scripts check-lean-sources.py, verify-comparator.sh and
+  validate-formalization.rb are taken unchanged from the Apache-2.0 PalomarRegistry/PalomarTemplate.

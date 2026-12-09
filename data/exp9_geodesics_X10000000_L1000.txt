@@ -1,0 +1,6 @@
+# exp9_geodesics X=10000000 L=1000: primes p = 1 mod 4 in (L, X]
+(p, p+ 4), p = 1 mod 4: pairs   29191  coupling emp 0.7325 +- 0.0011 (jackknife 0.0010)  pred 0.7308  (z = +1.58, jackknife z = +1.72; independence = 1)
+(p, p+ 8), p = 1 mod 4: pairs   29322  coupling emp 1.2241 +- 0.0018 (jackknife 0.0016)  pred 1.2239  (z = +0.09, jackknife z = +0.10; independence = 1)
+(p, p+12), p = 1 mod 4: pairs   58750  coupling emp 0.8184 +- 0.0009 (jackknife 0.0009)  pred 0.8159  (z = +2.60, jackknife z = +2.82; independence = 1)
+(p, p+24), p = 1 mod 4: pairs   58587  coupling emp 1.3503 +- 0.0018 (jackknife 0.0016)  pred 1.3533  (z = -1.65, jackknife z = -1.83; independence = 1)
+# 1.8s

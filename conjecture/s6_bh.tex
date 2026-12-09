@@ -1,0 +1,50 @@
+\subsection{Bateman--Horn, Schinzel's Hypothesis H, and class field theory}\label{sec:bh}
+
+For the trivial datum, Conjecture~\ref{conj:AHHpoly} is the Bateman--Horn conjecture \cite{BH62}, whose qualitative form is Schinzel's Hypothesis~H \cite{SS58}. For non-trivial data it is a statement about class field theory of the pattern fields: Theorem~\ref{thm:forcing} computes what class field theory forces, and the conjecture says that everything else is Haar-distributed.
+
+\subsubsection{Bateman--Horn constants and the class number formula}
+Let $f$ and $K=\Q(\theta)$ be as in \S\ref{sec:forcing}, $\omega_f(p)$ the number of roots of $f$ modulo $p$, and $C(f)=\lim_{y\to\infty}\prod_{p\le y}(1-\omega_f(p)/p)(1-1/p)^{-1}$ the Bateman--Horn constant of $f$ (denoted $\Sing(f)$ in \S\ref{sec:forcing}); $w_K,d_K,r_1,r_2,h_K,R_K$ denote the usual invariants of $K$.
+
+\begin{proposition}\label{prop:BHclass}
+Let $\zeta_{K,p}(s)=\prod_{\mathfrak p\mid p}(1-N\mathfrak p^{-s})^{-1}$ and $\zeta_p(s)=(1-p^{-s})^{-1}$. Then $E_p(f)=(1-\omega_f(p)/p)(1-1/p)^{-1}\zeta_{K,p}(1)/\zeta_p(1)$ satisfies $E_p(f)=1+O(p^{-2})$ for $p\nmid\mathrm{disc}(f)$, and
+\[
+C(f)=\frac{w_K\sqrt{|d_K|}}{2^{r_1}(2\pi)^{r_2}\,h_KR_K}\ \prod_pE_p(f),
+\]
+the last product being absolutely convergent.
+\end{proposition}
+
+\begin{proof}
+For $p\nmid\mathrm{disc}(f)$, Dedekind's theorem shows that $\omega_f(p)$ is the number of primes of $K$ of degree one above $p$, so $\zeta_{K,p}(1)/\zeta_p(1)=1+(\omega_f(p)-1)/p+O(p^{-2})$ while $(1-\omega_f(p)/p)(1-1/p)^{-1}=1-(\omega_f(p)-1)/p+O(p^{-2})$. Hence $E_p=1+O(p^{-2})$. By the prime ideal theorem, $\prod_{p\le y}\zeta_{K,p}(1)/\zeta_p(1)\to\Res_{s=1}\zeta_K(s)$ as $y\to\infty$, and the analytic class number formula gives the value of the residue.
+\end{proof}
+
+The proposition is standard: it goes back to Bateman--Horn and Shanks \cite{BH62,Sha60}; see K.~Conrad's survey \cite{Con03}. It shows how the framework treats such constants: the archimedean regularization of a Bateman--Horn constant is the inverse of the residue of $\zeta_K$, so the class number and the regulator of the pattern field appear inside the prime-counting constant. For $f=x^2+1$ it gives $C(f)=\frac4\pi\prod_pE_p$, the classical expression of the Hardy--Littlewood constant for $n^2+1$ through $L(1,\chi_{-4})$ \cite{Sha60}.
+
+\subsubsection{Forced Frobenius elements}
+\begin{example}[Cubic residuacity of $2$]\label{ex:cubic}
+Let $K=\Q(\sqrt{-3})$ and let $H_6=\Q(\zeta_3,\sqrt[3]2)$ be its ring class field of conductor $6$, with $\Gal(H_6/K)\cong\Pic(\Z[3\sqrt{-3}])\cong\Z/3$. A prime $p\equiv1\pmod3$ splits completely in $H_6$ iff $2$ is a cube mod $p$ iff $p=x^2+27y^2$ \cite{Cox}.
+\begin{itemize}[leftmargin=*]
+\item $f=x^2+27$: $n+\sqrt{-27}\in\Z[3\sqrt{-3}]$, so $[\mathfrak p_n]$ is trivial and $2$ is a cube modulo \emph{every} prime $n^2+27$.
+\item $f=x^2+3$: writing $n+\sqrt{-3}=(n+1)+2\zeta_3$, its unit multiples have $\zeta_3$-coordinates $\pm2,\pm(n-1),\pm(n+1)$; when $p=n^2+3$ is an odd prime, $n$ is even and none of these is divisible by $6$. Hence $[\mathfrak p_n]$ is \emph{never} trivial in $\Pic(\Z[3\sqrt{-3}])$, $\Frob_p$ is a $3$-cycle, and $2$ is a cube modulo \emph{no} prime $n^2+3>3$.
+\item $f=x^2+1$: here $H_6\cap\Q(i)^{ab}=\Q(\zeta_3)$, so nothing beyond the congruence class of $p$ modulo $3$ is forced. AHH predicts that $\Frob_p$ is Haar-distributed in the fibre: $2$ is a cube whenever $p\equiv2\pmod 3$ (probability $2/3$ under the Hardy--Littlewood law of $n\bmod3$), and with probability $1/3$ when $p\equiv1\pmod3$, for a total of $\frac23+\frac13\cdot\frac13=\frac79$.
+\end{itemize}
+\end{example}
+
+\subsubsection{Forced Sato--Tate angles of CM forms}
+The same principal generator controls Grössencharacters of infinite order. Let $E/\Q$, of conductor $N_E$, have CM by $\mathcal O_K$ with $K$ imaginary quadratic, and let $\psi_E$ be its Hecke character, of conductor $\mathfrak f$. Then $\psi_E((\alpha))=\epsilon(\alpha)\alpha$ for $\alpha\in\mathcal O_K$ prime to $\mathfrak f$, where $\epsilon(\alpha)\in\mathcal O_K^\times$ depends only on $\alpha\bmod\mathfrak f$ \cite[Ch.~II]{Sil94}, and $a_p(E)=\psi_E(\mathfrak p)+\overline{\psi_E(\mathfrak p)}$ for $p=\mathfrak p\bar{\mathfrak p}$ split.
+
+\begin{proposition}[Archimedean forcing]\label{prop:archforcing}
+Let $\theta\in\mathcal O_K\smallsetminus\Z$ and $f(x)=N_{K/\Q}(x-\theta)$. If $p=f(n)$ is prime and $p\nmid N_E$, then
+\[
+\frac{a_p(E)}{2\sqrt p}=\Re\Bigl(\epsilon(n-\theta)\,\frac{n-\theta}{|n-\theta|}\Bigr)=\Re\,\epsilon(n-\theta)+O(1/n).
+\]
+In particular the Sato--Tate angle of $p$ converges, along each residue class of $n$ modulo $\mathfrak f\cap\Z$, to the argument of a root of unity in $K$.
+\end{proposition}
+
+\begin{proof}
+Apply the formula for $a_p$ to $\mathfrak p=\mathfrak p_n=(n-\theta)$ and note that $\arg(n-\theta)=O(1/n)$.
+\end{proof}
+
+For $E=32a$ ($y^2=x^3-x$, $K=\Q(i)$) and $f=x^2+1$, the generator $n+i$, $n$ even, is normalized to $\epsilon(n+i)(n+i)=\pm(1-ni)$ according as $n\equiv0,2\pmod4$, so $a_p(E)=\pm2$ \emph{exactly} (a classical consequence of the explicit formula for $a_p$ of this curve), and the Sato--Tate angle of $32a$ at every prime $n^2+1$ is within $O(1/n)$ of $\pi/2$. For the curve $27a1$ (CM by $\Z[\zeta_3]$) and the patterns $n^2+3$, $n^2+27$, the forced limits are $\pm\frac12$ and $\pm1$ respectively (Table~\ref{tab:forcing}).
+
+\subsubsection{What is not forced}
+The conjecture says that forcing is the \emph{only} source of deviation from Haar measure, and Table~\ref{tab:forcing} tests both the forced and the unforced statistics. The parity of $a_p(11a1)$ is not forced by any of the three patterns $f=x^2+c$, $c\in\{1,3,27\}$, since $\Q(E[2])\cap K_i^{ab}=\Q(\sqrt{-11})$ for their pattern fields $K_i$. The Hardy--Littlewood law of $n\bmod11$ makes $\bigl(\frac{f(n)}{11}\bigr)=+1$ for exactly $5$ of the $11$ classes (a Jacobsthal sum, valid whenever $\bigl(\frac{-c}{11}\bigr)=-1$), so AHH predicts $\frac5{11}\cdot\frac13+\frac6{11}\cdot1=\frac{23}{33}$ in all three cases.

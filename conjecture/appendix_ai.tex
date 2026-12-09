@@ -1,0 +1,13 @@
+\section{Details of the agentic workflow for proposing conjectures}\label{app:ai}
+
+This paper, its computations and its Lean formalization were produced by an AI agent (Claude Code with Claude Opus~5.5, at reasoning effort \texttt{max}) working at the author's direction. Figure~\ref{fig:workflow} shows the workflow that was followed. Clotho \cite{Liu26}, a harness for developing conjectures with orchestrated testing and human oversight, implements this workflow in code and will be released publicly.
+
+\begin{figure}[ht]
+\centering
+\input{fig_workflow}
+\caption{The agent workflow followed for this paper, which Clotho \cite{Liu26} implements in code. Middle: the eight stages, in order. Left: the author's decisions, with the checkpoints H1--H4, at which the work waits for a decision. Right: independent checks by fresh agents, which are given the statements and the files but not the reasoning of the agent that produced them, and never judge their own output; in stage~6 the proofs are checked by Lean's kernel. An output is submitted to its check (solid arrow), and the findings return (dashed arrow) and are answered by a revision, which is checked again. The tag on a check is the status that only this check awards: labels such as ``verified'' or ``formalized'' are earned from the checks and are never asserted by the agent that did the work.}\label{fig:workflow}
+\end{figure}
+
+The author set the problem and its requirements: a conjecture behind several classical conjectures (the Riemann Hypothesis, Hardy--Littlewood, twin primes, Goldbach, Katz--Sarnak, Langlands) that is a genuine unification and not a list, is consistent with well-believed conjectures, is honest about novelty, and is developed incrementally, by merging two statements at a time, computing examples and reading the literature.
+
+The author chose among the formulations proposed. Two were rejected: a ``global spinor theory'', which was an uninteresting reformulation of the relative Langlands program \cite{BZSV24} and of \cite{LW25}, and a ``$k$-point Riemann hypothesis'', which conflicted with well-known conjectures. The author also asked for the analyses that shaped the paper (whether a given known conjecture follows from the proposed one, whether there is a connection to physics, and so on), decided the order and content of the paper, and approved every release. The main agent communicated with the author and carried out, or delegated to worker agents, the literature searches, the candidate frameworks, the numerical experiments (Python with PARI/GP, and C), the Lean formalization and the writing.

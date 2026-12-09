@@ -1,0 +1,57 @@
+\section{Evidence}\label{sec:evidence}
+
+\subsection{Unconditional results}
+The following theorems are special cases of the conjecture, or are consistent with it in a non-trivial way.
+\begin{enumerate}[leftmargin=*]
+\item \emph{Finite complexity.} For linear patterns of finite complexity and the trivial datum, part~(I) is the theorem of Green, Tao and Ziegler \cite{GT10,GT12,GTZ12}. With finite Galois data it is known for linear equations in three or more primes (Kane \cite{Kan10}) and for general systems of finite complexity (Frei--Tinková \cite{FT24}). In both cases the main terms are products of the densities $|C_i|/|G_i|$ with local factors in which the Chebotarev conditions enter only through the maximal abelian subextensions, which is the form of Lemma~\ref{lem:structure}(ii).
+\item \emph{One-point statements.} Chebotarev's theorem, and the Sato--Tate theorem in arithmetic progressions for elliptic curves over $\Q$ \cite{BLGHT11,NT21}, are the one-point main terms (\S\ref{sec:chebotarev}).
+\item \emph{Forcing.} Theorem~\ref{thm:forcing} and Proposition~\ref{prop:archforcing} are unconditional and agree with the classical theory of primes $x^2+ny^2$ \cite{Cox}.
+\item \emph{Singular series.} The Montgomery--Soundararajan identity \eqref{eq:MS} \cite{MS02} and its decorated version, Theorem~\ref{thm:decMS}, are theorems, and they are exactly what the zero side requires of the prime side in degree one (\S\ref{subsec:decorated}).
+\item \emph{Gaps and patterns with Frobenius conditions.} The Maynard--Tao theorem and Thorner's bounded gaps in Chebotarev sets \cite{May15,Tho14} are consistent with the conjecture, which predicts infinitely many prime tuples with prescribed Frobenius classes exactly when $\mu_{\Psi,\Dat}$ gives them positive mass; the obstructions (e.g.\ no twin primes $p>3$ with $p\equiv1\pmod 3$) are congruence obstructions, which are visible in $\bar\nu_\Psi$.
+\item \emph{Function fields.} Bary-Soroker's large-$q$ Hardy--Littlewood theorem \cite{BS14} is the vertical form of the conjecture for the trivial datum. The twin prime and Chowla results of Sawin and Shusterman \cite{SS22} are horizontal results consistent with it.
+\end{enumerate}
+
+\subsection{Numerical tests}\label{subsec:tests}
+All predictions were computed from the conjecture before comparison with the data. Table~\ref{tab:summary} lists the tests; Appendix~\ref{app:numerics} gives each of them in full, with the data tables, the methods, the statistical conventions and the programs.
+
+\begin{table}[ht]
+\centering\footnotesize
+\caption{The numerical tests of the conjecture. Deviations are in standard errors (s.e.); the last column gives the subsection of Appendix~\ref{app:numerics} with the data.}\label{tab:summary}
+\begin{tabular}{>{\raggedright}p{5.1cm}>{\raggedright}p{2.9cm}>{\raggedright}p{5.6cm}l}
+\toprule
+prediction & sample & outcome & details\\
+\midrule
+parities of $a_p$, $a_{p+h}$ of $11a1$ along prime pairs \eqref{eq:pred11}, and Sato--Tate cross-moments along twin primes & pairs with $p+h\le10^9$ & within $2$ s.e.; independence of the parities is rejected by $47$ s.e. for twins & \S\ref{app:pairs}\\\addlinespace
+joint Frobenius classes of five $S_3$- and $S_4$-fields along $(p,p+2)$, $(p,p+4)$, $(p,p+6)$, $(p,2p+1)$, $(p,p+2,p+6)$ & $p\le\XSEVEN$ & the twelve events of Table~\ref{tab:exp7events} within $\MAXZ$ s.e.; all $\chi^2$ $p$-values at least $\MINP$; for these events, independent Chebotarev classes are rejected by $\NAIVEMIN$ to $\NAIVEMAX$ s.e. where the two models differ by more than $10^{-3}$ & \S\ref{app:S3S4}\\\addlinespace
+Goldbach laws with the twist by complex conjugation, \eqref{eq:gold11} and Example~\ref{ex:tau23} & $\GBNN$ even $N$ up to $8\cdot10^9$ & within $\GBMAXZ$ s.e.; exact when the prediction is $0$; for $N$ near $8\cdot10^9$ (Table~\ref{tab:exp7gold}), no twist is rejected by $600$ to $4700$ s.e. & \S\ref{app:S3S4}\\\addlinespace
+sums of an invisible character along twin primes, Proposition~\ref{thm:invisible}(i) & $p\le\XSEVEN$ & square-root cancellation & \S\ref{app:S3S4}\\\addlinespace
+forced and unforced statistics along primes $n^2+c$, $c=1,3,27$ (\S\ref{sec:bh}) & $n\le10^7$ & forced values hold, exactly or up to the $O(1/n)$ of Proposition~\ref{prop:archforcing}; unforced ones within $2.2$ s.e. of Haar; $2/3$ in place of $7/9$ is rejected by $181$ s.e. & \S\ref{app:forcing}\\\addlinespace
+couplings of $L(1,\chi_{p^*})$ and $L(1,\chi_{q^*})$, as Euler products over $\ell\le1000$, along $(p,p+h)$ and along Goldbach pairs, Conjecture~\ref{conj:patternmoments}(a) & primes up to $10^9$ & $(p,p+h)$: within $\ClassHLMaxZ$ s.e., and $\kappa=1$ is rejected by more than $300$; Goldbach: four of five within $1.9$ s.e.; for $N=2^3\cdot3\cdot5\cdots23$, $5.0$ s.e.\ low (relative $6.6\cdot10^{-4}$), a secondary term of order $N^{-1/2}$ & \S\ref{app:classno}\\\addlinespace
+singular series averages, \eqref{eq:MS} and Theorem~\ref{thm:decMS} (theorems; a numerical illustration) & $H\le10^6$ & limits reached to within $10^{-4}$ & \S\ref{app:series}\\\addlinespace
+diagonal regime of the variance in degree two, Proposition~\ref{prop:BKS} and Example~\ref{ex:wt1} & $11a1$, $37a1$ at $X=10^9$; $\eta(z)\eta(23z)$ up to $10^{10}$ & the diagonal value for $h$ well below $X^{1/2}$, and a transition near $X^{1/2}$ & \S\ref{app:series}\\\addlinespace
+couplings of the total lengths of closed geodesics (\S\ref{subsec:physics}), through Euler products over $\ell\le1000$ & discriminants up to $10^9$ & within $0.05\%$; one of four at $2.9$ s.e. & \S\ref{app:geodesics}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+In Tables~\ref{tab:11a1pairs}, \ref{tab:exp7events} and~\ref{tab:exp7gold} every deviation from the AHH prediction is within $2$ standard errors, and in Table~\ref{tab:exp7fit} every $p$-value is at least $\MINP$. The exceptions elsewhere are one of the twelve Sato--Tate moments in Table~\ref{tab:forcing}, at $2.2$ standard errors, which is unremarkable among twelve tests; the Goldbach row $N=2^3\cdot3\cdot5\cdots23$ of Table~\ref{tab:classno}, at $5.0$ jackknife standard errors, which behaves like a systematic secondary term of order $N^{-1/2}$ (\S\ref{app:classno}); and the coupling for $h=12$ in Table~\ref{tab:geodesics}, at $2.9$ jackknife standard errors, which looks like a secondary term of the same kind (\S\ref{app:geodesics}). Terms of this order are allowed by the square-root form of part~(I). By contrast, the naive alternatives are rejected, by the following numbers of standard errors of the observed values:
+\begin{itemize}[leftmargin=*]
+\item independence of the two Frobenius elements in Table~\ref{tab:11a1pairs}: by $47$ standard errors for twins, and by $437$ for $h=22,44$;
+\item Goldbach without the conjugation twist in Table~\ref{tab:exp7gold}: by $600$ to $4700$ standard errors where the two differ;
+\item $2/3$ instead of $7/9$ for cubes modulo primes $n^2+1$: by $181$ standard errors;
+\item $2/3$ instead of $23/33$ for the parities of $a_p(11a1)$ along $n^2+c$: by $40$--$43$ standard errors for the individual patterns, and $71$ for the three pooled;
+\item $\kappa=1$ in Table~\ref{tab:classno}: by more than $300$ standard errors.
+\end{itemize}
+
+The constants $35/81$ and $5/189$, the Goldbach constants of Table~\ref{tab:exp7gold}, and the bound $o(x)$ for the twin-prime sums of the invisible character are derived in Lean from the formal statement of the conjecture (Appendix~\ref{app:lean}); the classical theorems that identify the data of \S\ref{app:S3S4} with Frobenius data are not formalized.
+
+\FloatBarrier
+\subsection{Consistency checks}
+We have checked BRH against the following, and found no conflict.
+\begin{enumerate}[leftmargin=*]
+\item \emph{Internal consistency.} The one-point measures are Haar (Lemma~\ref{lem:structure}), so (I) is consistent with Chebotarev and Sato--Tate, which are built into Definition~\ref{def:datum}; the measures are natural (Proposition~\ref{prop:functorial}); the Goldbach and Hardy--Littlewood versions are related by an exact identity (Theorem~\ref{thm:reciprocity}).
+\item \emph{Theorems.} Besides the unconditional results above, Montgomery--Vaughan's bound for the Goldbach exceptional set \cite{MV75}, Granville's equivalence \cite{Gra07} and the $\Omega$-result of \cite{BSP10} are consistent with the strong form of (I).
+\item \emph{Uniformity.} By Friedlander--Granville \cite{FG89}, prime-counting asymptotics cannot hold uniformly for moduli as large as $x/(\log x)^A$. BRH is stated for fixed linear parts, datum and modulus, and is uniform only in the constant terms $b_i=O(x)$ of the pattern; any further uniformity must respect these limitations, and the applications in \S\ref{sec:zeros} only need uniformity in ranges where it is generally expected.
+\item \emph{Second-order phenomena.} Chebyshev's bias and its relatives \cite{RuS94} are effects of size $x^{1/2}$, compatible with the strong error term. The linear independence conjecture for zeros is neither implied nor contradicted.
+\item \emph{Function fields.} The vertical (large $q$) form of AHH is implied by the pattern Goursat conjecture, which holds for constant sheaves \cite{BS14}; the horizontal results of \cite{SS22} are consistent with it.
+\end{enumerate}

@@ -1,0 +1,245 @@
+\section{The conjecture}\label{sec:conj}
+
+\subsection{Conventions}
+Throughout, $\ell,p,q$ denote primes, $\Lambda$ is the von Mangoldt function, $\vartheta(n)=\log n$ if $n$ is prime and $\vartheta(n)=0$ otherwise (used where prime powers would be a nuisance), and $G^\natural$ is the space of conjugacy classes of a compact group $G$. For an odd prime $p$ we write $p^*=(-1)^{(p-1)/2}p$, so that $\Q(\sqrt{p^*})$ is the quadratic subfield of $\Q(\zeta_p)$ and $\chi_{p^*}=\bigl(\tfrac{p^*}{\cdot}\bigr)$ is a primitive quadratic character of conductor $p$. Complex conjugation, viewed as an element of $\Gal(\Q^{ab}/\Q)\cong\Zh^\times$, is $\cc=-1$.
+
+\subsection{Prime patterns and their Hardy--Littlewood measures}\label{subsec:patterns}
+\begin{definition}[Linear patterns]\label{def:pattern}
+Fix $d,k\ge1$ and $C>0$. A \emph{linear pattern of rank $d$ and length $k$ at scale $x$} is a tuple $\Psi=(\psi_1,\dots,\psi_k)$ of affine-linear forms $\psi_i(n)=\langle a_i,n\rangle+b_i$, no two of which are proportional, where the $a_i\in\Z^d\smallsetminus\{0\}$ are fixed and the $b_i\in\Z$ may depend on $x$ subject to $|b_i|\le Cx$, together with a convex body $\mathcal B\subseteq[-x,x]^d$. We put $\mathcal B_+=\{t\in\mathcal B:\psi_i(t)>0\ \forall i\}$. The pattern is \emph{admissible} if for every prime $\ell$ there is $n\in\Z^d$ with $\ell\nmid\psi_1(n)\cdots\psi_k(n)$.
+\end{definition}
+
+The basic one-parameter examples are the \emph{Hardy--Littlewood patterns} $T_{\mathbf h}(n)=(n+h_1,\dots,n+h_k)$ with $\mathbf h$ fixed and $\mathcal B=[0,x]$, and the \emph{Goldbach patterns} $G_N(n)=(n,N-n)$ with $x=N$ and $\mathcal B=[0,N]$; allowing constant terms of size $O(x)$, as Green and Tao do \cite{GT10}, is what makes Goldbach a pattern.
+
+\begin{definition}[Hardy--Littlewood measure]\label{def:HLmeasure}
+Let $\Psi$ be admissible and $\ell$ prime. Let $U_\ell(\Psi)=\{n\in\Z_\ell^d:\psi_i(n)\in\Z_\ell^\times\ \forall i\}$ and $\beta_\ell(\Psi)=\Haar(U_\ell(\Psi))>0$. The \emph{local Hardy--Littlewood measure} $\nu_{\Psi,\ell}$ is the push-forward of the normalized Haar measure on $U_\ell(\Psi)$ under $n\mapsto(\psi_1(n),\dots,\psi_k(n))\in(\Z_\ell^\times)^k$. The \emph{Hardy--Littlewood measure} is $\nu_\Psi=\bigotimes_\ell\nu_{\Psi,\ell}$ on $(\Zh^\times)^k$, and the singular series is
+\begin{equation}\label{eq:SS}
+\Sing(\Psi)=\prod_\ell\beta_\ell(\Psi)\Bigl(1-\frac1\ell\Bigr)^{-k}.
+\end{equation}
+\end{definition}
+
+For $T_{\mathbf h}$ one has $\beta_\ell=1-\nu_{\mathbf h}(\ell)/\ell$ with $\nu_{\mathbf h}(\ell)=\#\{-h_i\bmod\ell:1\le i\le k\}$, and \eqref{eq:SS} is the classical singular series of Hardy and Littlewood \cite{HL23}. The measure $\nu_\Psi$ contains strictly more information than $\Sing(\Psi)$: the Hardy--Littlewood conjecture in arithmetic progressions predicts that its image modulo $m$ is the limiting law of $(\psi_i(n)\bmod m)_i$ along prime tuples. For the Goldbach pattern we write $\Sing(N)=\Sing(G_N)$; for even $N$ it equals $2C_2\prod_{p\mid N,\,p>2}\frac{p-1}{p-2}$ with $C_2=\prod_{p>2}\bigl(1-(p-1)^{-2}\bigr)$, and $\Sing(h)=\Sing(T_{(0,h)})$ is the same function of the shift.
+
+\subsection{Frobenius data and abelian shadows}\label{subsec:data}
+\begin{definition}[Frobenius datum]\label{def:datum}
+A \emph{Frobenius datum} $\Dat=(G,S,\Phi,\alpha,\kappa)$ consists of a compact second countable group $G$, a finite set $S$ of primes, a map $\Phi$ from primes $p\notin S$ to $G^\natural$, a continuous surjective homomorphism $\alpha\colon G\to A$ onto a finite abelian group, and a surjective homomorphism $\kappa\colon(\Z/m)^\times\to A$ with $\{p\mid m\}\subseteq S$, such that:
+\begin{enumerate}[label=(FD\arabic*)]
+\item\label{FD1} \emph{(cyclotomic shadow)} $\alpha(\Phi(p))=\kappa(p\bmod m)$ for $p\notin S$;
+\item\label{FD2} \emph{(Chebotarev--Sato--Tate in progressions)} for every multiple $m'$ of $m$ and every $b\in(\Z/m')^\times$, the classes $\Phi(p)$ with $p\equiv b\pmod{m'}$ are equidistributed with respect to the image in $G^\natural$ of the normalized Haar measure on the coset $\alpha^{-1}(\kappa(b\bmod m))$.
+\end{enumerate}
+The quotient $\alpha$ is the \emph{abelian shadow} of $\Dat$ and $\cc_A:=\kappa(-1)\in A$ is its \emph{archimedean element}.
+\end{definition}
+
+Summing \ref{FD2} over $b$ gives the Chebotarev--Sato--Tate law: $\Phi(p)$ is equidistributed with respect to Haar measure on $G$. Condition~\ref{FD2} says that congruence conditions on $p$ see $\Phi(p)$ only through its abelian shadow. It is the one-point case of the conjecture below, and it implies that $\alpha$ is \emph{maximal}: if a continuous character $\beta$ of $G$ has $\beta(\Phi(p))$ depending only on $p$ modulo some integer, then \ref{FD2}, with $m'$ divisible by that integer, forces $\beta$ to be constant on the cosets of $\ker\alpha$, i.e.\ to factor through $\alpha$. Without \ref{FD2} the notion would be too weak: if $\Phi(p)\in S_3$ were defined by an arbitrary non-Galois rule depending on $p\bmod7$, \ref{FD1} would hold with $\kappa=(\frac{\cdot}{7})$ while congruences would detect $\Phi(p)$ completely.
+
+\begin{example}\label{ex:data}
+(a) If $K/\Q$ is finite Galois, $G=\Gal(K/\Q)$ and $\Phi(p)=\Frob_p$, then $\alpha$ is the restriction $G\to\Gal(K\cap\Q^{ab}/\Q)$ and $m$ is the conductor of $K\cap\Q^{ab}$; \ref{FD1} is Kronecker--Weber, and \ref{FD2} is the Chebotarev density theorem for $K(\zeta_{m'})$, whose Galois group is the fibre product $G\times_{\Gal(K\cap\Q^{ab}/\Q)}(\Z/m')^\times$. The archimedean element $\cc_A$ is complex conjugation restricted to $K\cap\Q^{ab}$.
+
+(b) If $E/\Q$ is an elliptic curve without CM, $G=SU(2)$ and $\Phi(p)$ is the class of $\mathrm{diag}(e^{i\theta_p},e^{-i\theta_p})$ with $a_p(E)=2\sqrt p\cos\theta_p$; then $A=1$ and \ref{FD2} is the Sato--Tate theorem in arithmetic progressions, which follows from the potential automorphy \cite{BLGHT11} and the automorphy \cite{NT21} of the symmetric powers and the non-vanishing of the twisted $L$-functions on $\Re s=1$.
+
+(c) If $E$ has CM by an imaginary quadratic field $K$, then $G$ is the normalizer of a maximal torus in $SU(2)$, its abelianization is $\Z/2$, and $\alpha(\Phi(p))=\chi_K(p)$.
+
+(d) Data can be combined: for $E=11a1$ we use $G=SU(2)\times S_3$ with $\Phi(p)=(\theta_p,\Frob_p|_{\Q(E[2])})$. The $2$-division field is an $S_3$-extension whose quadratic subfield is $\Q(\sqrt{-11})$, so $A=\Z/2$, $m=11$ and $\alpha(\Phi(p))=\bigl(\tfrac{p}{11}\bigr)=\bigl(\tfrac{-11}{p}\bigr)$. Property \ref{FD2} for this product group (joint equidistribution of the angle and of the Frobenius in $\Q(E[2],\zeta_{m'})$) follows from the automorphy of $\Sym^k$ \cite{NT21}, the automorphy of the two-dimensional (dihedral) representation of $S_3$, and the non-vanishing of Rankin--Selberg $L$-functions on $\Re s=1$ \cite{Sha81}.
+\end{example}
+
+\begin{remark}
+For data coming from motives over $\Q$, \ref{FD1}--\ref{FD2} are expected in general: assuming the Mumford--Tate and Sato--Tate conjectures, a character of the Sato--Tate group whose Frobenius values are given by a unitary algebraic Hecke character of $\Q$ has finite order, hence is a Dirichlet character by Kronecker--Weber, and \ref{FD2} is the expected non-vanishing on $\Re s=1$ of the $L$-functions of the motive twisted by Dirichlet characters. Over a number field $F\neq\Q$ the abelian shadow must be replaced by a quotient of the idele class group of $F$, possibly of infinite order; this is what happens in \S\ref{sec:forcing}.
+\end{remark}
+
+\subsection{The entangled Haar measure}\label{subsec:entangled}
+\begin{definition}[Entangled Haar measure]\label{def:entangled}
+Let $\Psi$ be an admissible linear pattern of length $k$ and $\Dat$ a Frobenius datum. For $a\in A$ let $\Haar_a$ be the normalized Haar measure on the coset $\alpha^{-1}(a)$. The \emph{entangled Haar measure} is the probability measure on $G^k$
+\[
+\mu_{\Psi,\Dat}=\int_{(\Zh^\times)^k}\ \bigotimes_{i=1}^k\Haar_{\kappa(u_i\bmod m)}\ d\nu_\Psi(u).
+\]
+\end{definition}
+
+In words: draw the congruence classes $u$ of the pattern values from $\nu_\Psi$, which fixes the abelian shadows $a_i=\kappa(u_i)$, then the Frobenius elements independently and Haar-randomly in the fibres $\alpha^{-1}(a_i)$. Thus $\mu_{\Psi,\Dat}$ is a mixture of Haar measures on the fibres of $\alpha^k$, in general not a Haar measure on a subgroup. We write $\bar\nu_\Psi=(\kappa^k)_*\nu_\Psi$ for the law of the shadows $(\kappa(u_1\bmod m),\dots,\kappa(u_k\bmod m))$, a probability measure on the finite group $A^k$.
+
+\begin{lemma}\label{lem:structure}
+(i) $\mu_{\Psi,\Dat}$ is invariant under translation by $(\ker\alpha)^k$ on either side and under conjugation by $G^k$, and $(\alpha^k)_*\mu_{\Psi,\Dat}=\bar\nu_\Psi$.
+(ii) For bounded measurable class functions $f_1,\dots,f_k$,
+\[
+\int_{G^k}\prod_if_i\,d\mu_{\Psi,\Dat}=\sum_{a\in A^k}\bar\nu_\Psi(a)\prod_{i=1}^k\ \mathbb E_{\Haar}\bigl[f_i\mid\alpha=a_i\bigr].
+\]
+(iii) For the pattern $\Psi=(n)$ of length one, $\mu_{\Psi,\Dat}$ is Haar measure on $G$.
+\end{lemma}
+
+\begin{proof}
+(i) and (ii) are immediate from the definition, since $\ker\alpha$ is normal and each $\Haar_a$ is invariant under $\ker\alpha$ and under conjugation by $G$ ($A$ being abelian, conjugation preserves cosets). For (iii), $\nu_{(n)}$ is the Haar probability measure of $\Zh^\times$, whose image in $(\Z/m)^\times$ is uniform, so $\bar\nu$ is uniform on $A$ and $\mu=\sum_a|A|^{-1}\Haar_a=\Haar_G$.
+\end{proof}
+
+\subsection{Polynomial patterns and their forced part}\label{sec:forcing}
+Let $f\in\Z[x]$ be monic and irreducible, $\theta$ a root, $K=\Q(\theta)$ the \emph{pattern field} and $\mathcal O_K$ its ring of integers. For $n\in\Z$ with $f(n)=p$ prime, the ideal $\mathfrak p_n=(n-\theta)\mathcal O_K$ has norm $N_{K/\Q}(n-\theta)=f(n)=p$, so it is a prime of degree one, \emph{principal with an explicit generator}, and class field theory turns this into constraints on Frobenius elements. The mechanism is the classical one behind the theory of primes $x^2+ny^2$ \cite[\S9]{Cox}; we formulate it in the generality needed for AHH.
+
+\begin{theorem}[Forcing]\label{thm:forcing}
+Let $M/K$ be a finite abelian extension of conductor $\mathfrak m=\mathfrak m_0\mathfrak m_\infty$, and let $m_0$ be the positive generator of $\mathfrak m_0\cap\Z$. Let $n$ be an integer larger than every real conjugate of $\theta$, with $p=f(n)$ prime and $p\nmid m_0$.
+\begin{enumerate}[label=(\roman*)]
+\item The Artin symbol $\bigl(\frac{M/K}{\mathfrak p_n}\bigr)$ equals $\Art_{M/K}$ of the ray class of the element $n-\theta$, and depends only on $n\bmod m_0$.
+\item If $M/\Q$ is Galois and $p$ is unramified in $M$, the conjugacy class of $\Frob_p$ in $\Gal(M/\Q)$ is the class of $\bigl(\frac{M/K}{\mathfrak p_n}\bigr)\in\Gal(M/K)\subseteq\Gal(M/\Q)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) The ray class of the principal ideal $(n-\theta)$ is the image of $n-\theta$ in $(\mathcal O_K/\mathfrak m_0)^\times\times\prod_{\sigma\mid\mathfrak m_\infty}\{\pm1\}$ modulo global units. The real signs are positive because $n$ exceeds all real conjugates of $\theta$, and $n-\theta\bmod\mathfrak m_0$ depends only on $n\bmod m_0$ because $m_0\in\mathfrak m_0$. (ii) Let $\mathfrak P$ be a prime of $M$ above $\mathfrak p_n$. Since $\mathcal O_K/\mathfrak p_n=\F_p$, the Frobenius of $\mathfrak P$ over $\mathfrak p_n$ and the Frobenius of $\mathfrak P$ over $p$ both act as $x\mapsto x^p$ on $\mathcal O_M/\mathfrak P$, so they coincide in $\Gal(M/\Q)$.
+\end{proof}
+
+Let $f_1,\dots,f_k\in\Z[x]$ be distinct monic irreducible polynomials, with roots $\theta_i$ and Galois pattern fields $K_i=\Q(\theta_i)$, satisfying Schinzel's admissibility condition \cite{SS58}: for every prime $\ell$ there is $n\in\Z$ with $\ell\nmid f_1(n)\cdots f_k(n)$. (For non-Galois pattern fields the forced part is weaker and harder to describe, and we do not formulate the conjecture in that case: for a non-Galois cubic field $K$ with Galois closure $\widetilde K$, for instance, $\Frob_p\in\Gal(\widetilde K/\Q)$ is only forced to fix a root.) Let $\nu_{\mathbf f}=\bigotimes_\ell\nu_{\mathbf f,\ell}$, where $\nu_{\mathbf f,\ell}$ is Haar measure on $\Z_\ell$ conditioned on $f_i(n)\in\Z_\ell^\times$ for all $i$, and let $\Sing(\mathbf f)$ be the Bateman--Horn constant. For a finite Galois extension $L/\Q$ put $F_i=L\cap K_i^{ab}$; for all but finitely many $n$ with $f_i(n)$ prime, Theorem~\ref{thm:forcing} applied to $M=F_iK_i$ determines a conjugacy class $c_i(n)\subseteq\Gal(F_i/\Q)$, the \emph{forced class} of $f_i(n)$.
+
+\subsection{Families of $L$-functions}\label{subsec:families}
+Let $\mathcal F$ be a family of $L$-functions $L(s,\pi)$ ordered by conductor, with Satake classes $A_p(\pi)$. Following \cite{SST16} let $\mu_p^{\mathcal F}$ be the limiting distribution of $A_p(\pi)$ over $\pi\in\mathcal F$. The \emph{indicator} of $\mathcal F$ is the average over primes
+\[
+i(\mathcal F)=\lim_{y\to\infty}\frac1{\pi(y)}\sum_{p\le y}\int\tr(g^2)\,d\mu^{\mathcal F}_{p}(g)\in\{-1,0,1\}
+\]
+(an average is needed because for families of twists of a fixed $\pi$ the measures $\mu_p^{\mathcal F}$ do not converge as $p\to\infty$). The rule of Katz and Sarnak, in the formulation of Sarnak, Shin and Templier \cite{KS99,SST16}, predicts that the low-lying zeros of $\mathcal F$ follow the symmetry type $U$, $Sp$ or $O$ according as $i(\mathcal F)=0$, $+1$, $-1$. The $1$-level densities are $W_U=1$, $W_{Sp}=1-\frac{\sin2\pi x}{2\pi x}$ and $W_O=1+\frac12\delta_0$ (with $W_{SO(\mathrm{even})}=1+\frac{\sin2\pi x}{2\pi x}$ and $W_{SO(\mathrm{odd})}=1-\frac{\sin2\pi x}{2\pi x}+\delta_0$ for the subfamilies of given root number); for $\mathrm{supp}\,\hat\phi\subset(-1,1)$ all three cases read $\int\phi W=\hat\phi(0)-\frac{i(\mathcal F)}2\phi(0)$, the second term coming from the prime squares in the explicit formula \cite{ILS00,Rub01}.
+
+\begin{definition}[Pattern family]\label{def:patternfamily}
+Let $\Psi=(\psi_1,\dots,\psi_k)$ be an admissible one-parameter linear pattern and $\pi$ a self-dual cuspidal automorphic representation of conductor $N_\pi$ (or $\pi=\mathbf 1$). The \emph{pattern family} $\mathcal F_{\Psi,\pi}$ is the set of $k$-tuples
+\[
+\bigl(L(s,\pi\otimes\chi_{\psi_1(n)^*}),\dots,L(s,\pi\otimes\chi_{\psi_k(n)^*})\bigr),\qquad n\le x,\ \psi_i(n)\text{ prime},\ \psi_i(n)\nmid N_\pi,
+\]
+weighted by $\prod_i\vartheta(\psi_i(n))$.
+\end{definition}
+
+The local statistics of a pattern family are AHH statistics: by quadratic reciprocity, for odd $\ell\ne p$, $\chi_{p^*}(\ell)=\bigl(\frac\ell p\bigr)$ is a function of $p$ modulo $4\ell$, i.e.\ the value at $\Frob_p$ of a character of the abelian datum $\Gal(\Q(\zeta_{4\ell})/\Q)$. Hence, under Conjecture~\ref{conj:AHH} for abelian data, the joint law of $(\chi_{\psi_1(n)^*}(\ell),\dots,\chi_{\psi_k(n)^*}(\ell))$ is the image of the Hardy--Littlewood measure $\nu_\Psi$. Quadratic reciprocity thus exchanges the two roles of a prime: the \emph{family parameter} $p=\psi_j(n)$ and the \emph{local place} $\ell$. The following consequences are immediate.
+
+\begin{proposition}\label{prop:patternlocal}
+Assume Conjecture~\ref{conj:AHH} for finite abelian data, that is, the Hardy--Littlewood conjecture in arithmetic progressions. For each $\ell\nmid 2N_\pi$ the local measure of the $j$-th component of $\mathcal F_{\Psi,\pi}$ is $\mu_\ell^{(j)}=\sum_{\pm}\nu_\Psi(\chi_{\psi_j^*}(\ell)=\pm1)\,\delta_{\pm A_\ell(\pi)}$, and $\nu_\Psi(\chi_{\psi_j^*}(\ell)=\pm1)=\frac12+O(1/\ell)$. In particular $\tr(g^2)$ takes the same value $\tr(A_\ell(\pi)^2)$ at both atoms, so the indicator of each component is that of the full family of quadratic twists of $\pi$. Hence the Katz--Sarnak rule, in the formulation of \cite{SST16}, predicts that the symmetry type of a pattern family is \emph{symplectic} for $\pi$ orthogonal (including $\pi=\mathbf 1$) and \emph{orthogonal} for $\pi$ symplectic.
+\end{proposition}
+
+\subsection{Statement of the conjecture}\label{sec:master}
+The conjecture consists of a prime side (Conjectures~\ref{conj:AHH} and~\ref{conj:AHHpoly}) and a zero side (Conjectures~\ref{conj:harmonic}, \ref{conj:patternfamily} and~\ref{conj:patternmoments}), assembled in the BRH Conjecture at the end of this subsection.
+
+\begin{conjecture}[AHH, linear patterns]\label{conj:AHH}
+Let $\Psi$ be an admissible linear pattern of rank $d$ and length $k$ at scale $x$ (Definition~\ref{def:pattern}), and $\Dat$ a Frobenius datum. For all continuous class functions $f_1,\dots,f_k$ on $G$ (the \emph{decorations}),
+\begin{equation}\label{eq:AHH}
+\sum_{\substack{n\in\Z^d\cap\mathcal B\\ \psi_i(n)\notin S}}\ \prod_{i=1}^k\vartheta(\psi_i(n))\,f_i\bigl(\Phi(\psi_i(n))\bigr)=\Sing(\Psi)\vol(\mathcal B_+)\int_{G^k}\prod_if_i\,d\mu_{\Psi,\Dat}+o(x^d),
+\end{equation}
+uniformly in $|b_i|\le Cx$ and in convex $\mathcal B\subseteq[-x,x]^d$. In the \emph{strong form}, for $d=1$ and $f_i$ characters of finite-dimensional unitary representations, the error term is $O_\varepsilon(x^{1/2+\varepsilon})$.
+\end{conjecture}
+
+\begin{conjecture}[AHH, polynomial patterns]\label{conj:AHHpoly}
+Let $L/\Q$ be finite Galois, $G=\Gal(L/\Q)$, and $F_i=L\cap K_i^{ab}$. For $n$ as in Theorem~\ref{thm:forcing}, let $c_i(n)\subseteq\Gal(F_i/\Q)$ be the conjugacy class forced by the theorem applied to $M=F_iK_i$. Then for class functions $g_1,\dots,g_k$ on $G$,
+\[
+\sum_{n\le x}\prod_i\vartheta(f_i(n))\,g_i(\Frob_{f_i(n)})=\Sing(\mathbf f)\,x\int_{\Zh}\prod_i\mathbb E_{\Haar_G}\bigl[g_i\mid\mathrm{res}_{F_i}\in c_i(n)\bigr]\,d\nu_{\mathbf f}(n)+o(x).
+\]
+\end{conjecture}
+
+For the trivial datum $G=1$ the conjecture makes sense for arbitrary irreducible $f_i\in\Z[x]$ with positive leading coefficients, with no Galois condition, and is then exactly the Bateman--Horn conjecture; in this generality BRH contains the Bateman--Horn conjecture and Schinzel's Hypothesis~H. For compact data (Sato--Tate groups) an analogous statement should hold, with $K_i^{ab}$ replaced by the Hecke characters of $K_i$ of finite or infinite order; a precise formulation must take into account that the forcing of Hecke angles is only asymptotic (Proposition~\ref{prop:archforcing}), and we do not attempt it here.
+
+\begin{conjecture}[Zero side for harmonic families]\label{conj:harmonic}
+Let $\mathcal F$ be a harmonic family of $L$-functions attached to $\Dat$, for instance the twists of a fixed automorphic representation by Dirichlet characters of growing conductor, or by quadratic characters.
+\begin{enumerate}[label=(\alph*)]
+\item The low-lying zeros of $\mathcal F$ have the $n$-level densities of the classical group $G\in\{U,Sp,O\}$ selected by $i(\mathcal F)\in\{0,+1,-1\}$; in particular the $1$-level density is $W_G$.
+\item The moments and ratios of $\mathcal F$ are given at leading order by the recipes of \cite{CFKRS05} and \cite{CFZ08} (see also \cite{CS07}), with arithmetic factors equal to regularized Euler products of integrals against the local measures $\mu_p^{\mathcal F}$. We do not include the power-saving error terms of the recipes, which fail in some families \cite{DW21}.
+\item In the $t$-aspect, the zeros of each primitive $L$-function attached to $\Dat$ have the $n$-level correlations of the Gaussian Unitary Ensemble \cite{RS96}, and the zeros of distinct primitive $L$-functions are statistically independent.
+\end{enumerate}
+\end{conjecture}
+
+\begin{conjecture}[Low-lying zeros of pattern families]\label{conj:patternfamily}
+For test functions $\phi_1,\dots,\phi_k$ with $\mathrm{supp}\,\hat\phi_j\subset(-1,1)$, the joint $1$-level density of the $k$ components of $\mathcal F_{\Psi,\pi}$ is
+$\prod_jW_{G}(\phi_j)+O(1/\log x)$, where $G=Sp$ or $O$ is given by Proposition~\ref{prop:patternlocal}: distinct components are asymptotically independent. The $1/\log x$ term of the $j$-th component, and the $(\log x)^{-2}$ correlation between components $i\ne j$, are obtained by inserting the local means $\mathbb E_{\nu_\Psi}[\chi_{\psi_j^*}(\ell)]$ and covariances $\mathrm{Cov}_{\nu_\Psi}(\chi_{\psi_i^*}(\ell),\chi_{\psi_j^*}(\ell))$ into the explicit formula.
+\end{conjecture}
+
+For the twin pattern and $\ell\ge5$,
+\[
+\mathrm{Cov}\bigl(\chi_{p^*}(\ell),\chi_{(p+2)^*}(\ell)\bigr)=-\Bigl(\frac{-1}\ell\Bigr)\frac{1}{\ell-2}+O(\ell^{-2}),
+\]
+a Jacobsthal sum carrying the archimedean sign $\bigl(\frac{-1}{\ell}\bigr)=\chi_{-4}(\ell)$.
+
+\begin{conjecture}[Pattern moments]\label{conj:patternmoments}
+Let $\Psi=(n,n+h)$ with $h$ even and write $\chi_i=\chi_{\psi_i(n)^*}$. For $r\in(\Z/8)^\times$, a prime $\ell$ and $\sigma>0$ put
+\[
+G^{(12)}_{\ell,\sigma}(r)=\mathbb E_{\nu_{\Psi}}\Bigl[\prod_{i=1}^2\bigl(1-\chi_i(\ell)\ell^{-\sigma}\bigr)^{-1}\Bigm|n\equiv r\ (8)\Bigr],\qquad
+G^{(i)}_{\ell,\sigma}(r)=\mathbb E_{\nu_{\Psi}}\Bigl[\bigl(1-\chi_i(\ell)\ell^{-\sigma}\bigr)^{-1}\Bigm|n\equiv r\ (8)\Bigr],
+\]
+where $\chi_i(\ell)$ is computed from $\psi_i(n)\bmod 8\ell$ (Kronecker symbol at $\ell=2$). Conditionally on $r$, which fixes the signs $\psi_i(n)^*/\psi_i(n)$ and the factors at $\ell=2$, the local measures at odd $\ell$ are independent. Let $\mathbb E_r$ denote the average over $r$ with respect to $\nu_{\Psi,2}$.
+\begin{enumerate}[label=(\alph*)]
+\item ($\sigma=1$.) The products $B_\Psi=\mathbb E_r\prod_\ell G^{(12)}_{\ell,1}(r)$ and $B_i=\mathbb E_r\prod_\ell G^{(i)}_{\ell,1}(r)$ converge absolutely, and along prime pairs $(\psi_1(n),\psi_2(n))$, $n\le x$,
+\[
+\mathbb E\bigl[L(1,\chi_1)L(1,\chi_2)\bigr]\to B_\Psi,\qquad\mathbb E\bigl[L(1,\chi_i)\bigr]\to B_i .
+\]
+\item ($\sigma=\frac12$.) With $A_\Psi=\mathbb E_r\prod_\ell(1-\frac1\ell)^2G^{(12)}_{\ell,1/2}(r)$ and $A_i=\mathbb E_r\prod_\ell(1-\frac1\ell)G^{(i)}_{\ell,1/2}(r)$, both absolutely convergent,
+\[
+\mathbb E\bigl[L(\tfrac12,\chi_1)L(\tfrac12,\chi_2)\bigr]\sim\frac{A_\Psi}{4}(\log x)^2,\qquad\mathbb E\bigl[L(\tfrac12,\chi_i)\bigr]\sim\frac{A_i}{2}\log x .
+\]
+\end{enumerate}
+In particular the \emph{coupling constants} $\kappa_\Psi(1)=B_\Psi/(B_1B_2)$ and $\kappa_\Psi(\frac12)=A_\Psi/(A_1A_2)$ are the limits of $\mathbb E[L(\sigma,\chi_1)L(\sigma,\chi_2)]/(\mathbb E[L(\sigma,\chi_1)]\,\mathbb E[L(\sigma,\chi_2)])$.
+\end{conjecture}
+
+The Goldbach version, used in Table~\ref{tab:classno}, is the same statement for $\Psi=G_N=(n,N-n)$, with the average over $r$ taken with respect to $\nu_{G_N,2}$ and $x=N\to\infty$ through even integers.
+
+\begin{masterconj}
+Let $\Dat$ be a Frobenius datum of motivic or automorphic origin over $\Q$, possibly a product of such data; for such data, conditions \ref{FD1}--\ref{FD2} are part of the conjecture.
+\begin{enumerate}[label=\textup{(\textbf{\Roman*})},leftmargin=*]
+\item \textbf{Prime side.} Conjecture~\ref{conj:AHH} holds for every admissible linear pattern, and Conjecture~\ref{conj:AHHpoly} holds for every admissible polynomial pattern with Galois pattern fields and finite Galois data. For the trivial datum, Conjecture~\ref{conj:AHHpoly} holds for arbitrary irreducible polynomials with positive leading coefficients. For one-parameter linear patterns and characters of finite-dimensional unitary representations, the error term in \eqref{eq:AHH} is $O_\varepsilon(x^{1/2+\varepsilon})$.
+\item \textbf{Zero side.} Conjecture~\ref{conj:harmonic} holds for the harmonic families attached to $\Dat$, and Conjectures~\ref{conj:patternfamily} and~\ref{conj:patternmoments} hold for the pattern families attached to $\Dat$ and to admissible patterns.
+\item \textbf{Functoriality.} For every morphism of data $\beta\colon\Dat\to\Dat'$, that is, a continuous homomorphism from $G$ onto a compact group $G'$ with $\Phi'=\beta\circ\Phi$ (for instance the image of $G$ under $\Sym^m$ or a tensor product, or the restriction to a quotient field), one has $\beta_*\mu_{\Psi,\Dat}=\mu_{\Psi,\Dat'}$.
+\end{enumerate}
+\end{masterconj}
+
+Part~(III) is a theorem for linear patterns (Proposition~\ref{prop:functorial}). The statements about pattern families in part~(II) are averages over the prime values of a pattern, so they presuppose part~(I) for that pattern. We write (II.a) for Conjecture~\ref{conj:harmonic} and (II.b) for Conjectures~\ref{conj:patternfamily}--\ref{conj:patternmoments}.
+
+\subsection{Structural properties}\label{subsec:structure}
+The following statements follow from the definitions, or from the conjecture by short arguments.
+
+\begin{proposition}[Non-abelian invisibility]\label{thm:invisible}
+Assume Conjecture~\ref{conj:AHH} for $(\Psi,\Dat)$. Let $r_1,\dots,r_k$ be irreducible unitary representations of $G$ with characters $\chi_1,\dots,\chi_k$.
+\begin{enumerate}[label=(\roman*)]
+\item If some $r_j$ does not factor through $\alpha$, then the left side of \eqref{eq:AHH} with $f_i=\chi_i$ is $o(x^d)$.
+\item If every $r_i$ factors through $\alpha$, say $r_i=\lambda_i\circ\alpha$ with $\lambda_i\in\widehat A$, then $\eta_i=\lambda_i\circ\kappa$ is a Dirichlet character modulo $m$ and the main term is $\Sing(\Psi)\vol(\mathcal B_+)\,\prod_{\ell\mid m}\mathbb E_{\nu_{\Psi,\ell}}\bigl[\prod_i\eta_{i,\ell}(u_i)\bigr]$, where $\eta_i=\prod_{\ell\mid m}\eta_{i,\ell}$ is the factorization into characters of $\ell$-power conductor.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) Put $H=\ker\alpha$, a closed normal subgroup of finite index. The space $V^H$ of $H$-invariants of $r_j$ is $G$-stable because $H$ is normal, so by irreducibility either $V^H=0$ or $H$ acts trivially; the latter means that $r_j$ factors through $\alpha$. Hence $V^H=0$, and for every $g$ we get $\int_H\chi_j(gh)\,dh=\tr\bigl(r_j(g)\int_Hr_j(h)\,dh\bigr)=0$, since $\int_Hr_j(h)dh$ is the projection onto $V^H$. Thus $\mathbb E_{\Haar}[\chi_j\mid\alpha=a]=0$ for all $a$, and Lemma~\ref{lem:structure}(ii) shows that the main term vanishes. (ii) follows from Lemma~\ref{lem:structure}(ii) and the product structure $\nu_\Psi=\bigotimes_\ell\nu_{\Psi,\ell}$.
+\end{proof}
+
+\begin{corollary}\label{cor:STtwins}
+Assume AHH. For a non-CM elliptic curve $E/\Q$ and every admissible $\Psi$, the Sato--Tate angles $(\theta_{\psi_1(n)},\dots,\theta_{\psi_k(n)})$ of prime tuples are asymptotically independent and Sato--Tate distributed. In particular $\sum_{p\le x,\ p+2\text{ prime}}\log p\log(p+2)\,U_a(\cos\theta_p)U_b(\cos\theta_{p+2})=o(x)$ for all $(a,b)\ne(0,0)$, $U_a$ denoting Chebyshev polynomials of the second kind.
+\end{corollary}
+
+Let $\mathrm{neg}\colon\Zh^\times\to\Zh^\times$ denote $u\mapsto-u$, and for $g_0\in G$ let $L_{g_0}$ denote left translation.
+
+\begin{theorem}[Goldbach reciprocity]\label{thm:reciprocity}
+Let $N\ne0$ be an even integer, $G_N=(n,N-n)$ the Goldbach pattern and $T_{-N}=(n,n-N)$ the Hardy--Littlewood pattern with shift $-N$. Then:
+\begin{enumerate}[label=(\roman*)]
+\item $\nu_{G_N}=(\mathrm{id}\times\mathrm{neg})_*\,\nu_{T_{-N}}$ and $\Sing(G_N)=\Sing(T_{-N})=\Sing(T_N)$;
+\item for every Frobenius datum $\Dat$ and every lift $\tilde\cc\in G$ of the archimedean element $\cc_A=\kappa(-1)$,
+\[
+\mu_{G_N,\Dat}=(\mathrm{id}\times L_{\tilde\cc})_*\,\mu_{T_{-N},\Dat}.
+\]
+\end{enumerate}
+Consequently, under AHH, for class functions $f,g$ on $G$,
+\begin{equation}\label{eq:recip}
+\sum_{p+q=N}\log p\log q\,f(\Phi(p))\,g(\Phi(q))=\Sing(N)\,N\int_{G^2}f(g_1)\,g(\tilde\cc g_2)\,d\mu_{T_{-N},\Dat}(g_1,g_2)+o(N).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+(i) For every $\ell$, $n\mapsto(n,N-n)$ is the composite of $n\mapsto(n,n-N)$ and $\mathrm{id}\times\mathrm{neg}$, and $\mathrm{neg}$ preserves $\Z_\ell^\times$; hence $U_\ell(G_N)=U_\ell(T_{-N})$ and the push-forwards correspond as stated. The singular series depends only on the $\beta_\ell$, which coincide; $\Sing(T_{-N})=\Sing(T_N)$ by the substitution $n\mapsto n+N$.
+(ii) By (i), the second abelian coordinate of a point of $\nu_{G_N}$ is $\kappa(-u_2)=\cc_A\kappa(u_2)$, and $\Haar_{\cc_Aa}=(L_{\tilde\cc})_*\Haar_a$ because $\alpha^{-1}(\cc_Aa)=\tilde\cc\,\alpha^{-1}(a)$ and Haar measure on $\ker\alpha$ is translation invariant. Integrating over $\nu_{T_{-N}}$ gives the claim, which is independent of the lift. Formula \eqref{eq:recip} is \eqref{eq:AHH} for $G_N$ rewritten with (ii).
+\end{proof}
+
+The proof is the identity $N-n=-(n-N)$ combined with the fact that $\kappa$ is a homomorphism; the content of the theorem lies in its consequences under AHH. Goldbach's problem is the Hardy--Littlewood problem with the second prime replaced by its image under the archimedean Frobenius. For the trivial datum $G=1$ the twist is invisible, which is why the Goldbach and twin-type singular series coincide; it becomes visible as soon as the decoration sees an abelian extension in which complex conjugation acts non-trivially.
+
+\begin{proposition}\label{prop:goldind}
+Assume AHH and let $\eta_1,\eta_2$ be Dirichlet characters modulo $m$, viewed as characters of the abelian shadow. For even $N\to\infty$ with $N\equiv0\pmod m$, and for fixed even $h\equiv0\pmod m$,
+\begin{align*}
+\frac{\sum_{p+q=N}\log p\log q\,\eta_1(p)\eta_2(q)}{\sum_{p+q=N}\log p\log q}&\longrightarrow\eta_2(-1)\,\mathbf 1[\eta_1\eta_2=\mathbf 1],\\
+\frac{\sum_{p\le x,\ p+h\text{ prime}}\log p\log(p+h)\,\eta_1(p)\eta_2(p+h)}{\sum_{p\le x,\ p+h\text{ prime}}\log p\log(p+h)}&\longrightarrow\mathbf 1[\eta_1\eta_2=\mathbf 1].
+\end{align*}
+\end{proposition}
+
+\begin{proof}
+For $N\equiv0\pmod m$ the image of $\nu_{G_N}$ modulo $m$ is supported on the pairs $(u,-u)$ with $u$ uniform in $(\Z/m)^\times$, so the first ratio tends to $\mathbb E_u[\eta_1(u)\eta_2(-u)]=\eta_2(-1)\mathbb E_u[(\eta_1\eta_2)(u)]$. For $m\mid h$ the pairs are $(u,u)$, giving $\mathbb E_u[(\eta_1\eta_2)(u)]$.
+\end{proof}
+
+Thus, for the same decoration, Goldbach and Hardy--Littlewood statistics differ exactly by the archimedean sign $\eta_2(-1)=\eta_2(\cc)$, and the twist is visible precisely when $\eta_1\eta_2=\mathbf 1$ and $\eta_2$ is odd. For Dirichlet characters this is elementary, by the identity $\eta(N-p)=\eta(-1)\eta(p-N)$; the point of Theorem~\ref{thm:reciprocity} is that the same mechanism governs arbitrary data, where only the abelian shadow of the decoration is twisted. For the decoration $\eta\otimes\eta$ both limits involve $\mathbf 1[\eta^2=\mathbf 1]$, the Frobenius--Schur indicator of $\eta$, which is the invariant that selects the Katz--Sarnak symmetry type of families built from $\eta$ (\S\ref{subsec:conjugation}).
+
+\begin{proposition}\label{prop:functorial}
+Let $\beta\colon G\to G'$ be a surjective continuous homomorphism with $\Phi'=\beta\circ\Phi$, where $\Dat,\Dat'$ are Frobenius data. Then $\beta_*\mu_{\Psi,\Dat}=\mu_{\Psi,\Dat'}$ for every admissible linear pattern $\Psi$.
+\end{proposition}
+
+\begin{proof}
+Every character of $A'$ composed with $\alpha'\circ\beta$ is a character of $G$ whose Frobenius values depend only on congruences, so by the maximality property implied by \ref{FD2} it factors through $\alpha$; hence $\alpha'\circ\beta=\gamma\circ\alpha$ for a homomorphism $\gamma\colon A\to A'$, and $\gamma\circ\kappa$ and $\kappa'$ agree on all residue classes containing primes, hence everywhere. Next, $\beta(\ker\alpha)$ is a closed normal subgroup of $G'$ contained in $\ker\alpha'$, and $G'/\beta(\ker\alpha)$ is a quotient of $A$, so its characters are congruence characters of $\Dat'$; by maximality for $\Dat'$ they factor through $\alpha'$, which forces $\ker\alpha'\subseteq\beta(\ker\alpha)$. Hence $\beta(\ker\alpha)=\ker\alpha'$, and $\beta$ maps each coset $\alpha^{-1}(a)$ onto $\alpha'^{-1}(\gamma(a))$, pushing Haar measure to Haar measure. Integrating over $\nu_\Psi$ gives the claim.
+\end{proof}

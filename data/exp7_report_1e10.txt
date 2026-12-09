@@ -1,0 +1,190 @@
+Experiment 7: Frobenius classes along prime patterns, x <= 1e+10
+# exp7_frobenius X=10000000000 W=10000000 threads=12 seconds=311.6 bad_sign=0 bad_order=0
+
+== twin (p, p+2): 27412678 tuples with p >= 5
+  F0 x^3-x^2+x+1 (11a1 mod 2: root <=> a_p even); N = 27412677
+    full joint law: chi2 vs BRH = 5.5 (df 8, p = 0.698); forced zeros respected: True; chi2 vs naive = 1.02e+06 (df 8)
+    Haar given the shadows: chi2 = 4.5 (df 5, p = 0.485)
+    all members have a root                        BRH    35/81 = 0.432099  obs 0.432102  (z = +0.04);  naive 0.444444 (z = -130.4)
+    all members split completely                   BRH     2/81 = 0.024691  obs 0.024727  (z = +1.19);  naive 0.027778 (z = -102.9)
+    invisible character (roots-1)^(x2): sum = 3115, sum/sqrt(var) = +0.63
+  F1 x^3-x-1 (tau mod 23: e <=> tau=2 (p=x^2+23y^2), tr <=> 0, c3 <=> -1); N = 27412678
+    full joint law: chi2 vs BRH = 6.4 (df 8, p = 0.602); forced zeros respected: True; chi2 vs naive = 1.86e+05 (df 8)
+    Haar given the shadows: chi2 = 5.7 (df 5, p = 0.334)
+    all members have a root                        BRH   83/189 = 0.439153  obs 0.439174  (z = +0.21);  naive 0.444444 (z = -55.6)
+    all members split completely                   BRH    5/189 = 0.026455  obs 0.026432  (z = -0.75);  naive 0.027778 (z = -43.9)
+    invisible character (roots-1)^(x2): sum = -3054, sum/sqrt(var) = -0.60
+  F2 x^3-2 (root <=> 2 is a cube; e <=> p=x^2+27y^2); N = 27412678
+    full joint law: chi2 vs BRH = 1.8 (df 1, p = 0.184); forced zeros respected: True; chi2 vs naive = 8.22e+07 (df 8)
+    Haar given the shadows: chi2 = 1.8 (df 1, p = 0.184)
+    all members have a root                        BRH      1/3 = 0.333333  obs 0.333214  (z = -1.33);  naive 0.444444 (z = -1235.4)
+    all members split completely                   BRH        0 = 0.000000  obs 0.000000  (z = +nan);  naive 0.027778 (z = +nan)
+    invisible character (roots-1)^(x2): sum = 0, sum/sqrt(var) = n/a (identically 0)
+  F3 x^3+x+1 (e <=> p=x^2+31y^2); N = 27412677
+    full joint law: chi2 vs BRH = 4.2 (df 8, p = 0.837); forced zeros respected: True; chi2 vs naive = 9.73e+04 (df 8)
+    Haar given the shadows: chi2 = 2.4 (df 5, p = 0.791)
+    all members have a root                        BRH  115/261 = 0.440613  obs 0.440650  (z = +0.39);  naive 0.444444 (z = -40.0)
+    all members split completely                   BRH    7/261 = 0.026820  obs 0.026772  (z = -1.55);  naive 0.027778 (z = -32.6)
+    invisible character (roots-1)^(x2): sum = -6845, sum/sqrt(var) = -1.33
+  F4 x^4-x-1 (S4 field, disc -283); N = 27412677
+    full joint law: chi2 vs BRH = 15.1 (df 24, p = 0.918); forced zeros respected: True; chi2 vs naive = 1.1e+03 (df 24)
+    Haar given the shadows: chi2 = 13.6 (df 21, p = 0.887)
+    all members have a root                        BRH 439/1124 = 0.390569  obs 0.390593  (z = +0.25);  naive 0.390625 (z = -0.3)
+    all members split completely                   BRH 35/20232 = 0.001730  obs 0.001742  (z = +1.55);  naive 0.001736 (z = +0.8)
+    invisible character (roots-1)^(x2): sum = 5270, sum/sqrt(var) = +1.01
+
+== cousin (p, p+4): 27409998 tuples with p >= 5
+  F0 x^3-x^2+x+1 (11a1 mod 2: root <=> a_p even); N = 27409997
+    full joint law: chi2 vs BRH = 4.9 (df 8, p = 0.770); forced zeros respected: True; chi2 vs naive = 1.01e+06 (df 8)
+    Haar given the shadows: chi2 = 4.4 (df 5, p = 0.487)
+    all members have a root                        BRH    35/81 = 0.432099  obs 0.432194  (z = +1.00);  naive 0.444444 (z = -129.5)
+    all members split completely                   BRH     2/81 = 0.024691  obs 0.024656  (z = -1.18);  naive 0.027778 (z = -105.3)
+    invisible character (roots-1)^(x2): sum = -5278, sum/sqrt(var) = -1.07
+  F1 x^3-x-1 (tau mod 23: e <=> tau=2 (p=x^2+23y^2), tr <=> 0, c3 <=> -1); N = 27409997
+    full joint law: chi2 vs BRH = 3.7 (df 8, p = 0.884); forced zeros respected: True; chi2 vs naive = 1.86e+05 (df 8)
+    Haar given the shadows: chi2 = 2.3 (df 5, p = 0.809)
+    all members have a root                        BRH   83/189 = 0.439153  obs 0.439226  (z = +0.76);  naive 0.444444 (z = -55.1)
+    all members split completely                   BRH    5/189 = 0.026455  obs 0.026470  (z = +0.48);  naive 0.027778 (z = -42.7)
+    invisible character (roots-1)^(x2): sum = 2772, sum/sqrt(var) = +0.54
+  F2 x^3-2 (root <=> 2 is a cube; e <=> p=x^2+27y^2); N = 27409998
+    full joint law: chi2 vs BRH = 0.3 (df 1, p = 0.579); forced zeros respected: True; chi2 vs naive = 8.22e+07 (df 8)
+    Haar given the shadows: chi2 = 0.3 (df 1, p = 0.579)
+    all members have a root                        BRH      1/3 = 0.333333  obs 0.333383  (z = +0.56);  naive 0.444444 (z = -1233.5)
+    all members split completely                   BRH        0 = 0.000000  obs 0.000000  (z = +nan);  naive 0.027778 (z = +nan)
+    invisible character (roots-1)^(x2): sum = 0, sum/sqrt(var) = n/a (identically 0)
+  F3 x^3+x+1 (e <=> p=x^2+31y^2); N = 27409998
+    full joint law: chi2 vs BRH = 10.5 (df 8, p = 0.235); forced zeros respected: True; chi2 vs naive = 9.82e+04 (df 8)
+    Haar given the shadows: chi2 = 8.6 (df 5, p = 0.127)
+    all members have a root                        BRH  115/261 = 0.440613  obs 0.440595  (z = -0.19);  naive 0.444444 (z = -40.6)
+    all members split completely                   BRH    7/261 = 0.026820  obs 0.026842  (z = +0.73);  naive 0.027778 (z = -30.3)
+    invisible character (roots-1)^(x2): sum = 8541, sum/sqrt(var) = +1.66
+  F4 x^4-x-1 (S4 field, disc -283); N = 27409998
+    full joint law: chi2 vs BRH = 15.4 (df 24, p = 0.908); forced zeros respected: True; chi2 vs naive = 1e+03 (df 24)
+    Haar given the shadows: chi2 = 14.7 (df 21, p = 0.836)
+    all members have a root                        BRH 439/1124 = 0.390569  obs 0.390485  (z = -0.91);  naive 0.390625 (z = -1.5)
+    all members split completely                   BRH 35/20232 = 0.001730  obs 0.001728  (z = -0.25);  naive 0.001736 (z = -1.0)
+    invisible character (roots-1)^(x2): sum = -6993, sum/sqrt(var) = -1.34
+
+== sexy (p, p+6): 54818296 tuples with p >= 5
+  F0 x^3-x^2+x+1 (11a1 mod 2: root <=> a_p even); N = 54818294
+    full joint law: chi2 vs BRH = 2.8 (df 8, p = 0.947); forced zeros respected: True; chi2 vs naive = 2.03e+06 (df 8)
+    Haar given the shadows: chi2 = 1.5 (df 5, p = 0.913)
+    all members have a root                        BRH    35/81 = 0.432099  obs 0.432083  (z = -0.23);  naive 0.444444 (z = -184.8)
+    all members split completely                   BRH     2/81 = 0.024691  obs 0.024697  (z = +0.28);  naive 0.027778 (z = -147.0)
+    invisible character (roots-1)^(x2): sum = 1575, sum/sqrt(var) = +0.23
+  F1 x^3-x-1 (tau mod 23: e <=> tau=2 (p=x^2+23y^2), tr <=> 0, c3 <=> -1); N = 54818294
+    full joint law: chi2 vs BRH = 6.7 (df 8, p = 0.565); forced zeros respected: True; chi2 vs naive = 3.73e+05 (df 8)
+    Haar given the shadows: chi2 = 6.0 (df 5, p = 0.309)
+    all members have a root                        BRH   83/189 = 0.439153  obs 0.439135  (z = -0.27);  naive 0.444444 (z = -79.2)
+    all members split completely                   BRH    5/189 = 0.026455  obs 0.026453  (z = -0.09);  naive 0.027778 (z = -61.1)
+    invisible character (roots-1)^(x2): sum = -1430, sum/sqrt(var) = -0.20
+  F2 x^3-2 (root <=> 2 is a cube; e <=> p=x^2+27y^2); N = 54818296
+    full joint law: chi2 vs BRH = 3.0 (df 4, p = 0.559); forced zeros respected: True; chi2 vs naive = 5.48e+07 (df 8)
+    Haar given the shadows: chi2 = 3.0 (df 3, p = 0.393)
+    all members have a root                        BRH      5/9 = 0.555556  obs 0.555586  (z = +0.45);  naive 0.444444 (z = +1656.0)
+    all members split completely                   BRH     1/18 = 0.055556  obs 0.055590  (z = +1.11);  naive 0.027778 (z = +899.0)
+    invisible character (roots-1)^(x2): sum = -1307, sum/sqrt(var) = -0.12
+  F3 x^3+x+1 (e <=> p=x^2+31y^2); N = 54818295
+    full joint law: chi2 vs BRH = 6.0 (df 8, p = 0.652); forced zeros respected: True; chi2 vs naive = 1.95e+05 (df 8)
+    Haar given the shadows: chi2 = 3.0 (df 5, p = 0.697)
+    all members have a root                        BRH  115/261 = 0.440613  obs 0.440714  (z = +1.51);  naive 0.444444 (z = -55.6)
+    all members split completely                   BRH    7/261 = 0.026820  obs 0.026816  (z = -0.20);  naive 0.027778 (z = -44.1)
+    invisible character (roots-1)^(x2): sum = 733, sum/sqrt(var) = +0.10
+  F4 x^4-x-1 (S4 field, disc -283); N = 54818295
+    full joint law: chi2 vs BRH = 16.2 (df 24, p = 0.879); forced zeros respected: True; chi2 vs naive = 2.15e+03 (df 24)
+    Haar given the shadows: chi2 = 15.1 (df 21, p = 0.818)
+    all members have a root                        BRH 439/1124 = 0.390569  obs 0.390590  (z = +0.31);  naive 0.390625 (z = -0.5)
+    all members split completely                   BRH 35/20232 = 0.001730  obs 0.001716  (z = -2.49);  naive 0.001736 (z = -3.6)
+    invisible character (roots-1)^(x2): sum = -1056, sum/sqrt(var) = -0.14
+
+== Sophie Germain (p, 2p+1): 26569513 tuples with p >= 5
+  F0 x^3-x^2+x+1 (11a1 mod 2: root <=> a_p even); N = 26569511
+    full joint law: chi2 vs BRH = 3.1 (df 8, p = 0.928); forced zeros respected: True; chi2 vs naive = 9.82e+05 (df 8)
+    Haar given the shadows: chi2 = 2.2 (df 5, p = 0.827)
+    all members have a root                        BRH    41/81 = 0.506173  obs 0.506080  (z = -0.96);  naive 0.444444 (z = +635.5)
+    all members split completely                   BRH     2/81 = 0.024691  obs 0.024695  (z = +0.10);  naive 0.027778 (z = -102.4)
+    invisible character (roots-1)^(x2): sum = 4580, sum/sqrt(var) = +0.94
+  F1 x^3-x-1 (tau mod 23: e <=> tau=2 (p=x^2+23y^2), tr <=> 0, c3 <=> -1); N = 26569511
+    full joint law: chi2 vs BRH = 3.7 (df 8, p = 0.887); forced zeros respected: True; chi2 vs naive = 1.81e+05 (df 8)
+    Haar given the shadows: chi2 = 3.6 (df 5, p = 0.615)
+    all members have a root                        BRH   83/189 = 0.439153  obs 0.439147  (z = -0.06);  naive 0.444444 (z = -55.0)
+    all members split completely                   BRH    5/189 = 0.026455  obs 0.026452  (z = -0.11);  naive 0.027778 (z = -42.6)
+    invisible character (roots-1)^(x2): sum = -3947, sum/sqrt(var) = -0.78
+  F2 x^3-2 (root <=> 2 is a cube; e <=> p=x^2+27y^2); N = 26569513
+    full joint law: chi2 vs BRH = 0.0 (df 0, p = nan); forced zeros respected: True; chi2 vs naive = 7.97e+07 (df 8)
+    Haar given the shadows: chi2 = 0.0 (df 0, p = nan)
+    all members have a root                        BRH        1 = 1.000000  obs 1.000000  (z = +nan);  naive 0.444444 (z = +nan)
+    all members split completely                   BRH        0 = 0.000000  obs 0.000000  (z = +nan);  naive 0.027778 (z = +nan)
+    invisible character (roots-1)^(x2): sum = 0, sum/sqrt(var) = n/a (identically 0)
+  F3 x^3+x+1 (e <=> p=x^2+31y^2); N = 26569513
+    full joint law: chi2 vs BRH = 6.3 (df 8, p = 0.609); forced zeros respected: True; chi2 vs naive = 9.55e+04 (df 8)
+    Haar given the shadows: chi2 = 4.6 (df 5, p = 0.473)
+    all members have a root                        BRH  115/261 = 0.440613  obs 0.440679  (z = +0.68);  naive 0.444444 (z = -39.1)
+    all members split completely                   BRH    7/261 = 0.026820  obs 0.026803  (z = -0.53);  naive 0.027778 (z = -31.1)
+    invisible character (roots-1)^(x2): sum = -1075, sum/sqrt(var) = -0.21
+  F4 x^4-x-1 (S4 field, disc -283); N = 26569513
+    full joint law: chi2 vs BRH = 19.9 (df 24, p = 0.704); forced zeros respected: True; chi2 vs naive = 1.12e+03 (df 24)
+    Haar given the shadows: chi2 = 17.6 (df 21, p = 0.677)
+    all members have a root                        BRH 877/2248 = 0.390125  obs 0.390163  (z = +0.40);  naive 0.390625 (z = -4.9)
+    all members split completely                   BRH 35/20232 = 0.001730  obs 0.001726  (z = -0.44);  naive 0.001736 (z = -1.2)
+    invisible character (roots-1)^(x2): sum = 4955, sum/sqrt(var) = +0.96
+
+== triplet (p, p+2, p+6): 2713347 tuples with p >= 5
+  F0 x^3-x^2+x+1 (11a1 mod 2: root <=> a_p even); N = 2713345
+    full joint law: chi2 vs BRH = 25.7 (df 21, p = 0.220); forced zeros respected: True; chi2 vs naive = 1.35e+06 (df 26)
+    Haar given the shadows: chi2 = 23.2 (df 16, p = 0.110)
+    all members have a root                        BRH    13/54 = 0.240741  obs 0.241399  (z = +2.54);  naive 0.296296 (z = -211.5)
+    all members split completely                   BRH    1/216 = 0.004630  obs 0.004658  (z = +0.70);  naive 0.004630 (z = +0.7)
+    invisible character (roots-1)^(x3): sum = 2861, sum/sqrt(var) = +1.74
+  F1 x^3-x-1 (tau mod 23: e <=> tau=2 (p=x^2+23y^2), tr <=> 0, c3 <=> -1); N = 2713346
+    full joint law: chi2 vs BRH = 15.0 (df 26, p = 0.957); forced zeros respected: True; chi2 vs naive = 1.08e+05 (df 26)
+    Haar given the shadows: chi2 = 12.4 (df 19, p = 0.867)
+    all members have a root                        BRH   38/135 = 0.281481  obs 0.281474  (z = -0.03);  naive 0.296296 (z = -54.3)
+    all members split completely                   BRH    1/270 = 0.003704  obs 0.003700  (z = -0.10);  naive 0.004630 (z = -25.2)
+    invisible character (roots-1)^(x3): sum = -696, sum/sqrt(var) = -0.47
+  F2 x^3-2 (root <=> 2 is a cube; e <=> p=x^2+27y^2); N = 2713347
+    full joint law: chi2 vs BRH = 0.1 (df 1, p = 0.780); forced zeros respected: True; chi2 vs naive = 1.9e+07 (df 26)
+    Haar given the shadows: chi2 = 0.1 (df 1, p = 0.780)
+    all members have a root                        BRH      1/3 = 0.333333  obs 0.333413  (z = +0.28);  naive 0.296296 (z = +129.7)
+    all members split completely                   BRH        0 = 0.000000  obs 0.000000  (z = +nan);  naive 0.004630 (z = +nan)
+    invisible character (roots-1)^(x3): sum = 0, sum/sqrt(var) = n/a (identically 0)
+  F3 x^3+x+1 (e <=> p=x^2+31y^2); N = 2713347
+    full joint law: chi2 vs BRH = 15.2 (df 26, p = 0.954); forced zeros respected: True; chi2 vs naive = 5.53e+04 (df 26)
+    Haar given the shadows: chi2 = 12.0 (df 19, p = 0.885)
+    all members have a root                        BRH    19/63 = 0.301587  obs 0.301330  (z = -0.92);  naive 0.296296 (z = +18.1)
+    all members split completely                   BRH    1/252 = 0.003968  obs 0.003994  (z = +0.67);  naive 0.004630 (z = -16.7)
+    invisible character (roots-1)^(x3): sum = 926, sum/sqrt(var) = +0.61
+  F4 x^4-x-1 (S4 field, disc -283); N = 2713347
+    full joint law: chi2 vs BRH = 113.6 (df 124, p = 0.738); forced zeros respected: True; chi2 vs naive = 2.81e+04 (df 124)
+    Haar given the shadows: chi2 = 103.7 (df 117, p = 0.805)
+    all members have a root                        BRH 547/2240 = 0.244196  obs 0.244232  (z = +0.14);  naive 0.244141 (z = +0.4)
+    all members split completely                   BRH 19/241920 = 0.000079  obs 0.000076  (z = -0.49);  naive 0.000072 (z = +0.7)
+    invisible character (roots-1)^(x3): sum = -178, sum/sqrt(var) = -0.11
+
+== Convergence (twin primes): proportion with roots at p and p+2 for 11a1 (BRH 35/81 = 0.432099)
+  x = 1e+07: N =      58978  obs = 0.429974  dev = -0.002125  (SE 0.002040);  sum chi2(p)chi2(p+2) = -340, /sqrt(N) = -1.40
+  x = 2e+07: N =     107405  obs = 0.431935  dev = -0.000164  (SE 0.001512);  sum chi2(p)chi2(p+2) = -597, /sqrt(N) = -1.82
+  x = 5e+07: N =     239099  obs = 0.431202  dev = -0.000897  (SE 0.001013);  sum chi2(p)chi2(p+2) = -421, /sqrt(N) = -0.86
+  x = 1e+08: N =     440310  obs = 0.432552  dev = +0.000453  (SE 0.000747);  sum chi2(p)chi2(p+2) = -122, /sqrt(N) = -0.18
+  x = 2e+08: N =     813369  obs = 0.432706  dev = +0.000608  (SE 0.000549);  sum chi2(p)chi2(p+2) = -460, /sqrt(N) = -0.51
+  x = 5e+08: N =    1840168  obs = 0.432217  dev = +0.000118  (SE 0.000365);  sum chi2(p)chi2(p+2) = -659, /sqrt(N) = -0.49
+  x = 1e+09: N =    3424504  obs = 0.431889  dev = -0.000210  (SE 0.000268);  sum chi2(p)chi2(p+2) = -1518, /sqrt(N) = -0.82
+  x = 2e+09: N =    6388039  obs = 0.432045  dev = -0.000053  (SE 0.000196);  sum chi2(p)chi2(p+2) = -4060, /sqrt(N) = -1.61
+  x = 5e+09: N =   14618164  obs = 0.432120  dev = +0.000021  (SE 0.000130);  sum chi2(p)chi2(p+2) = -4066, /sqrt(N) = -1.06
+  x = 1e+10: N =   27412677  obs = 0.432102  dev = +0.000004  (SE 0.000095);  sum chi2(p)chi2(p+2) = +3115, /sqrt(N) = +0.59
+
+== Goldbach pairs N = p + q (p, q >= 5), Frobenius classes of (p, q)
+  F0 x^3-x^2+x+1: prediction depends on N mod 11 only
+    N ~ 1e+08, (N/11) = -1    (15 values of N): both have a root: BRH  11/27 = 0.407407  obs 0.407392  (z = -0.07);  full 3x3 law chi2 = 48.4 (df 75, p = 0.993); SD of per-N z = 0.72
+    N ~ 1e+08, 11 | N         ( 3 values of N): both have a root: BRH    1/3 = 0.333333  obs 0.333692  (z = +0.80);  full 3x3 law chi2 = 0.7 (df 3, p = 0.876); SD of per-N z = 0.16
+    N ~ 1e+08, (N/11) = +1    (15 values of N): both have a root: BRH  41/81 = 0.506173  obs 0.506186  (z = +0.06);  full 3x3 law chi2 = 54.9 (df 75, p = 0.961); SD of per-N z = 0.74
+    N ~ 1e+09, (N/11) = -1    (15 values of N): both have a root: BRH  11/27 = 0.407407  obs 0.407352  (z = -0.71);  full 3x3 law chi2 = 53.2 (df 75, p = 0.974); SD of per-N z = 0.70
+    N ~ 1e+09, 11 | N         ( 3 values of N): both have a root: BRH    1/3 = 0.333333  obs 0.333153  (z = -1.06);  full 3x3 law chi2 = 5.8 (df 3, p = 0.121); SD of per-N z = 1.27
+    N ~ 1e+09, (N/11) = +1    (15 values of N): both have a root: BRH  41/81 = 0.506173  obs 0.506154  (z = -0.23);  full 3x3 law chi2 = 49.2 (df 75, p = 0.991); SD of per-N z = 0.75
+  F1 x^3-x-1: prediction depends on N mod 23 only
+    N ~ 1e+08, (N/23) = -1    (14 values of N): both have a root: BRH    3/7 = 0.428571  obs 0.428559  (z = -0.06);  full 3x3 law chi2 = 62.4 (df 70, p = 0.728); SD of per-N z = 0.65
+    N ~ 1e+08, 23 | N         ( 1 values of N): both have a root: BRH    1/3 = 0.333333  obs 0.333417  (z = +0.12);  full 3x3 law chi2 = 0.0 (df 1, p = 0.903); SD of per-N z = nan
+    N ~ 1e+08, (N/23) = +1    (18 values of N): both have a root: BRH 89/189 = 0.470899  obs 0.470895  (z = -0.02);  full 3x3 law chi2 = 46.8 (df 90, p = 1.000); SD of per-N z = 0.69
+    N ~ 1e+09, (N/23) = -1    (17 values of N): both have a root: BRH    3/7 = 0.428571  obs 0.428533  (z = -0.51);  full 3x3 law chi2 = 45.2 (df 85, p = 1.000); SD of per-N z = 0.75
+    N ~ 1e+09, 23 | N         ( 1 values of N): both have a root: BRH    1/3 = 0.333333  obs 0.333435  (z = +0.41);  full 3x3 law chi2 = 0.2 (df 1, p = 0.683); SD of per-N z = nan
+    N ~ 1e+09, (N/23) = +1    (15 values of N): both have a root: BRH 89/189 = 0.470899  obs 0.470867  (z = -0.39);  full 3x3 law chi2 = 40.6 (df 75, p = 1.000); SD of per-N z = 0.72

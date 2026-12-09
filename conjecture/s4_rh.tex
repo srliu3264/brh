@@ -1,0 +1,31 @@
+\subsection{The Riemann Hypothesis and GRH}\label{sec:rh}
+
+The one-point case $\Psi=(n)$ of the prime side concerns one prime at a time: by Lemma~\ref{lem:structure}(iii) its main term is the Chebotarev--Sato--Tate law, and its strong form, with square-root error terms, is GRH.
+
+\begin{proposition}[One-point AHH $\Rightarrow$ GRH, with a converse]\label{prop:GRH}
+Let $G$ be a compact group, $\Phi(p)\in G^\natural$ for $p\notin S$, and $r$ an irreducible unitary representation of $G$ such that $L(s,r)=\prod_{p\notin S}\det(1-r(\Phi(p))p^{-s})^{-1}$ admits a meromorphic continuation to $\Re s>1/2$. If
+\begin{equation}\label{eq:onepoint}
+\sum_{p\le x,\ p\notin S}\log p\ \tr r(\Phi(p))=\delta_{r=\mathbf 1}\,x+O_\varepsilon(x^{1/2+\varepsilon})\quad\text{for all }\varepsilon>0,
+\end{equation}
+then $L(s,r)$ has neither zeros nor poles in $\Re s>1/2$ except a simple pole at $s=1$ when $r=\mathbf 1$. Conversely, if $L(s,r)$ is the standard $L$-function of a unitary cuspidal automorphic representation (with its finitely many bad factors), GRH for $L(s,r)$ implies \eqref{eq:onepoint}.
+\end{proposition}
+
+\begin{proof}
+Write $-\frac{L'}{L}(s,r)=\sum_n\Lambda_r(n)n^{-s}$ with $\Lambda_r(p^j)=\log p\,\tr r(\Phi(p)^j)$. Since $r$ is unitary, $|\tr r(g)|\le\dim r$, hence $\sum_{p^j\le x,\,j\ge2}|\Lambda_r(p^j)|\ll_r x^{1/2}$. With \eqref{eq:onepoint} this gives $\sum_{n\le x}\Lambda_r(n)=\delta x+O(x^{1/2+\varepsilon})$, where $\delta=\delta_{r=\mathbf 1}$, and partial summation shows that $-\frac{L'}{L}(s,r)-\delta\frac{s}{s-1}$ is holomorphic in $\Re s>1/2$. A zero or a pole of $L(s,r)$ in that half-plane would be a pole of $L'/L$; hence there are none, apart from $s=1$. The converse is the classical explicit formula argument, see \cite[Thm.~5.15]{IK04}.
+\end{proof}
+
+The hypothesis that $\Phi(p)$ lies in a compact group builds the Ramanujan bound (Satake parameters of absolute value $1$) into the datum, and calling the conclusion GRH presupposes the expected functional equation. With these provisos, RH is the case $G=\{1\}$ of the one-point statement, GRH for Dirichlet $L$-functions the case of finite abelian $G$, GRH for Artin $L$-functions (together with their holomorphy in $\Re s>1/2$) the case of finite $G$, and GRH for $\Sym^m$ of a non-CM elliptic curve the case $G=SU(2)$, $r=\Sym^m$.
+
+\subsubsection{The Goldbach route to RH}
+Granville \cite{Gra07,GraC08} showed, with one implication completed by Bhowmik and Ruzsa \cite{BhR18}, that RH is equivalent to
+\[
+\sum_{N\le x}\Bigl(\sum_{p+q=N}\log p\log q-J(N)\Bigr)\ll x^{3/2+o(1)}
+\]
+for the Hardy--Littlewood main term $J(N)=\Sing(N)\,N$. The strong form of AHH for the patterns $G_N$ therefore implies RH, consistently with the fact that its one-point case is RH (Proposition~\ref{prop:GRH}). Assuming RH, Bhowmik and Schlage-Puchta \cite{BSP10} showed that
+\[
+\sum_{n\le x}\ \sum_{k_1+k_2=n}\Lambda(k_1)\Lambda(k_2)=\frac{x^2}2-2\sum_\rho\frac{x^{\rho+1}}{\rho(\rho+1)}+O(x\log^5x),
+\]
+with an error term that is $\Omega(x\log\log x)$; see also Fujii \cite{Fuj91} for this explicit formula in terms of zeros.
+
+\subsubsection{Where the Riemann Hypothesis sits}
+BRH does not prove RH; it locates it. RH is equivalent to $\sum_{p\le x}\log p=x+O_\varepsilon(x^{1/2+\varepsilon})$, the square-root form of the one-point sums of the trivial datum, and Proposition~\ref{prop:GRH} relates GRH for the $L$-functions of any datum to the square-root form \eqref{eq:onepoint} of its one-point sums. The two-point measures, averaged over shifts, give Montgomery's pair correlation of the zeros in the range of Proposition~\ref{prop:IimpliesII}, and heuristically the GUE pair correlation in general (\S\ref{subsec:BK}); the conjugation principle (Principle~\ref{princ:conj}) relates the local data of a family to its Katz--Sarnak symmetry type. A zero $\rho=\beta+i\gamma$ with $\beta>\frac12$ would contribute a term $x^{\rho}/\rho$ to every decorated one-point sum whose datum contains the corresponding $L$-function, in excess of the square-root fluctuations that the Haar-random model predicts. In this sense RH says that the ``randomness'' of the primes is of compact (unitary) type at every place (Haar on the abelian shadow at the finite places, a compact symmetry group at the archimedean place), and BRH is a conjecture ``behind'' RH.

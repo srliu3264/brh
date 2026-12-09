@@ -1,0 +1,78 @@
+\subsection{Hardy--Littlewood, twin primes and Goldbach}\label{sec:hl}
+
+\subsubsection{Instances}
+For the trivial datum, part~(I) is the Hardy--Littlewood conjecture \cite{HL23} for all admissible linear patterns, and for abelian data it is the same conjecture in arithmetic progressions:
+
+\begin{conjecture}[Hardy--Littlewood for linear patterns]\label{conj:HL}
+Let $m\ge1$ and $c\in((\Z/m)^\times)^k$. Then, with $\vartheta(n)=\log n$ if $n$ is prime and $0$ otherwise,
+\[
+\sum_{\substack{n\in\Z^d\cap\mathcal B\\ \psi_i(n)\equiv c_i\ (m)}}\ \prod_{i=1}^k\vartheta(\psi_i(n))=\Sing(\Psi)\,\nu_\Psi\bigl(\{u:u\equiv c\ (m)\}\bigr)\,\vol(\mathcal B_+)+o(x^d),
+\]
+uniformly over admissible patterns with $|b_i|\le Cx$ and convex $\mathcal B\subseteq[-x,x]^d$ (for non-admissible patterns $\Sing(\Psi)=0$, and the statement is that the left side is $o(x^d)$).
+\end{conjecture}
+
+For systems of finite complexity (no two forms affinely dependent) this is a theorem of Green, Tao and Ziegler \cite{GT10,GT12,GTZ12}. For $T_{\mathbf h}$ with $k\ge2$ and for $G_N$ it is open; it contains the twin prime conjecture ($T_{(0,2)}$) and the quantitative Goldbach conjecture ($G_N$, with singular series $\Sing(N)=2C_2\prod_{p\mid N,\,p>2}\frac{p-1}{p-2}$ for even $N$).
+
+\subsubsection{Twin primes: an instance, not a consequence}\label{sec:twins}
+The twin prime conjecture (TPC) is the case $\Psi=T_{(0,2)}$, $\Dat$ trivial, of part~(I): inside BRH it is an \emph{instance of an axiom}, not a theorem. Part~(II) contains two kinds of statements:
+\begin{itemize}[leftmargin=*]
+\item[(II.a)] statements about individual $L$-functions in the $t$-aspect and about harmonic families (Dirichlet characters, quadratic twists, \dots), formulated without reference to prime patterns (Conjecture~\ref{conj:harmonic});
+\item[(II.b)] statements about pattern families (Conjectures~\ref{conj:patternfamily} and~\ref{conj:patternmoments}), which are averages over the prime values of a pattern and therefore \emph{presuppose} part~(I) for that pattern; for instance, Conjecture~\ref{conj:patternmoments}(b) for $T_{(0,2)}$ asserts an asymptotic over twin primes and so contains TPC trivially.
+\end{itemize}
+The non-trivial question is therefore whether TPC follows from the one-point part of~(I) (GRH, Chebotarev, Sato--Tate) or from (II.a). A non-implication between open conjectures cannot be proved. What can be shown is that TPC is not a specialization of the one-point part (\S\ref{subsec:notfrob}); for (II.a) we give a heuristic argument (\S\ref{subsec:average}). Conversely, the two-point part of~(I) does constrain (II.a), and we check in \S\S\ref{subsec:average}--\ref{subsec:deg2} that the constraints are consistent with what is known or expected about zeros.
+
+\subsubsection{Twin primality is not Frobenian}\label{subsec:notfrob}
+Call a set $\mathcal S$ of primes \emph{Frobenian} if there are a finite Galois extension $K/\Q$ and a union of conjugacy classes $C\subseteq\Gal(K/\Q)$ such that $\mathcal S$ and $\{p:\Frob_p\in C\}$ differ by a finite set.
+
+\begin{proposition}\label{prop:notfrob}
+If the set $\mathcal T=\{p:p+2\text{ prime}\}$ is Frobenian, then it is finite.
+\end{proposition}
+
+\begin{proof}
+If $C\ne\emptyset$, the Chebotarev density theorem gives $\#\{p\le x:\Frob_p\in C\}\sim\frac{|C|}{[K:\Q]}\frac x{\log x}$, whereas Brun's sieve gives $\#\{p\le x:p\in\mathcal T\}\ll x/(\log x)^2$ \cite{Bru19}. Hence $C=\emptyset$ and $\mathcal T$ is finite.
+\end{proof}
+
+The same argument applies to any condition $\Phi(p)\in B$ for a compact datum and a set $B\subseteq G^\natural$ of positive Haar measure with Haar-null boundary. Every one-point statement of BRH, including GRH for all data, concerns one prime at a time (its Frobenius class and its size), and twin primality is not a condition of that kind; in this sense TPC lies on the \emph{additive axis} of the framework, which meets the Galois axis only through the abelian shadow (Proposition~\ref{thm:invisible}). The parity barrier of sieve theory \cite{FI10} expresses a related limitation: distribution information about primes in progressions, of the kind GRH provides, does not by itself detect twin primes.
+
+\subsubsection{Goldbach and complex conjugation}\label{sec:goldbach}
+By Theorem~\ref{thm:reciprocity}, the Goldbach problem is the Hardy--Littlewood problem with the second prime replaced by its image under the archimedean Frobenius, and the difference is visible as soon as the decoration sees an imaginary abelian field. We work this out for the elliptic curve $11a1$; the data are in Appendix~\ref{app:numerics}.
+
+\paragraph*{Prime pairs}\label{subsec:11a1}
+Let $E=11a1$ and let $f=\mathbf 1[a_p\text{ even}]$, a class function on the group $G=SU(2)\times S_3$ of Example~\ref{ex:data}(d). An odd prime $p\ne11$ has $a_p$ even if and only if $\Frob_p$ fixes a non-zero point of $E[2]$, that is, $\Frob_p$ is the identity or a transposition. Since the fibre over $+1$ is $A_3$ and the fibre over $-1$ consists of the three transpositions,
+\[
+\mathbb E[f\mid\alpha=s]=w(s):=\tfrac23-\tfrac s3,\qquad\text{that is,}\quad w(+1)=\tfrac13,\quad w(-1)=1.
+\]
+AHH predicts that the proportion of pairs $(p,p+h)$ of primes $>11$ with $a_p$ and $a_{p+h}$ both even is
+\[
+\mathbb E[w(s_1)w(s_2)]=\tfrac49-\tfrac29\bigl(\mathbb E s_1+\mathbb E s_2\bigr)+\tfrac19\mathbb E[s_1s_2],\qquad(s_1,s_2)=\Bigl(\Bigl(\frac r{11}\Bigr),\Bigl(\frac{r+h}{11}\Bigr)\Bigr),
+\]
+with $r$ uniform among the residues modulo $11$ allowed by $\nu_{T_{(0,h)},11}$. For $11\nmid h$ there are $9$ allowed residues, $\mathbb E s_1=-\frac19\bigl(\frac{-h}{11}\bigr)$ and $\mathbb E s_2=-\frac19\bigl(\frac{h}{11}\bigr)$, which cancel because $\bigl(\frac{-1}{11}\bigr)=-1$, and the Jacobsthal sum $\sum_r\bigl(\frac{r(r+h)}{11}\bigr)=-1$ gives $\mathbb E[s_1s_2]=-\frac19$. For $11\mid h$ one has $s_1=s_2$ and $\mathbb E s_1=0$. Hence
+\begin{equation}\label{eq:pred11}
+\Pr(\text{both even})=\begin{cases}\frac49-\frac1{81}=\frac{35}{81}&11\nmid h,\\[2pt] \frac59=\frac{45}{81}&11\mid h,\end{cases}
+\end{equation}
+against $\frac49$ for independent parities. The prediction combines a Hardy--Littlewood effect in progressions modulo $11$ (the correlation of the Legendre symbols $s_1,s_2$, which governs the abelian shadow) with the non-abelian input that the Frobenius is Haar-distributed in the fibres $A_3$ and $S_3\smallsetminus A_3$ (the probabilities $\frac13$ and $1$); neither Chebotarev (one prime at a time) nor Hardy--Littlewood alone (which ignores $E$) predicts it. Table~\ref{tab:11a1pairs} compares \eqref{eq:pred11} with the data for primes up to $10^9$, together with Sato--Tate cross-moments along twin primes, which Corollary~\ref{cor:STtwins} predicts to vanish.
+
+\paragraph*{Goldbach pairs}
+\begin{example}[The $11a1$ experiment explained]\label{ex:gold11}
+For $E=11a1$ the abelian shadow is $\Q(\sqrt{-11})$, which is imaginary, so $\cc_A=-1$ and the reciprocity law flips the second sign: $s_2=\bigl(\frac{N-r}{11}\bigr)$ instead of $\bigl(\frac{r-N}{11}\bigr)$. With $w$ as above and the sums $\sum_{r\ne0,N}\bigl(\frac r{11}\bigr)=-\bigl(\frac N{11}\bigr)$ and $\sum_r\bigl(\frac{r(N-r)}{11}\bigr)=-\bigl(\frac{-1}{11}\bigr)=1$, one obtains
+\begin{equation}\label{eq:gold11}
+\Pr\bigl(a_p,a_{N-p}\text{ both even}\bigr)=\begin{cases}\frac13&11\mid N,\\[2pt]\dfrac{37+4\,(N/11)}{81}&11\nmid N,\end{cases}
+\end{equation}
+that is $\frac13,\ \frac{41}{81},\ \frac{11}{27}$. Table~\ref{tab:exp7gold} shows the agreement for $N$ near $8\cdot10^9$, against the values $\frac59,\frac{35}{81},\frac{35}{81}$ of the untwisted pattern $(p,p+N)$.
+\end{example}
+
+\begin{example}[Ramanujan's $\tau$ modulo $23$ along twin primes]\label{ex:tau23}
+Let $L$ be the splitting field of $x^3-x-1$, the Hilbert class field of $\Q(\sqrt{-23})$, with group $S_3$, shadow $\bigl(\frac{p}{23}\bigr)$ and $S=\{23\}$. For $p\ne23$ one has $\tau(p)\equiv2,0,-1\pmod{23}$ according as $\Frob_p$ is the identity, a transposition or a $3$-cycle \cite{Wil30,Ser73}, and $\Frob_p=e$ if and only if $p=x^2+23y^2$ \cite{Cox}. For twin primes the Hardy--Littlewood law modulo $23$ gives the signs $\bigl((\frac p{23}),(\frac{p+2}{23})\bigr)=(+,+),(+,-),(-,+),(-,-)$ with probabilities $\frac5{21},\frac6{21},\frac5{21},\frac5{21}$, and AHH gives the joint law of $\bigl(\tau(p),\tau(p+2)\bigr)\bmod 23$:
+\[
+\begin{array}{c|ccc}
+\tau(p)\backslash\tau(p+2) & 2 & 0 & -1\\\hline
+2 & \frac{5}{189} & \frac{2}{21} & \frac{10}{189}\\[2pt]
+0 & \frac{5}{63} & \frac{5}{21} & \frac{10}{63}\\[2pt]
+-1 & \frac{10}{189} & \frac{4}{21} & \frac{20}{189}
+\end{array}
+\]
+instead of the products of $\frac16,\frac12,\frac13$. In particular both members of a twin prime pair are of the form $x^2+23y^2$ with frequency $\frac5{189}$, against $\frac1{36}$ for independent members; equivalently, the number of such pairs with $p\le x$ is asymptotic to $\frac{10}{189}\,C_2\,x/(\log x)^2$, where $C_2=0.6601\ldots$ is the twin prime constant; and $\tau(p)\equiv0\pmod{23}$ for a proportion $\frac{10}{21}$ of twin primes $p$, against $\frac12$ of all primes. Along Goldbach pairs $N=p+q$ the proportion with both $p$ and $q$ of the form $x^2+23y^2$ is $0$, $\frac5{189}$ or $\frac2{63}$ according as $23\mid N$, $(N/23)=1$ or $(N/23)=-1$; the value $0$ is elementary, because $-1$ is not a square modulo $23$. Tables~\ref{tab:exp7events}--\ref{tab:exp7gold} test these laws.
+\end{example}
+
+\paragraph*{Complex decorations and zeros}
+For the decoration $\eta\otimes\eta$ with $\eta$ a \emph{complex} Dirichlet character, Proposition~\ref{prop:goldind} predicts no main term along $N\equiv0\pmod m$. The sign $\eta_2(-1)$ there is a Gauss-sum phenomenon: $\mathfrak g(\eta)\mathfrak g(\bar\eta)=\eta(-1)m$ for primitive $\eta$, where $\mathfrak g$ denotes the Gauss sum. On the zero side, the explicit formulae for averaged Goldbach sums \cite{Fuj91,Gra07,LZ15,GS23} have secondary terms that are sums over single zeros. Assuming RH, pairs of zeros $\rho=\frac12+i\gamma$, $\rho'=\frac12+i\gamma'$ enter only at lower order, through terms $\Gamma(\rho)\Gamma(\rho')N^{\rho+\rho'}/\Gamma(\rho+\rho'+k)$, where $k\ge1$ depends on the averaging ($k=1$ for the sum over $n\le N$); this kernel is exponentially small unless $\gamma$ and $\gamma'$ have the same sign. So Goldbach sums have no simple pair-correlation reading on the zero side, unlike the Hardy--Littlewood sums of Section~\ref{sec:pair}.

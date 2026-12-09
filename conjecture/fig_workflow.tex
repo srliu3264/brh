@@ -1,0 +1,83 @@
+\definecolor{wfHuF}{HTML}{FFF3E2}\definecolor{wfHuS}{HTML}{D98324}\definecolor{wfHuD}{HTML}{9A5A10}
+\definecolor{wfAgF}{HTML}{EAF1FB}\definecolor{wfAgS}{HTML}{3F72BA}\definecolor{wfAgD}{HTML}{264B82}
+\definecolor{wfCkF}{HTML}{E6F4EA}\definecolor{wfCkS}{HTML}{38904C}\definecolor{wfCkD}{HTML}{1F6230}
+\definecolor{wfLnF}{HTML}{F0EAF9}\definecolor{wfLnS}{HTML}{7B58B5}\definecolor{wfLnD}{HTML}{533785}
+\definecolor{wfLane}{HTML}{F4F5F7}\definecolor{wfInk}{HTML}{262626}\definecolor{wfMute}{HTML}{5C6066}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\sffamily\footnotesize,>={Stealth[length=1.8mm,width=1.5mm]},
+  card/.style={rounded corners=2.5pt,line width=0.55pt,inner xsep=5.5pt,inner ysep=3.5pt,align=flush left,text=wfInk,minimum height=1.22cm},
+  stage/.style={card,draw=wfAgS,fill=wfAgF,text width=5.5cm},
+  human/.style={card,draw=wfHuS,fill=wfHuF,text width=2.78cm},
+  humanx/.style={human,fill=white,densely dashed},
+  check/.style={card,draw=wfCkS,fill=wfCkF,text width=4.6cm},
+  lean/.style={check,draw=wfLnS,fill=wfLnF},
+  num/.style={circle,fill=wfAgS,text=white,font=\sffamily\scriptsize\bfseries,inner sep=0pt,minimum size=4.5mm},
+  hb/.style={rounded corners=1.6pt,fill=wfHuS,text=white,font=\sffamily\scriptsize\bfseries,inner xsep=2.8pt,inner ysep=1.8pt},
+  tag/.style={rounded corners=1.6pt,fill=wfCkS,text=white,font=\sffamily\tiny\bfseries,inner xsep=2.8pt,inner ysep=1.8pt},
+  ltag/.style={tag,fill=wfLnS},
+  flow/.style={->,line width=0.95pt,draw=wfInk!60},
+  dec/.style={<->,line width=0.7pt,draw=wfHuS},
+  sub/.style={->,line width=0.7pt,draw=wfCkS},
+  ret/.style={->,line width=0.7pt,draw=wfCkS,densely dashed},
+  hd/.style={font=\sffamily\small\bfseries},
+  sm/.style={font=\sffamily\scriptsize,text=wfMute},
+]
+\newcommand{\wft}[2]{{\bfseries #1}\\[-0.5pt]{\scriptsize\color{wfMute}#2}}
+\def\xh{1.8}\def\xs{6.95}\def\xc{13.2}
+\foreach \i/\y in {1/0,2/-1.5,3/-3.0,4/-4.5,5/-6.0,6/-7.5,7/-9.0,8/-10.5} \coordinate (r\i) at (0,\y);
+% lanes
+\begin{scope}[on background layer]
+\fill[wfLane,rounded corners=6pt] (0,1.62) rectangle (3.6,-11.3);
+\fill[wfLane,rounded corners=6pt] (3.9,1.62) rectangle (10.0,-11.3);
+\fill[wfLane,rounded corners=6pt] (10.3,1.62) rectangle (15.9,-11.3);
+\end{scope}
+\node[hd,text=wfHuD] at (\xh,1.27) {Human author};
+\node[sm] at (\xh,0.9) {decides at the checkpoints};
+\node[hd,text=wfAgD] at (\xs,1.27) {Stages of the work};
+\node[sm] at (\xs,0.9) {carried out by the producing agent};
+\node[hd,text=wfCkD] at (\xc,1.27) {Independent checks};
+\node[sm] at (\xc,0.9) {fresh agents; statements and files only};
+% stages
+\node[stage] (s1) at (\xs,0) {\wft{Intake}{precise statements of the inputs, with verified sources}};
+\node[stage] (s2) at (\xs,-1.5) {\wft{Propose and revise}{unifying candidates from several angles, revised on the judges' reports}};
+\node[stage] (s3) at (\xs,-3.0) {\wft{Expand}{connections to known results; predictions with exact values and naive alternatives}};
+\node[stage] (s4) at (\xs,-4.5) {\wft{Evidence}{computations or proofs for the selected predictions}};
+\node[stage] (s5) at (\xs,-6.0) {\wft{Compatibility}{with known theorems and well-believed conjectures}};
+\node[stage] (s6) at (\xs,-7.5) {\wft{Formalization}{the statement and its implications, in Lean}};
+\node[stage] (s7) at (\xs,-9.0) {\wft{Deepening}{abstraction, analogues, physics; kept only if it yields claims}};
+\node[stage] (s8) at (\xs,-10.5) {\wft{Paper}{conjecture, implications, predictions; evidence and Lean in appendices}};
+\foreach \i in {1,...,8} \node[num] at ([xshift=-0.5pt,yshift=0.5pt]s\i.north west) {\i};
+\foreach \a/\b in {s1/s2,s2/s3,s3/s4,s4/s5,s5/s6,s6/s7,s7/s8} \draw[flow] (\a) -- (\b);
+% human
+\node[humanx] (h0) at (\xh,0) {\scriptsize sets the inputs and the requirements};
+\node[human] (h1) at (\xh,-1.5) {\scriptsize chooses the conjecture; adopts revisions};
+\node[human] (h2) at (\xh,-4.5) {\scriptsize chooses the predictions to test and the computing time};
+\node[humanx] (hc) at (\xh,-6.0) {\scriptsize rules on any contradiction};
+\node[human] (h3) at (\xh,-7.5) {\scriptsize decides what to formalize};
+\node[human] (h4) at (\xh,-10.5) {\scriptsize accepts or asks for revisions; decides any release};
+\foreach \h/\l in {h1/H1,h2/H2,h3/H3,h4/H4} \node[hb,anchor=south west] at ([xshift=5pt,yshift=-2.2pt]\h.north west) {\l};
+\foreach \h/\s in {h0/s1,h1/s2,h2/s4,hc/s5,h3/s6,h4/s8} \draw[dec] (\h.east) -- (\s.west);
+% checks
+\node[check] (c2) at (\xc,-1.5) {\wft{Validator and adversary}{a unification, not a list; novelty; counterexamples, vacuity}};
+\node[check] (c3) at (\xc,-3.0) {\wft{Reviewer}{each claim: its derivation, value and citations}};
+\node[check] (c4) at (\xc,-4.5) {\wft{Auditor}{recomputes, reruns, checks the statistics}};
+\node[lean]  (c6) at (\xc,-7.5) {\wft{Lean kernel and Lean auditor}{proofs and axioms checked; statements read for meaning}};
+\node[check] (c7) at (\xc,-9.0) {\wft{Reviewer}{its claims, like any others}};
+\node[check] (c8) at (\xc,-10.5) {\wft{Referee}{a fresh reader of each version of the paper}};
+\foreach \c/\l in {c2/passed,c3/accepted,c4/verified,c7/accepted,c8/refereed} \node[tag,anchor=south east] at ([xshift=-5pt,yshift=-2.2pt]\c.north east) {\l};
+\node[ltag,anchor=south east] at ([xshift=-5pt,yshift=-2.2pt]c6.north east) {formalized};
+\foreach \s/\c in {s2/c2,s3/c3,s4/c4,s7/c7,s8/c8} {
+  \draw[sub] ([yshift=2.8pt]\s.east) -- ([yshift=2.8pt]\c.west);
+  \draw[ret] ([yshift=-2.8pt]\c.west) -- ([yshift=-2.8pt]\s.east);
+}
+\draw[sub,draw=wfLnS] ([yshift=2.8pt]s6.east) -- ([yshift=2.8pt]c6.west);
+\draw[ret,draw=wfLnS] ([yshift=-2.8pt]c6.west) -- ([yshift=-2.8pt]s6.east);
+% legend
+\begin{scope}[shift={(0.15,-11.75)}]
+\draw[flow] (0,0) -- (0.6,0); \node[sm,anchor=west] at (0.68,0) {next stage};
+\draw[dec] (2.5,0) -- (3.1,0); \node[sm,anchor=west] at (3.18,0) {proposal and decision};
+\draw[sub] (6.6,0) -- (7.2,0); \node[sm,anchor=west] at (7.28,0) {output submitted};
+\draw[ret] (10.6,0) -- (10.0,0); \node[sm,anchor=west] at (10.68,0) {findings, answered by a revision};
+\node[hb,anchor=west] at (0,-0.45) {H1}; \node[sm,anchor=west] at (0.68,-0.45) {checkpoint: a decision of the author that the work waits for};
+\node[tag,anchor=west] at (9.9,-0.45) {label}; \node[sm,anchor=west] at (10.68,-0.45) {status that only this check awards};
+\end{scope}
+\end{tikzpicture}

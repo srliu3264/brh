@@ -1,0 +1,229 @@
+\appendix
+\section{Numerical tests}\label{app:numerics}
+
+This appendix gives in full the numerical tests summarized in \S\ref{subsec:tests}: the predictions, the data tables, the methods and the programs. All predictions were computed from the conjecture before comparison with the data. The experiments are numbered as the programs \texttt{exp$N$\_*} of the repository.
+
+The computations used Python, with \texttt{numpy} and with PARI/GP through \texttt{cypari2}, and C with OpenMP for the largest runs (Experiments~6 to~8). The scripts are in \url{https://github.com/srliu3264/brh/tree/master/code} and their raw outputs in \url{https://github.com/srliu3264/brh/tree/master/data}; the scripts \texttt{tables\_large.py}, \texttt{exp7\_tables.py} and \texttt{exp89\_tables.py} generate the tables from the data files. Each script prints the empirical value next to the AHH prediction, which is computed independently from the Hardy--Littlewood local measures (in exact rational arithmetic where possible).
+
+\subsection{Frobenius parities along prime pairs (Experiment 1)}\label{app:pairs}
+Table~\ref{tab:11a1pairs} tests \eqref{eq:pred11} for primes up to $10^9$; the Goldbach predictions \eqref{eq:gold11}, which contain the twist by complex conjugation, are tested in Table~\ref{tab:exp7gold}, for $N$ near $8\cdot10^9$.
+
+\begin{table}[ht]
+\centering
+\caption{$E=11a1$, prime pairs $(p,p+h)$ with $11<p$ and $p+h\le10^9$: proportion with $a_p,a_{p+h}$ both even, and Sato--Tate cross-moments along twin primes ($x_p=\cos\theta_p$, $U_k$ the Chebyshev polynomials of the second kind). $z$ is the deviation from the AHH prediction in binomial standard errors.}\label{tab:11a1pairs}
+\begin{tabular}{lrcccc}
+\toprule
+pattern & pairs & observed & AHH & $z$ & independence\\
+\midrule
+\csname @@input\endcsname tab_exp1_pairs.tex
+\bottomrule
+\end{tabular}
+\end{table}
+
+\emph{Method.} The coefficients $a_p(11a1)$ for all primes $p\le10^9$ were computed with \texttt{ellap} in parallel (\texttt{code/ap\_curve.py}); they satisfy the Hasse bound and agree with \texttt{ellan} for $p\le2\cdot10^7$. Prime pairs $(p,p+h)$ with $11<p$, $p+h\le10^9$ were enumerated directly (\texttt{code/large\_x\_exp1.py}). The Goldbach version of this test is part of Experiment~7.
+
+\FloatBarrier
+\subsection{Frobenius laws of $S_3$- and $S_4$-fields along prime patterns (Experiment 7)}\label{app:S3S4}
+Tables~\ref{tab:exp7events}--\ref{tab:exp7invisible} test the prime side of the conjecture, with exact predictions, for five Artin data:
+\begin{itemize}[leftmargin=*]
+\item $F_0=x^3-x^2+x+1$, the $2$-division field of $11a1$: for $p\ne2,11$, $F_0$ has a root modulo $p$ if and only if $a_p(11a1)$ is even;
+\item $F_1=x^3-x-1$, the Hilbert class field of $\Q(\sqrt{-23})$: for $p\ne23$ the classes $e,(12),(123)$ correspond to $\tau(p)\equiv2,0,-1\pmod{23}$, and $\Frob_p=e$ if and only if $p=x^2+23y^2$;
+\item $F_2=x^3-2$: for $p\ne2,3$, a root modulo $p$ means that $2$ is a cube modulo $p$, and $\Frob_p=e$ means $p=x^2+27y^2$;
+\item $F_3=x^3+x+1$, the Hilbert class field of $\Q(\sqrt{-31})$: for $p\ne31$, $\Frob_p=e$ if and only if $p=x^2+31y^2$;
+\item $F_4=x^4-x-1$, with Galois group $S_4$ and discriminant $-283$.
+\end{itemize}
+The patterns are $(p,p+2)$, $(p,p+4)$, $(p,p+6)$, $(p,2p+1)$ and $(p,p+2,p+6)$ with $p\le\XSEVEN$, and the Goldbach pairs $p+p'=N$ for $\GBNN$ even $N$ in $\GBNWIN$ windows: $33$ consecutive even $N$ from $10^8$ and from $10^9$, and $100$ from each of $2,4,6,8\cdot10^9$. For each datum the conjecture determines the joint law of the classes exactly: the signs $\bigl(\psi_i(n)/q\bigr)$, where $q$ is the conductor of the quadratic resolvent, follow the Hardy--Littlewood law of the pattern modulo $q$, and given the signs the classes are independent and uniform on the cosets of the alternating group. All predicted probabilities are therefore rational. The naive model takes the classes of the members of a tuple to be independent with their Chebotarev frequencies.
+
+\begin{table}[ht]
+\centering\small\setlength{\tabcolsep}{3.5pt}
+\caption{Frobenius events along prime patterns, $5\le p\le\XSEVEN$. The predictions are exact rationals; $z$ and $z_{\mathrm{naive}}$ are the deviations, in standard errors, from the prediction and from the naive (independent Chebotarev) model.}\label{tab:exp7events}
+\begin{tabular}{lrcccrr}
+\toprule
+event & tuples & prediction & observed & $z$ & naive & $z_{\mathrm{naive}}$\\
+\midrule
+\csname @@input\endcsname tab_exp7_events.tex
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[ht]
+\centering\small
+\caption{Goodness of fit of the conjectured law ``Haar on the cosets, given the signs'' for every field and pattern, $p\le\XSEVEN$: $p$-values of the $\chi^2$ statistic (degrees of freedom in parentheses). ``forced'' means that the signs determine the classes.}\label{tab:exp7fit}
+\begin{tabular}{lccccc}
+\toprule
+pattern & $F_0$ & $F_1$ & $F_2$ & $F_3$ & $F_4$\\
+\midrule
+\csname @@input\endcsname tab_exp7_fit.tex
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[ht]
+\centering\small
+\caption{Goldbach pairs $N=p+p'$, $p,p'\ge5$, for the $100$ even $N\in[8\cdot10^9,8\cdot10^9+198]$, grouped by the Legendre symbol of $N$ modulo the conductor ($11$ or $23$); ``pairs'' counts unordered pairs. The prediction depends on $N$ only through this symbol, as in \eqref{eq:gold11}; for $23\mid N$ it is $0$ because $-1$ is not a square modulo $23$. ``No twist'' is the prediction for the pattern $(p,p+N)$. $z$ is the deviation from the prediction in standard errors of the null model of \S\ref{app:stat}, which accounts for the primes shared by different $N$.}\label{tab:exp7gold}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llrrcccr}
+\toprule
+event & class & $N$'s & pairs & prediction & no twist & observed & $z$\\
+\midrule
+\csname @@input\endcsname tab_exp7_goldbach.tex
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[ht]
+\centering\small
+\caption{Square-root cancellation of the invisible character $\chi(\Frob_p)=r(p)-1$ ($r(p)$ the number of roots modulo $p$) along twin primes: $T(x)$ and $T/\sqrt V$, where $T(x)=\sum\chi(\Frob_p)\chi(\Frob_{p+2})$ and $V=\sum\chi(\Frob_p)^2\chi(\Frob_{p+2})^2$, summed over twin pairs $p\le x$.}\label{tab:exp7invisible}
+\begin{tabular}{lrrrrrrr}
+\toprule
+$x$ & twin pairs & \multicolumn{2}{c}{$F_0$} & \multicolumn{2}{c}{$F_1$} & \multicolumn{2}{c}{$F_3$}\\
+\midrule
+\csname @@input\endcsname tab_exp7_invisible.tex
+\bottomrule
+\end{tabular}
+\end{table}
+
+All $\chi^2$ tests and all headline events agree with the conjecture: the largest $|z|$ in Table~\ref{tab:exp7events} is $\MAXZ$ and the smallest $p$-value in Table~\ref{tab:exp7fit} is $\MINP$. For the events of Table~\ref{tab:exp7events} where the conjecture and the naive model differ by more than $10^{-3}$, the naive model is rejected by $\NAIVEMIN$ to $\NAIVEMAX$ standard errors; for $F_4$ the two differ by only $6\cdot10^{-5}$, and the data still separate them ($z=\SFOURZ$ against $z_{\mathrm{naive}}=\SFOURZN$). The forced zeros of the conjectured laws (for example, no prime triplet has all three classes odd for $F_0$) are respected exactly. The normalized sums $T/\sqrt V$ of Table~\ref{tab:exp7invisible} stay of order $1$ from $10^7$ to $\XSEVEN$, which is consistent with, and in fact stronger than, the bound $T=O(x^{1/2+\varepsilon})$ predicted by the square-root form of part~(I).
+
+Along Goldbach pairs the counts for different $N$ share primes, so pooled counts are not binomial. We therefore compute their variance under the null model in which, given their signs, the classes of distinct primes are independent with the conjectured fibre probabilities; this variance includes the covariances between representations of different $N$ that share a prime (\S\ref{app:stat}), and for windows of $100$ values of $N$ its square root exceeds the binomial standard error by a factor $\GBINFMIN$--$\GBINFMAX$. In all $\GBNWIN$ windows, every non-trivial Goldbach law of Table~\ref{tab:exp7gold} lies within $\GBMAXZ$ such standard errors of the prediction, and the laws for $23\mid N$ hold exactly. The proportions of pairs with both members residues, or both non-residues, modulo the conductor (the Hardy--Littlewood part of the law) agree with their predictions to within a relative $2\cdot10^{-4}$ in the windows near $2$--$8\cdot10^9$.
+
+\emph{Method.} A C program (\texttt{code/exp7\_frobenius.c}, OpenMP, Montgomery arithmetic) runs a segmented sieve to $\XSEVEN$, and to $2\cdot\XSEVEN$ for the partners $2p+1$. For each prime $p\ge5$ that starts one of the patterns it computes the Frobenius class of every member in each of the five fields: with $f$ the defining polynomial, $h=x^p\bmod f$ by binary powering, then the iterates $\sigma^k(x)=h\circ\dots\circ h$, which give the order of the Frobenius; for elements of order $2$ in $S_4$ the number of roots is $\deg\gcd(h-x,f)$. The program records cumulative counts of class tuples at $x=1,2,5\cdot10^k$, and counts the cases in which the sign of the class differs from $(D/p)$, $D$ the discriminant of $f$; there were none, which is a numerical check of \ref{FD1} (Stickelberger's theorem), since the classes are computed without using $D$. The program was checked against \texttt{sympy} factorizations of $f$ modulo $p$ for all tuples with $p\le3\cdot10^4$ (\texttt{code/exp7\_crosscheck.py}). The Goldbach program \texttt{code/exp7\_goldbach.c} (checked by \texttt{code/exp7\_crosscheck\_goldbach.py}) computes the classes of all primes up to $\max N=8\cdot10^9+198$ and counts, for each $N$, the ordered pairs $(p,N-p)$ with $p,N-p\ge5$ prime by class; it also counts the primes of each class up to $k\cdot10^9$, and computes the covariance sums of the null model of \S\ref{app:stat}. The exact predictions and the statistics are computed by \texttt{code/exp7\_analyze.py}, which writes \texttt{data/exp7\_report\_*.txt}. The $\chi^2$ statistics compare the observed class counts in each sign class with the conjectured product law; cells with predicted probability $0$ are excluded from the statistic and checked to be empty.
+
+\paragraph{Checked in Lean} The constants $35/81$ (Table~\ref{tab:exp7events}, first row) and $5/189$ (fifth row), the Goldbach constants $\frac13,\frac{41}{81},\frac{11}{27}$ and $0,\frac5{189},\frac2{63}$ (Table~\ref{tab:exp7gold}), and the bound $o(x)$ for the twin-prime sums of the invisible character are derived in Lean from the formal statement of the conjecture (Appendix~\ref{app:lean}). That the cubic data are the Frobenius data of the splitting fields rests on classical theorems that are not formalized: Dedekind's theorem (the class of $\Frob_p$ from the factorization of $f$ modulo $p$), Stickelberger's theorem~\ref{FD1}, Chebotarev's theorem~\ref{FD2}, and the identifications used in the table labels.
+
+\FloatBarrier
+\subsection{Forcing along quadratic patterns (Experiment 2)}\label{app:forcing}
+Table~\ref{tab:forcing} tests the forced statistics of \S\ref{sec:bh}, and the unforced ones, which the conjecture predicts to be Haar on the fibres.
+
+\begin{table}[ht]
+\centering\small
+\caption{Primes $p=n^2+c>40$, $n\le10^7$ (the cut removes at most four small primes per column): forced statistics (exact) and unforced statistics (Haar on the fibre); $x_p=a_p/2\sqrt p$.}\label{tab:forcing}
+\begin{tabular}{lccc}
+\toprule
+ & $n^2+1$ & $n^2+3$ & $n^2+27$\\
+\midrule
+\csname @@input\endcsname tab_exp2_forcing.tex
+\bottomrule
+\end{tabular}
+
+\smallskip
+\parbox{0.92\textwidth}{\footnotesize $^{(a)}$ $a_p=+2$ if $4\mid n$ and $a_p=-2$ if $n\equiv2\pmod 4$, for all $\ForceNone$ primes. $^{(b)}$ $x_p=0$ for $p\equiv2\pmod3$; CM Sato--Tate distribution otherwise. $^{(c)}$ Upper sign for $n\equiv2\pmod6$, lower sign for $n\equiv4\pmod6$.}
+\end{table}
+
+For $27a1$ along $n^2+1$, $x_p=0$ exactly when $p\equiv2\pmod3$ (inert in $\Q(\sqrt{-3})$, a congruence condition), and for $p\equiv1\pmod3$ the angles are spread out as the CM Sato--Tate measure predicts, because the Gaussian generator $n+i$ does not force $\Q(\sqrt{-3})$-Hecke characters. The twelve Sato--Tate moments of the non-CM curve $11a1$ are all within $\ForceSTmaxZ$ standard errors $(\#)^{-1/2}\le\ForceSTse$ of $0$, where $\#$ is the number of primes.
+
+\emph{Method.} For $c\in\{1,3,27\}$ and $n\le10^7$, primality of $n^2+c$ was tested with \texttt{isprime}, cubic residuacity of $2$ by Euler's criterion, and $a_p$ for $11a1$, $32a$ ($y^2=x^3-x$) and $27a1$ ($y^2+y=x^3-7$) by \texttt{ellap}. For $27a1$ along $n^2+3$ (resp.\ $n^2+27$), rounding $x_p$ to one decimal gives $+0.5$ (resp.\ $-1.0$) for $n\equiv2\pmod 6$ and $-0.5$ (resp.\ $+1.0$) for $n\equiv4\pmod6$, except for $n\in\{8,10,14,22,28\}$ (resp.\ $n\in\{4,10,14\}$), where the $O(1/n)$ term of Proposition~\ref{prop:archforcing} is still visible.
+
+\FloatBarrier
+\subsection{Correlations of class numbers along patterns (Experiment 3)}\label{app:classno}
+Table~\ref{tab:classno} tests Conjecture~\ref{conj:patternmoments}(a) for the patterns $(p,p+h)$, and its Goldbach version.
+
+\begin{table}[ht]
+\centering\small
+\caption{Means of $L^{(1)}L^{(2)}$ over prime pairs with $1000<p,q\le10^9$, and the couplings $\kappa=\mathbb E[L^{(1)}L^{(2)}]/(\mathbb E L^{(1)}\,\mathbb E L^{(2)})$; here $L^{(1)}=L_{1000}(1,\chi_{p^*})$ and $L^{(2)}=L_{1000}(1,\chi_{q^*})$ are Euler products over $\ell\le1000$. Top: $q=p+h$; bottom: $q=N-p$, where ``pairs'' counts ordered pairs $(p,q)$. The columns $z$ give deviations from the AHH predictions in block-jackknife standard errors (for Goldbach, over unordered pairs).}\label{tab:classno}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrcccccc}
+\toprule
+pattern & pairs & $\mathbb E[L^{(1)}L^{(2)}]$ obs. & AHH & $z$ & $\kappa$ obs. & $\kappa$ AHH & $z$\\
+\midrule
+\csname @@input\endcsname tab_exp3_classno.tex
+\bottomrule
+\end{tabular}
+\end{table}
+
+The couplings $\kappa$ of the patterns $(p,p+h)$ agree with the predictions to within $\ClassHLMaxZ$ standard errors. The means $\mathbb E[L^{(1)}L^{(2)}]$ lie slightly below their predictions, as does the one-point mean over all primes $1000<p\le10^9$, which is $\ClassMeanAll$ against the Haar value $1.6447$. At $10^7$ these deviations were ten times larger, as expected of a bias of relative size $x^{-1/2}$ (up to logarithms) in the distribution of primes in progressions to the moduli $8\prod_{\ell\le1000}\ell$; in $\kappa$ this bias largely cancels. The exception is the Goldbach row $N=2^3\cdot3\cdot5\cdots23$, for which $\chi_{p^*}(\ell)=\chi_{(N-p)^*}(\ell)$ for all $\ell\le23$: there the relative deviation of $\kappa_N$ is $-6.6\cdot10^{-4}$, or $5.0$ jackknife standard errors, and it behaves like a secondary term of order $N^{-1/2}$.
+
+With $L=100$ in place of $1000$ we computed $\kappa_N$ for all $N=m\cdot2\cdot3\cdots19\le10^9$ (\texttt{data/exp3\_\allowbreak{}kappa\_\allowbreak{}scaling\_\allowbreak{}X1000000000\_\allowbreak{}L100.txt}). For the $\KapFamCount$ of them with $N\equiv0\pmod8$ and $23\nmid N$, between $\KapFamNmin$ and $\KapFamNmax$, the normalized deviation $D_N=\sqrt N\,(\kappa_N/\kappa_N^{\mathrm{AHH}}-1)$ is negative in every case, with mean $\KapFamMean$ and standard deviation $\KapFamSD$ (range $\KapFamMin$ to $\KapFamMax$); for $N=2^3\cdot3\cdot5\cdots23$ it is $\KapPrimorialC$. A fit of the relative deviation to $AN^{-\beta}$ over this family, which spans a factor $\KapFamRange$ in $N$, gives $\beta=\KapBeta$ ($\KapBetaLo$ to $\KapBetaHi$ at one standard error), and $\beta=0$ is disfavoured by $\Delta\chi^2=\KapBetaDchi$. The sign and size of $D_N$ depend on $N\bmod8$: its means are $\KapMeanTwo$, $\KapMeanFour$ and $\KapMeanSix$ for $N\equiv2,4,6\pmod8$, and for $N\equiv6$ all $\KapCountSix$ values are positive. These deviations are therefore systematic, of the order $N^{-1/2}$ of the error term allowed by the square-root form of part~(I), with a constant that depends on the arithmetic of $N$ and that we have not computed. The scatter about the mean is smaller than the jackknife errors (about $\pm\KapFamSE$) suggest, with $\chi^2=\KapFamChi$ on $23$ degrees of freedom: the jackknife treats the pairs as a random sample, and prime counts in progressions are more regular than that.
+
+\emph{Method.} For every prime $1000<p\le10^9$ we computed the truncated Euler product $L_{1000}(1,\chi_{p^*})=\prod_{\ell\le1000}(1-\chi_{p^*}(\ell)/\ell)^{-1}$. The truncated product is a function of $p$ modulo $8\prod_{\ell\le1000}\ell$ (by quadratic reciprocity), so under AHH its expectation along a pattern is computed \emph{exactly} from the local measures, and the prediction has no truncation error. The coupling constants in \S\ref{sec:zeros} were computed from closed-form evaluations of the local character sums, with $\ell\le10^6$; for $\ell\le1000$ they agree with the direct enumeration to all digits shown. The standard errors are block-jackknife estimates over $200$ blocks of consecutive pairs; for Goldbach the blocks consist of unordered pairs, since $(p,N-p)$ and $(N-p,p)$ are not independent. The scaling test above uses $L=100$.
+
+\FloatBarrier
+\subsection{Singular series and zeros (Experiments 4, 5, 6 and 8)}\label{app:series}
+Tables~\ref{tab:MS} and~\ref{tab:decMS} illustrate \eqref{eq:MS} and Theorem~\ref{thm:decMS}. Table~\ref{tab:deg2} tests the degree-two diagonal regime of Proposition~\ref{prop:BKS} and shows the transition near $X^{1/2}$.
+
+\begin{table}[ht]
+\centering
+\caption{The normalized remainder $E(H)=H^{-1}\bigl[\sum_{h\le H}(H-h)\Sing(h)-\tfrac12H^2+\tfrac12H\log H\bigr]$, which should tend to $c_0=-0.70755\ldots$}\label{tab:MS}
+\begin{tabular}{lccccc}
+\toprule
+$H$ & $10^2$ & $10^3$ & $10^4$ & $10^5$ & $10^6$\\
+\midrule
+$E(H)$ & $-0.68916$ & $-0.70492$ & $-0.70662$ & $-0.70752$ & $-0.70753$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\caption{$E_q(H)=H^{-1}\bigl[\sum_{h\le H}(H-h)C_q(h)+\frac12H\log H\bigr]$ compared with the limit $c_0+\frac12\log q$ of Theorem~\ref{thm:decMS}; the agreement at $H=10^6$ is within $10^{-4}$.}\label{tab:decMS}
+\begin{tabular}{cccccc}
+\toprule
+$q$ & $H=10^3$ & $10^4$ & $10^5$ & $10^6$ & $c_0+\frac12\log q$\\
+\midrule
+$3$ & $-0.15743$ & $-0.15442$ & $-0.15820$ & $-0.15819$ & $-0.15824$\\
+$5$ & $0.09980$ & $0.09934$ & $0.09719$ & $0.09719$ & $0.09717$\\
+$7$ & $0.27887$ & $0.26644$ & $0.26517$ & $0.26549$ & $0.26541$\\
+$11$ & $0.48944$ & $0.49253$ & $0.49109$ & $0.49139$ & $0.49140$\\
+$13$ & $0.59391$ & $0.57916$ & $0.57504$ & $0.57501$ & $0.57493$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\caption{$V(h)/(hX)-\log X$ for $V(h)=\sum_{0\le y\le X-h}|\sum_{y<n\le y+h}\Lambda_E(n)|^2$, $X=10^9$. The diagonal regime predicts $-1$ for $h\ll X^{1/2}\approx3.2\cdot10^4$.}\label{tab:deg2}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lccccccccc}
+\toprule
+\csname @@input\endcsname tab_exp6_variance.tex
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+\begin{table}[ht]
+\centering\footnotesize
+\caption{$V(h)/(hX)-\log X$ for $f=\eta(z)\eta(23z)$ (Example~\ref{ex:wt1}), with $V(h)=\sum_{0\le y\le X-h}|\sum_{y<n\le y+h}\Lambda_f(n)|^2$ over primes $n$. The diagonal regime predicts $-1$ for $h\ll X^{1/2}$ ($X^{1/2}=10^4$, $3.2\cdot10^4$, $10^5$).}\label{tab:deg2artin}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lccccccccccc}
+\toprule
+\csname @@input\endcsname tab_exp8_variance.tex
+\bottomrule
+\end{tabular}
+\end{table}
+
+In Table~\ref{tab:deg2}, for the curves $11a1$ and $37a1$ with $X=10^9$ ($X^{1/2}\approx3.2\cdot10^4$), $V(h)=\sum_{0\le y\le X-h}\bigl|\sum_{y<n\le y+h}\Lambda_E(n)\bigr|^2$, where $\Lambda_E=\Lambda_f$ for the newform $f$ of the curve $E$. For this normalization over $[0,X]$ the diagonal is $X\log X-X$, and Proposition~\ref{prop:BKS} predicts $V(h)/(hX)-\log X\approx-1$ for $h$ well below $X^{1/2}$. For both curves and $10\le h\le10^3$ the observed values lie between $\DegTwoMin$ and $\DegTwoMax$. Near $X^{1/2}$ they leave the diagonal, and beyond it they decrease with slope close to $-2$, minus the degree, in $\log h$ (between $h=10^5$ and $10^7$ the slopes are $\DegTwoSlopeEleven$ and $\DegTwoSlopeThirtySeven$), which is the behaviour of the upper regime in degree two; the comparison with \cite{BKS16} at second order is in \S\ref{subsec:deg2}.
+
+Table~\ref{tab:deg2artin} tests the same diagonal regime for the weight-one form $\eta(z)\eta(23z)$, an Artin datum, for which non-abelian invisibility comes from the finite group $S_3$ (Example~\ref{ex:wt1}). For $h\le16$ the largest deviations from $-1$ are $0.0081$, $0.0021$ and $0.0005$ at $X=10^8$, $10^9$ and $10^{10}$; the remaining offset is the bias from the omitted prime squares, of order $\log X/\sqrt X$ (for $h=1,2$ there are no off-diagonal terms at all). The departure from $-1$ sharpens as $X$ grows: at $X=10^{10}$ the values stay within $0.025$ of $-1$ up to $h\approx0.3\,X^{1/2}$, leave it near $X^{1/2}$, and beyond $X^{1/2}$ decrease with slope $\WtOneSlope$ in $\log h$ (least squares over the $\WtOneSlopeN$ values $\WtOneSlopeHmin X^{1/2}\le h\le\WtOneSlopeHmax X^{1/2}$), close to the slope $-2$ of the upper regime in degree two.
+
+\emph{Method.} The singular series $\Sing(h)$ was computed for $h\le10^6$ from a smallest-prime-factor sieve, with $C_2=0.66016181584686957\ldots$; Table~\ref{tab:decMS} uses it multiplied by $\rho_q(h)$. For Table~\ref{tab:deg2}, $a_p(11a1)$ and $a_p(37a1)$ were computed for all $p\le10^9$ as in Experiment~1. A C program (\texttt{code/exp6\_variance.c}) forms $\Lambda_E$ at primes and prime squares ($\Lambda_E(p^2)=(a_p^2/p-2)\log p$ for good $p$; higher prime powers are negligible) and computes $V(h)$ exactly, streaming the partial sums through a ring buffer; at $X=10^7$ it reproduces the earlier computation from \texttt{ellan} (\texttt{code/exp6\_degree2\_variance.py}). The diagonal $\sum_{n\le X}|\Lambda_E(n)|^2$ equals $X(\log X\DiagElevenA)$ for $11a1$ and $X(\log X\DiagThirtySevenA)$ for $37a1$. For Table~\ref{tab:deg2artin}, a C program (\texttt{code/exp8\_\allowbreak artin\_\allowbreak variance.c}; segmented and parallel, run to $X=10^{10}$) computes the coefficients $a_p=\nu(p)-1$ of $\eta(z)\eta(23z)$ for all primes $p\le X$ from the root counts of $x^3-x-1$ (checked against the $q$-expansion for $p<400$), and computes $V(h)$, for $h\le\min(X/8,2^{26})$, by streaming the partial sums of $\Lambda_f$ over primes through a ring buffer.
+
+\FloatBarrier
+\subsection{Closed geodesics (Experiment 9)}\label{app:geodesics}
+Table~\ref{tab:geodesics} tests Conjecture~\ref{conj:patternmoments}(a) in the form of \S\ref{subsec:physics}. The predicted couplings are computed from the Hardy--Littlewood measure of the pattern $(4m+1,4m+1+h)$; untruncated, they are $0.73077$, $1.22392$, $0.81593$ and $1.35331$. The observed values agree to within $0.05\%$, against deviations of $27\%$ and $22\%$ from independence for $h=4$ and $h=8$. For $h=12$ the deviation is $2.8$ and $2.9$ standard errors at $X=10^7$ and $10^9$, in nearly independent samples (the pairs up to $10^7$ are $2\%$ of those up to $10^9$), so a pure fluctuation is unlikely. Its size fell from $0.00245$ to $0.00032$, at the same rate as the standard error, as a secondary term of relative order $X^{-1/2}$ (up to logarithms) would; a constant offset fits the two values markedly worse. Like the deviations of the Goldbach couplings in Table~\ref{tab:classno}, it looks like a secondary term of the size allowed by the square-root form of the conjecture.
+
+\begin{table}[ht]
+\centering\small
+\caption{Closed geodesics of the modular surface along prime patterns of discriminants (\S\ref{subsec:physics}): pairs $(p,p+h)$ with $p\equiv1\pmod4$, $L<p\le X=10^9$ ($L=1000$). The coupling $\mathbb E[L_L(1,\chi_p)L_L(1,\chi_{p+h})]/(\mathbb E[L_L(1,\chi_p)]\,\mathbb E[L_L(1,\chi_{p+h})])$ equals the coupling of the normalized total lengths $\ell(p)/\sqrt p$ of the geodesics of discriminants $p$ and $p+h$; independence would give $1$. Standard errors by a block jackknife over $200$ blocks of consecutive pairs.}\label{tab:geodesics}
+\begin{tabular}{rrccr}
+\toprule
+$h$ & pairs & prediction & observed & $z$\\
+\midrule
+\csname @@input\endcsname tab_exp9_geodesics.tex
+\bottomrule
+\end{tabular}
+\end{table}
+
+\emph{Method.} For Table~\ref{tab:geodesics}, a Python script (\texttt{code/exp9\_\allowbreak geodesics.py}) computes the truncated Euler products $L_L(1,\chi_p)$ for $p\equiv1\pmod4$, together with their exact predicted couplings from the Hardy--Littlewood measure modulo $8\prod_{\ell\le L}\ell$.
+
+\FloatBarrier
+\subsection{Statistical errors}\label{app:stat}
+For proportions $\pi$ estimated from $n$ independent events the standard error is $\sqrt{\pi(1-\pi)/n}$, for example $0.00027$ for the twin row of Table~\ref{tab:11a1pairs}. Two kinds of samples are not of this form.
+
+\emph{Goldbach pairs.} For fixed $N$ each prime occurs in at most one representation, but different $N$ share primes. For Table~\ref{tab:exp7gold} we use the null model in which, given their signs (the Legendre symbols modulo the conductor), the classes of distinct primes are independent with the probabilities of the conjectured fibre law. Let $S$ be the number of unordered pairs, in a group of values of $N$, whose two members both satisfy an event, and let $\pi_x$ be the probability of the event at the prime $x$ given its sign. The null variance of $S$ is
+\[
+\sum_{\{a,b\}}\pi_a\pi_b(1-\pi_a\pi_b)+\sum_a\pi_a(1-\pi_a)\sum_{b\ne c}\pi_b\pi_c,
+\]
+where the first sum runs over the pairs, and in the second $b=N-a$ and $c=N'-a$ run over the partners of $a$ for distinct $N,N'$ in the group; the program computes the second sum exactly. We checked the program against a direct computation, and the formula against a simulation of the null model, for $60$ values of $N$ near $2\cdot10^5$. For windows of $100$ values of $N$ near $2$--$8\cdot10^9$ the resulting standard errors exceed the binomial ones by a factor $\GBINFMIN$--$\GBINFMAX$, and the $z$-values of Table~\ref{tab:exp7gold} use them. These standard errors ignore the fluctuations of the signs themselves (the Hardy--Littlewood part of the law), which are smaller but not negligible: the deviation from the conditional expectation given the signs differs from $z$ by up to $0.8$ standard errors, in either direction, so the $z$-values overstate the deviations on average.
+
+\emph{$L$-values.} For Tables~\ref{tab:classno} and~\ref{tab:geodesics} the standard errors are block-jackknife estimates, which treat the pairs as a random sample. Prime counts in progressions are more regular than random samples, so these errors can overstate the random part of the fluctuations (for the Goldbach couplings of \S\ref{app:classno}, by a factor of about $1.7$); on the other hand they do not include systematic secondary terms of relative order $x^{-1/2}$, such as the one found there.

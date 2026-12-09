@@ -1,0 +1,11 @@
+all primes in (L,X]: mean L_L(1,chi_p*) = 1.64133
+HL pairs (p,p+ 2) n= 58945: E[L1 L2] emp=3.7919 pred=3.8169 (SE 0.0188, z -1.33) | E[L1] 1.7516/1.7517  E[L2] 1.7441/1.7517 | corr. ratio emp=1.2412 pred=1.2439 (SE 0.0014, z -1.95)
+HL pairs (p,p+ 4) n= 58581: E[L1 L2] emp=1.4803 pred=1.4825 (SE 0.0019, z -1.16) | E[L1] 1.5254/1.5366  E[L2] 1.5408/1.5366 | corr. ratio emp=0.6298 pred=0.6279 (SE 0.0012, z +1.67)
+HL pairs (p,p+ 6) n=117133: E[L1 L2] emp=2.0644 pred=2.0713 (SE 0.0044, z -1.57) | E[L1] 1.5483/1.5520  E[L2] 1.5490/1.5520 | corr. ratio emp=0.8608 pred=0.8600 (SE 0.0010, z +0.80)
+HL pairs (p,p+30) n=156418: E[L1 L2] emp=2.4610 pred=2.4729 (SE 0.0053, z -2.26) | E[L1] 1.6221/1.6255  E[L2] 1.6194/1.6255 | corr. ratio emp=0.9369 pred=0.9358 (SE 0.0009, z +1.16)
+Goldbach N=9999998 n=57941: E[L(p)L(N-p)] emp=2.8740 pred=2.8965 (SE 0.0104, z -2.15); E[L(p)] emp=1.7559 pred=1.7644 | corr. ratio emp=0.9322 pred=0.9304 (SE 0.0017, z +1.03)
+Goldbach N=9999996 n=117064: E[L(p)L(N-p)] emp=1.9115 pred=1.9191 (SE 0.0052, z -1.45); E[L(p)] emp=1.5345 pred=1.5384 | corr. ratio emp=0.8118 pred=0.8109 (SE 0.0009, z +1.12)
+Goldbach N=9999990 n=232038: E[L(p)L(N-p)] emp=2.4666 pred=2.4599 (SE 0.0055, z +1.21); E[L(p)] emp=1.6464 pred=1.6473 | corr. ratio emp=0.9099 pred=0.9065 (SE 0.0011, z +3.27)
+Goldbach N=9699690 n=248252: E[L(p)L(N-p)] emp=2.4396 pred=2.4513 (SE 0.0052, z -2.27); E[L(p)] emp=1.6424 pred=1.6462 | corr. ratio emp=0.9044 pred=0.9046 (SE 0.0010, z -0.24)
+Goldbach N=9999926 n=57907: E[L(p)L(N-p)] emp=2.1881 pred=2.1915 (SE 0.0083, z -0.40); E[L(p)] emp=1.5295 pred=1.5321 | corr. ratio emp=0.9354 pred=0.9336 (SE 0.0018, z +0.98)
+# total 7.7s

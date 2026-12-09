@@ -1,0 +1,12 @@
+# exp1 (large X) X=1000000000: 50847529 primes 11 < p <= X, a_p from cache, setup 10.8s
+all p>11: P(a_p even)                    empirical=0.66666 predicted=0.66667 (2/3) SE=0.00007 z=-0.08 n=50847529
+pairs (p,p+2): P(both even)              empirical=0.43189 predicted=0.43210 (35/81) SE=0.00027 z=-0.78 independence=0.44444 n=3424503
+pairs (p,p+4): P(both even)              empirical=0.43210 predicted=0.43210 (35/81) SE=0.00027 z=-0.01 independence=0.44444 n=3424678
+pairs (p,p+6): P(both even)              empirical=0.43212 predicted=0.43210 (35/81) SE=0.00019 z=+0.12 independence=0.44444 n=6849044
+pairs (p,p+22): P(both even)             empirical=0.55566 predicted=0.55556 (5/9) SE=0.00025 z=+0.41 independence=0.44444 n=3805633
+pairs (p,p+44): P(both even)             empirical=0.55575 predicted=0.55556 (5/9) SE=0.00025 z=+0.75 independence=0.44444 n=3804940
+Sato-Tate along twins: E[U1U1] = -0.00067  SE 0.00054  z -1.24  n=3424503
+Sato-Tate along twins: E[U2] = +0.00017  SE 0.00054  z +0.32  n=3424503
+Sato-Tate along twins: E[U2U2] = -0.00067  SE 0.00054  z -1.25  n=3424503
+Sato-Tate along twins: E[U1U1_given_bothodd] = +0.00098  SE 0.00172  z +0.57  n=338102
+# total 16.1s
